@@ -1,12 +1,12 @@
 # EOS Agent Scripts
 
-Non-interactive LXC app catalog for Eight.ly OS. 464+ self-hosted apps deployable via CLI with zero interactive prompts. Uses native Linux `lxc-*` commands — no Proxmox dependency.
+Non-interactive LXC app catalog for Eight.ly OS. 509+ self-hosted apps deployable via CLI with zero interactive prompts. Uses native Linux `lxc-*` commands — no Proxmox dependency.
 
 ## How This Repo Works
 
 This repo is **generated output** — don't edit files here directly. The source of truth is:
 
-1. **`smashingtags/pve-agent-scripts`** (public, MIT) — a fork of [community-scripts/ProxmoxVE](https://github.com/community-scripts/ProxmoxVE) that strips interactive prompts from 464+ LXC app scripts
+1. **`smashingtags/pve-agent-scripts`** (public, MIT) — a fork of [community-scripts/ProxmoxVE](https://github.com/community-scripts/ProxmoxVE) that strips interactive prompts from 509+ LXC app scripts
 2. **`smashingtags/eightly-os` → `tools/eos-agent/transform.py`** — a build tool that reads the public fork and rebrands everything for EOS
 
 The transformer does:
@@ -42,13 +42,13 @@ git push
 ```
 eos-agent-scripts/
 ├── eos-agent                  # Python CLI (list, search, info, create, update, catalog)
-├── catalog.json               # Machine-readable index of all 464 apps
-├── ct/                        # 465 app definition scripts (set APP name, CPU, RAM, disk, tags)
+├── catalog.json               # Machine-readable index of all 509 apps
+├── ct/                        # 509 app definition scripts (set APP name, CPU, RAM, disk, tags)
 │   ├── adguard.sh
 │   ├── plex.sh
 │   ├── sonarr.sh
 │   └── ...
-├── install/                   # 455 install scripts (run inside containers after creation)
+├── install/                   # 501 install scripts (run inside containers after creation)
 │   ├── adguard-install.sh
 │   ├── plex-install.sh
 │   └── ...
@@ -66,7 +66,7 @@ eos-agent-scripts/
 ## CLI Usage
 
 ```bash
-# List all 464 apps
+# List all 509 apps
 ./eos-agent list
 
 # Search by name, tag, or OS
@@ -117,7 +117,7 @@ All configuration via `EOS_*` environment variables — no interactive prompts.
 | `EOS_VLAN` | VLAN tag | — |
 | `EOS_MTU` | MTU | — |
 | `EOS_MAC` | MAC address | — |
-| `EOS_PASSWORD` | Root password | — |
+| `EOS_PASSWORD` | Root password | Auto-generated if not set |
 | `EOS_SSH` | Enable SSH (yes/no) | no |
 | `EOS_SSH_KEY` | SSH authorized key | — |
 | `EOS_GPU` | GPU passthrough (yes/no) | no |
@@ -150,7 +150,25 @@ When you run `./eos-agent create <app>`:
    - `lxc-start -n <name>`
    - Waits for network (20s poll)
    - Copies install script to container rootfs
-   - `lxc-attach -n <name> -- bash /tmp/<app>-install.sh`
+   - `lxc-attach -n <name> -- sh /tmp/<app>-install.sh`
+
+## Auto-Generated Passwords
+
+When `EOS_PASSWORD` is not set, a random 16-character alphanumeric root password is generated automatically. The password is:
+- Included in the JSON output (`root_password` field) when `EOS_JSON=1`
+- Printed to stderr so it doesn't interfere with JSON on stdout
+
+If you provide `EOS_PASSWORD`, that value is used instead.
+
+## Container Networking
+
+Containers get automatic network setup out of the box:
+
+- **iptables rules**: FORWARD, INPUT, and NAT rules are configured for the LXC bridge so containers can reach the internet
+- **DHCP**: A DHCP client runs synchronously after container start, blocking until the container has an IP
+- **DNS**: Resolvers are configured from the host's upstream DNS servers (no hardcoded IPs)
+
+This means containers have working internet access immediately after creation — no manual network configuration required.
 
 ## What the ct/*.sh Scripts Do
 
@@ -181,6 +199,8 @@ How EOS consumes these scripts is not yet decided. Options include:
 - EOS API endpoint that calls `eos-agent create` under the hood
 - EOS UI "App Store" for LXC apps alongside the existing Docker app store
 - Standalone CLI shipped with EOS
+
+The EOS Go backend (`internal/lxc/`) already implements `ensureLXCBridgeRules()` and `setupContainerNetwork()` which provide the same automatic networking (iptables, DHCP, DNS) for API-driven container creation.
 
 ## License
 
