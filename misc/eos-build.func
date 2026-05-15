@@ -642,10 +642,55 @@ DRYEOF
       [[ "${ENABLE_NESTING:-1}" == "1" ]] && echo "lxc.include = /usr/share/lxc/config/nesting.conf" >> "$_lxc_conf"
     fi
 
+    # Ensure LXC bridge firewall rules exist (idempotent)
+    local _lxc_bridge
+    _lxc_bridge=$(awk -F= '/^LXC_BRIDGE=/ {gsub(/"/, "", $2); print $2}' /etc/default/lxc-net 2>/dev/null)
+    _lxc_bridge="${_lxc_bridge:-lxcbr0}"
+    if ip link show "$_lxc_bridge" &>/dev/null; then
+      local _br_ip
+      _br_ip=$(ip -4 addr show "$_lxc_bridge" 2>/dev/null | awk '/inet / {print $2}' | cut -d/ -f1)
+      local _br_subnet
+      _br_subnet=$(ip -4 addr show "$_lxc_bridge" 2>/dev/null | awk '/inet / {print $2}')
+      # FORWARD rules for bridge traffic
+      iptables -C FORWARD -i "$_lxc_bridge" -j ACCEPT 2>/dev/null || \
+        iptables -I FORWARD -i "$_lxc_bridge" -j ACCEPT 2>/dev/null || true
+      iptables -C FORWARD -o "$_lxc_bridge" -j ACCEPT 2>/dev/null || \
+        iptables -I FORWARD -o "$_lxc_bridge" -j ACCEPT 2>/dev/null || true
+      # INPUT rule for DHCP
+      iptables -C INPUT -i "$_lxc_bridge" -p udp --dport 67 -j ACCEPT 2>/dev/null || \
+        iptables -I INPUT -i "$_lxc_bridge" -p udp --dport 67 -j ACCEPT 2>/dev/null || true
+      # NAT masquerade for bridge subnet
+      if [[ -n "$_br_subnet" ]]; then
+        iptables -t nat -C POSTROUTING -s "$_br_subnet" ! -d "$_br_subnet" -j MASQUERADE 2>/dev/null || \
+          iptables -t nat -I POSTROUTING -s "$_br_subnet" ! -d "$_br_subnet" -j MASQUERADE 2>/dev/null || true
+      fi
+      # Write resolv.conf into container rootfs before start
+      # Use host's real upstream DNS, not the bridge IP (dnsmasq may forward to 127.0.0.53 which fails in containers)
+      local _resolv="/var/lib/lxc/${HN}/rootfs/etc/resolv.conf"
+      rm -f "$_resolv" 2>/dev/null
+      if [[ -f /run/systemd/resolve/resolv.conf ]]; then
+        grep '^nameserver' /run/systemd/resolve/resolv.conf > "$_resolv"
+      elif [[ -n "$_br_ip" ]]; then
+        echo "nameserver $_br_ip" > "$_resolv"
+      else
+        echo "nameserver 1.1.1.1" > "$_resolv"
+      fi
+    fi
+
     # Start container
     msg_info "Starting container..."
     lxc-start -n "$HN" >>"$BUILD_LOG" 2>&1
-    sleep 3
+    # Kick DHCP inside the container (dhclient for Debian, udhcpc for Alpine)
+    lxc-attach -n "$HN" -- sh -c 'if command -v dhclient >/dev/null 2>&1; then dhclient eth0 2>/dev/null; elif command -v udhcpc >/dev/null 2>&1; then udhcpc -i eth0 -q 2>/dev/null; fi'
+    # Wait for network (up to 20s)
+    local _net_wait=0
+    while [[ $_net_wait -lt 20 ]]; do
+      if lxc-attach -n "$HN" -- ping -c 1 -W 1 1.1.1.1 &>/dev/null; then
+        break
+      fi
+      sleep 2
+      _net_wait=$((_net_wait + 2))
+    done
     msg_ok "Container started"
 
     # Run install script
