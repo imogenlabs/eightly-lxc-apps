@@ -109,7 +109,7 @@ if ! declare -f explain_exit_code &>/dev/null; then
     113) echo "LXC: Under-provisioned — user aborted update" ;;
     114) echo "LXC: Storage too low — user aborted update" ;;
     115) echo "Download: install.func download failed or incomplete" ;;
-    116) echo "Proxmox: Default bridge vmbr0 not found" ;;
+    116) echo "LXC: Default bridge not found (checked /etc/lxc/default.conf, lxcbr0)" ;;
     117) echo "LXC: Container did not reach running state" ;;
     118) echo "LXC: No IP assigned to container after timeout" ;;
     119) echo "Proxmox: No valid storage for rootdir content" ;;
@@ -378,7 +378,7 @@ error_handler() {
     fi
 
     # Offer to remove container if it exists (build errors after container creation)
-    if [[ -n "${CTID:-}" ]] && command -v pct &>/dev/null && pct status "$CTID" &>/dev/null; then
+    if [[ -n "${CTID:-}" ]] && command -v lxc-info &>/dev/null && lxc-info -n "$CTID" -s &>/dev/null; then
       echo ""
       if declare -f msg_custom >/dev/null 2>&1; then
         echo -en "${TAB}❓${TAB}${YW}Remove broken container ${CTID}? (Y/n) [auto-remove in 60s]: ${CL}"
@@ -396,8 +396,8 @@ error_handler() {
           else
             echo -e "${YW}Removing container ${CTID}${CL}"
           fi
-          pct stop "$CTID" &>/dev/null || true
-          pct destroy "$CTID" &>/dev/null || true
+          lxc-stop -n "$CTID" -k &>/dev/null || true
+          lxc-destroy -n "$CTID" -f &>/dev/null || true
           if declare -f msg_ok >/dev/null 2>&1; then
             msg_ok "Container ${CTID} removed"
           else
@@ -419,8 +419,8 @@ error_handler() {
         else
           echo -e "${YW}No response - removing container ${CTID}${CL}"
         fi
-        pct stop "$CTID" &>/dev/null || true
-        pct destroy "$CTID" &>/dev/null || true
+        lxc-stop -n "$CTID" -k &>/dev/null || true
+        lxc-destroy -n "$CTID" -f &>/dev/null || true
         if declare -f msg_ok >/dev/null 2>&1; then
           msg_ok "Container ${CTID} removed"
         else
@@ -538,14 +538,14 @@ _send_abort_telemetry() {
 # - Only acts when:
 #   * CONTAINER_INSTALLING flag is set (during lxc-attach in build_container)
 #   * CTID is set (container was created)
-#   * pct command is available (we're on the Proxmox host, not inside a container)
+#   * lxc-stop is available (we're on the Eight.ly OS host, not inside a container)
 # - Does NOT destroy the container — just stops it for potential debugging
 # ------------------------------------------------------------------------------
 _stop_container_if_installing() {
   [[ "${CONTAINER_INSTALLING:-}" == "true" ]] || return 0
   [[ -n "${CTID:-}" ]] || return 0
-  command -v pct &>/dev/null || return 0
-  pct stop "$CTID" 2>/dev/null || true
+  command -v lxc-info &>/dev/null || return 0
+  lxc-stop -n "$CTID" -t 10 2>/dev/null || true
 }
 
 # ==============================================================================

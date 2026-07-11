@@ -14,7 +14,7 @@
 #   EOS_HOSTNAME=NAME  — Container hostname
 #   EOS_OS=NAME        — OS type (debian, ubuntu, alpine)
 #   EOS_VERSION=VER    — OS version
-#   EOS_BRIDGE=NAME    — Network bridge (default: vmbr0)
+#   EOS_BRIDGE=NAME    — Network bridge (default: auto-detect, lxcbr0 fallback)
 #   EOS_NET=CIDR       — Network config (default: dhcp)
 #   EOS_GATEWAY=IP     — Gateway IP
 #   EOS_VLAN=N         — VLAN tag
@@ -273,6 +273,19 @@ resolve_ip_from_range() {
 
 # --- Base Settings (from build.func, non-interactive) -------------------------
 
+# Detect the host's default LXC bridge (EOS replaces Proxmox's vmbr0 default)
+_eos_default_bridge() {
+  local br
+  br=$(awk '/^[[:space:]]*lxc\.net\.0\.link[[:space:]]*=/ {print $NF}' /etc/lxc/default.conf 2>/dev/null | tail -1)
+  if [[ -z "$br" ]]; then
+    br=$(awk -F= '/^LXC_BRIDGE=/ {gsub(/"/, "", $2); print $2}' /etc/default/lxc-net 2>/dev/null)
+  fi
+  if [[ -z "$br" ]] && ip link show lxcbr0 &>/dev/null; then
+    br="lxcbr0"
+  fi
+  echo "${br:-lxcbr0}"
+}
+
 base_settings() {
   CT_TYPE=${var_unprivileged:-"1"}
 
@@ -329,7 +342,7 @@ base_settings() {
   fi
   HN="$requested_hostname"
 
-  BRG=${var_brg:-"vmbr0"}
+  BRG=${var_brg:-"$(_eos_default_bridge)"}
   NET=${var_net:-"dhcp"}
 
   if is_ip_range "$NET"; then
@@ -454,11 +467,26 @@ install_script() {
 
 # --- Start (non-interactive update mode) --------------------------------------
 
+# EOS-706: detect whether we are inside a container. Update paths may only
+# run in-container; app scripts must never execute against the host shell.
+_eos_inside_container() {
+  [[ -n "${container:-}" ]] && return 0
+  grep -qa 'container=' /proc/1/environ 2>/dev/null && return 0
+  [[ -f /run/systemd/container ]] && return 0
+  return 1
+}
+
 start() {
-  if command -v lxc-create >/dev/null 2>&1; then
-    install_script || return 0
-    return 0
-  else
+  if ! _eos_inside_container; then
+    # Host side: create path only, and only with LXC tooling present
+    if command -v lxc-create >/dev/null 2>&1; then
+      install_script || return 0
+      return 0
+    fi
+    msg_error "Refusing to run app script on the host shell: not inside a container and lxc-create is unavailable (EOS-706 guard)"
+    exit 1
+  fi
+  if _eos_inside_container; then
     # Running inside container — execute update
     VERBOSE="${EOS_VERBOSE:-no}"
     set_std_mode
@@ -495,7 +523,7 @@ build_container() {
   "cpu": ${CORE_COUNT},
   "ram_mb": ${RAM_SIZE},
   "disk_gb": ${DISK_SIZE},
-  "bridge": "${BRG:-vmbr0}",
+  "bridge": "${BRG:-lxcbr0}",
   "net": "${NET:-dhcp}",
   "unprivileged": ${CT_TYPE:-1},
   "gpu": "${ENABLE_GPU:-no}",
@@ -516,7 +544,7 @@ DRYEOF
 
   # --- Actual container creation (all LXC container creation) ---
 
-  NET_VALUE="name=eth0,bridge=${BRG:-vmbr0}"
+  NET_VALUE="name=eth0,bridge=${BRG:-lxcbr0}"
   [[ -n "${MAC:-}" ]] && NET_VALUE+=",hwaddr=$MAC"
   NET_VALUE+=",ip=${NET:-dhcp}"
   [[ -n "${GATE:-}" ]] && NET_VALUE+=",gw=$GATE"
@@ -566,7 +594,7 @@ DRYEOF
   export VERBOSE
   export SSH_ROOT="${SSH}"
   export SSH_AUTHORIZED_KEY
-  export CTID="$CT_ID"
+  export CTID="$HN"  # EOS: lxc-* commands address containers by name
   export CTTYPE="$CT_TYPE"
   export DISK_SIZE CORE_COUNT RAM_SIZE
   export BRG NET GATE MAC VLAN MTU SD NS
@@ -646,13 +674,19 @@ DRYEOF
       echo "lxc.cgroup2.memory.max = ${RAM_SIZE}M" >> "$_lxc_conf"
       echo "lxc.cgroup2.cpu.max = ${CORE_COUNT}00000 100000" >> "$_lxc_conf"
       [[ -n "$FEATURES" ]] && echo "lxc.mount.auto = proc:rw sys:rw cgroup:rw" >> "$_lxc_conf"
-      [[ "${ENABLE_NESTING:-1}" == "1" ]] && echo "lxc.include = /usr/share/lxc/config/nesting.conf" >> "$_lxc_conf"
+      if [[ "${ENABLE_NESTING:-1}" == "1" ]]; then
+        echo "lxc.include = /usr/share/lxc/config/nesting.conf" >> "$_lxc_conf"
+        # AppArmor's with-nesting profile still denies containerd's rbind
+        # mounts (docker-in-LXC). These are privileged appliance containers;
+        # run them unconfined so nested runtimes work (EOS-706).
+        echo "lxc.apparmor.profile = unconfined" >> "$_lxc_conf"
+      fi
+      # Honor --bridge / auto-detected bridge (overrides the template default)
+      [[ -n "${BRG:-}" ]] && echo "lxc.net.0.link = ${BRG}" >> "$_lxc_conf"
     fi
 
     # Ensure LXC bridge firewall rules exist (idempotent)
-    local _lxc_bridge
-    _lxc_bridge=$(awk -F= '/^LXC_BRIDGE=/ {gsub(/"/, "", $2); print $2}' /etc/default/lxc-net 2>/dev/null)
-    _lxc_bridge="${_lxc_bridge:-lxcbr0}"
+    local _lxc_bridge="${BRG:-lxcbr0}"
     if ip link show "$_lxc_bridge" &>/dev/null; then
       local _br_ip
       _br_ip=$(ip -4 addr show "$_lxc_bridge" 2>/dev/null | awk '/inet / {print $2}' | cut -d/ -f1)
@@ -700,12 +734,19 @@ DRYEOF
     done
     msg_ok "Container started"
 
+    # EOS-706 guard: the container MUST be present and RUNNING before any
+    # install step executes. Abort hard instead of ever touching the host.
+    if ! lxc-info -n "$HN" -s 2>/dev/null | grep -q RUNNING; then
+      msg_error "Container ${HN} is not running — aborting before install (see $BUILD_LOG)"
+      exit 1
+    fi
+
     # Run install script
     local install_file="${_AGENT_SCRIPT_DIR}/../install/${var_install}.sh"
     if [[ -f "$install_file" ]]; then
       msg_info "Running install script: ${var_install}.sh"
-      cp "$install_file" "/var/lib/lxc/$HN/rootfs/tmp/${var_install}.sh"
-      lxc-attach -n "$HN" -- bash -c "chmod +x /tmp/${var_install}.sh && /tmp/${var_install}.sh" >>"$BUILD_LOG" 2>&1
+      cp "$install_file" "/var/lib/lxc/$HN/rootfs/root/${var_install}.sh"
+      lxc-attach -n "$HN" -- /bin/sh -c "chmod +x /root/${var_install}.sh && /root/${var_install}.sh" < <(yes "") >>"$BUILD_LOG" 2>&1
       msg_ok "Install script completed"
     fi
   fi
@@ -717,8 +758,9 @@ DRYEOF
 # --- Description (from build.func, kept intact) -------------------------------
 
 description() {
-  CTID="${CT_ID:-${CTID:-}}"
-  IP=$(pct exec "$CTID" ip a s dev eth0 2>/dev/null | awk '/inet / {print $2}' | cut -d/ -f1 || echo "unknown")
+  CTID="${HN:-${CTID:-}}"
+  IP=$(lxc-info -n "${HN:-$CTID}" -iH 2>/dev/null | head -n1)
+  IP="${IP:-unknown}"
 
   DESCRIPTION="<div align='center'><h2>${APP} LXC</h2><p>Created by eos-agent (Eight.ly OS)</p></div>"
   # Description set via EOS API, not LXC config

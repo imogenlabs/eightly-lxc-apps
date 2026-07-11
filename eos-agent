@@ -190,8 +190,8 @@ def cmd_create(args, catalog):
     wrapper = (
         '#!/usr/bin/env bash\n'
         f'source "{agent_func}"\n'
-        '# Now source the CT script, but skip its first line (the upstream source)\n'
-        f'eval "$(tail -n +2 "{ct_script}")"\n'
+        '# Drop any upstream source <(curl ...) line — EOS build functions are already loaded (EOS-706)\n'
+        f'eval "$(grep -Ev \'^[[:space:]]*source <\\(curl\' "{ct_script}")"\n'
     )
 
     print(f"{'DRY RUN: ' if args.dry_run else ''}Creating {app['app']} container...", file=sys.stderr)
@@ -210,6 +210,27 @@ def cmd_create(args, catalog):
 
     if args.verbose and result.stdout:
         print(result.stdout)
+
+    if args.dry_run:
+        return
+
+    # EOS-706: verify the container exists and is RUNNING before claiming success
+    expected_name = (args.hostname or app["app"]).lower().replace(" ", "")
+    check = subprocess.run(
+        ["lxc-info", "-n", expected_name, "-s"],
+        capture_output=True,
+        text=True,
+    )
+    state = check.stdout.strip()
+    if check.returncode != 0 or "RUNNING" not in state:
+        detail = state or check.stderr.strip() or "container not found"
+        print(
+            f"ERROR: create finished but container '{expected_name}' "
+            f"is not running ({detail})",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    print(f"[OK] Container '{expected_name}' is RUNNING", file=sys.stderr)
 
 
 def cmd_update(args, catalog):
@@ -240,13 +261,13 @@ def cmd_update(args, catalog):
     wrapper = (
         '#!/usr/bin/env bash\n'
         f'source "{agent_func}"\n'
-        f'eval "$(tail -n +2 "{ct_script}")"\n'
+        f'eval "$(grep -Ev \'^[[:space:]]*source <\\(curl\' "{ct_script}")"\n'
     )
 
     print(f"Updating {app['app']} on container {args.name}...", file=sys.stderr)
 
     result = subprocess.run(
-        ["pct", "exec", str(args.name), "--", "bash", "-c", wrapper],
+        ["lxc-attach", "-n", str(args.name), "--", "bash", "-c", wrapper],
         env=env,
         capture_output=not args.verbose,
         text=True,
@@ -361,7 +382,7 @@ def main():
     # update
     p_update = subparsers.add_parser("update", help="Update app in container")
     p_update.add_argument("app", help="App name")
-    p_update.add_argument("--name", type=int, required=True, help="Container name")
+    p_update.add_argument("--name", required=True, help="Container name")
     p_update.add_argument("--verbose", "-v", action="store_true", help="Verbose output")
     p_update.set_defaults(func=cmd_update)
 

@@ -206,7 +206,7 @@ explain_exit_code() {
   113) echo "LXC: Under-provisioned — user aborted update" ;;
   114) echo "LXC: Storage too low — user aborted update" ;;
   115) echo "Download: install.func download failed or incomplete" ;;
-  116) echo "Proxmox: Default bridge vmbr0 not found" ;;
+  116) echo "LXC: Default bridge not found (checked /etc/lxc/default.conf, lxcbr0)" ;;
   117) echo "LXC: Container did not reach running state" ;;
   118) echo "LXC: No IP assigned to container after timeout" ;;
   119) echo "Proxmox: No valid storage for rootdir content" ;;
