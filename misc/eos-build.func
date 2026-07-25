@@ -744,9 +744,29 @@ DRYEOF
     # Run install script
     local install_file="${_AGENT_SCRIPT_DIR}/../install/${var_install}.sh"
     if [[ -f "$install_file" ]]; then
+      # Every install script is #!/usr/bin/env bash and uses bashisms (herestring
+      # `source /dev/stdin <<<`). Alpine's base image ships busybox sh and NO
+      # bash, so exec'ing the script failed with lxc-attach's misleading
+      # "No such file or directory" — that is bash missing, not the script.
+      # EOS-835.
+      if [[ "${var_os:-}" == "alpine" ]]; then
+        msg_info "Installing bash (required by the install script)"
+        if ! lxc-attach -n "$HN" -- /bin/sh -c 'command -v bash >/dev/null 2>&1 || apk add --no-cache bash' >>"$BUILD_LOG" 2>&1; then
+          msg_error "Could not install bash in ${HN} — install script cannot run (see $BUILD_LOG)"
+          return 1
+        fi
+        msg_ok "bash available"
+      fi
+
       msg_info "Running install script: ${var_install}.sh"
       cp "$install_file" "/var/lib/lxc/$HN/rootfs/root/${var_install}.sh"
-      lxc-attach -n "$HN" -- /bin/sh -c "chmod +x /root/${var_install}.sh && /root/${var_install}.sh" < <(yes "") >>"$BUILD_LOG" 2>&1
+      # The exit status was previously discarded and "completed" printed
+      # unconditionally, so a failed install looked like a success and left a
+      # half-built container behind (EOS-835).
+      if ! lxc-attach -n "$HN" -- /bin/sh -c "chmod +x /root/${var_install}.sh && /root/${var_install}.sh" < <(yes "") >>"$BUILD_LOG" 2>&1; then
+        msg_error "Install script ${var_install}.sh failed in ${HN} (see $BUILD_LOG)"
+        return 1
+      fi
       msg_ok "Install script completed"
     fi
   fi
