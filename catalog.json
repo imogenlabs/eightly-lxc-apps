@@ -4049,8 +4049,8 @@
       "author": "HydroshieldMKII",
       "has_update_script": true,
       "install_script": "install/guardian-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "other",
+      "category": "ot-misc"
     },
     {
       "file": "gwn-manager.sh",
