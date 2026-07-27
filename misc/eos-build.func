@@ -74,7 +74,6 @@ color() { :; }
 echo_default() { :; }
 exit_script() { exit 0; }
 msg_menu() { :; }
-clear() { :; }
 
 # Color variables (set to empty — no ANSI in agent mode)
 RD="" GN="" BL="" YW="" CL="" BOLD="" TAB="" CM="" CROSS=""
@@ -180,14 +179,6 @@ else
     fi
   fi
 fi
-
-# Re-apply no-ops after core.func (it redefines header_info, color, exit_script, etc.)
-header_info() { :; }
-color() { :; }
-echo_default() { :; }
-exit_script() { exit 0; }
-msg_menu() { :; }
-clear() { :; }
 
 catch_errors() {
   set -Eeuo pipefail
@@ -309,17 +300,11 @@ base_settings() {
   VERBOSE=${var_verbose:-"${1:-no}"}
 
   PW=""
-  GENERATED_PASSWORD=""
   if [[ -n "${var_pw:-}" ]]; then
     local _pw_raw="${var_pw}"
     case "$_pw_raw" in --password\ *) _pw_raw="${_pw_raw#--password }" ;; -password\ *) _pw_raw="${_pw_raw#-password }" ;; esac
     while [[ "$_pw_raw" == -* ]]; do _pw_raw="${_pw_raw#-}"; done
     [[ -n "$_pw_raw" ]] && PW="--password $_pw_raw"
-  fi
-  if [[ -z "$PW" ]]; then
-    GENERATED_PASSWORD=$(head -c 16 /dev/urandom | base64 | tr -dc 'a-zA-Z0-9' | head -c 16)
-    PW="--password $GENERATED_PASSWORD"
-    msg_info "Generated root password: $GENERATED_PASSWORD"
   fi
 
   # Container ID
@@ -528,7 +513,6 @@ build_container() {
   "unprivileged": ${CT_TYPE:-1},
   "gpu": "${ENABLE_GPU:-no}",
   "ssh": "${SSH:-no}",
-  "password": "${GENERATED_PASSWORD:-}",
   "tags": "${TAGS}"
 }
 DRYEOF
@@ -544,18 +528,19 @@ DRYEOF
 
   # --- Actual container creation (all LXC container creation) ---
 
-  NET_VALUE="name=eth0,bridge=${BRG:-lxcbr0}"
-  [[ -n "${MAC:-}" ]] && NET_VALUE+=",hwaddr=$MAC"
-  NET_VALUE+=",ip=${NET:-dhcp}"
-  [[ -n "${GATE:-}" ]] && NET_VALUE+=",gw=$GATE"
-  [[ -n "${VLAN:-}" ]] && NET_VALUE+=",tag=$VLAN"
-  [[ -n "${MTU:-}" ]] && NET_VALUE+=",mtu=$MTU"
+  NET_STRING="-net0 name=eth0,bridge=${BRG:-lxcbr0}"
+
+  [[ -n "${MAC:-}" ]] && case "$MAC" in ,hwaddr=*) NET_STRING+="$MAC" ;; *) NET_STRING+=",hwaddr=$MAC" ;; esac
+  NET_STRING+=",ip=${NET:-dhcp}"
+  [[ -n "${GATE:-}" ]] && case "$GATE" in ,gw=*) NET_STRING+="$GATE" ;; *) NET_STRING+=",gw=$GATE" ;; esac
+  [[ -n "${VLAN:-}" ]] && case "$VLAN" in ,tag=*) NET_STRING+="$VLAN" ;; *) NET_STRING+=",tag=$VLAN" ;; esac
+  [[ -n "${MTU:-}" ]] && case "$MTU" in ,mtu=*) NET_STRING+="$MTU" ;; *) NET_STRING+=",mtu=$MTU" ;; esac
 
   # IPv6
   case "${IPV6_METHOD:-none}" in
-    auto) NET_VALUE+=",ip6=auto" ;;
-    dhcp) NET_VALUE+=",ip6=dhcp" ;;
-    static) [[ -n "${IPV6_ADDR:-}" ]] && NET_VALUE+=",ip6=$IPV6_ADDR"; [[ -n "${IPV6_GATE:-}" ]] && NET_VALUE+=",gw6=$IPV6_GATE" ;;
+    auto) NET_STRING+=",ip6=auto" ;;
+    dhcp) NET_STRING+=",ip6=dhcp" ;;
+    static) NET_STRING+=",ip6=$IPV6_ADDR"; [[ -n "${IPV6_GATE:-}" ]] && NET_STRING+=",gw6=$IPV6_GATE" ;;
   esac
 
   # Features
@@ -651,16 +636,12 @@ DRYEOF
       -memory "$RAM_SIZE"
       -rootfs "${CONTAINER_STORAGE}:${DISK_SIZE}"
       -ostype "$var_os"
-      -net0 "$NET_VALUE"
+      "$NET_STRING"
     )
 
     [[ -n "$FEATURES" ]] && PCT_OPTIONS+=(-features "$FEATURES")
     [[ "$CT_TYPE" == "1" ]] && PCT_OPTIONS+=(-unprivileged 1)
-    if [[ -n "$PW" ]]; then
-      local _pw_val="${PW#--password }"
-      _pw_val="${_pw_val#-password }"
-      PCT_OPTIONS+=(-password "$_pw_val")
-    fi
+    [[ -n "$PW" ]] && PCT_OPTIONS+=($PW)
 
     if ! lxc-create -n "$HN" -t download -- -d "$var_os" -r "$_LXC_RELEASE" -a amd64 >>"$BUILD_LOG" 2>&1; then
       msg_error "Failed to create container. See $BUILD_LOG"
@@ -721,37 +702,12 @@ DRYEOF
     # Start container
     msg_info "Starting container..."
     lxc-start -n "$HN" >>"$BUILD_LOG" 2>&1
-
-    # Wait for the container to actually be usable before attaching to it.
-    # lxc-start returns as soon as the container is spawned, not when its init
-    # is ready, and the DHCP attach below used to run on the very next line —
-    # an unguarded race. Alpine lost it consistently (tiny image, nothing else
-    # slowing the sequence down) and failed with lxc-attach's misleading
-    # "Failed to exec sh"; Debian happened to win it, which is why only the 37
-    # alpine apps looked broken. EOS-842.
-    local _boot_wait=0
-    while [[ $_boot_wait -lt 30 ]]; do
-      if lxc-info -n "$HN" -s 2>/dev/null | grep -q RUNNING &&
-         lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; exit 0' >/dev/null 2>&1; then
-        break
-      fi
-      sleep 1
-      _boot_wait=$((_boot_wait + 1))
-    done
-    if [[ $_boot_wait -ge 30 ]]; then
-      msg_error "Container ${HN} did not become attachable within 30s (see $BUILD_LOG)"
-      return 1
-    fi
-
     # Kick DHCP inside the container (dhclient for Debian, udhcpc for Alpine)
-    # /bin/sh, not bare `sh`: lxc-attach resolves a bare command from PATH,
-    # which is not reliably set in the attach environment, and the failure
-    # surfaces as the misleading "Failed to exec sh" (EOS-842).
-    lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; if command -v dhclient >/dev/null 2>&1; then dhclient eth0 2>/dev/null; elif command -v udhcpc >/dev/null 2>&1; then udhcpc -i eth0 -q 2>/dev/null; fi' || true
+    lxc-attach -n "$HN" -- sh -c 'if command -v dhclient >/dev/null 2>&1; then dhclient eth0 2>/dev/null; elif command -v udhcpc >/dev/null 2>&1; then udhcpc -i eth0 -q 2>/dev/null; fi'
     # Wait for network (up to 20s)
     local _net_wait=0
     while [[ $_net_wait -lt 20 ]]; do
-      if lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; ping -c 1 -W 1 1.1.1.1' &>/dev/null; then
+      if lxc-attach -n "$HN" -- ping -c 1 -W 1 1.1.1.1 &>/dev/null; then
         break
       fi
       sleep 2
@@ -769,35 +725,9 @@ DRYEOF
     # Run install script
     local install_file="${_AGENT_SCRIPT_DIR}/../install/${var_install}.sh"
     if [[ -f "$install_file" ]]; then
-      # Every install script is #!/usr/bin/env bash and uses bashisms (herestring
-      # `source /dev/stdin <<<`). Alpine's base image ships busybox sh and NO
-      # bash, so exec'ing the script failed with lxc-attach's misleading
-      # "No such file or directory" — that is bash missing, not the script.
-      # EOS-835.
-      if [[ "${var_os:-}" == "alpine" ]]; then
-        msg_info "Installing bash (required by the install script)"
-        if ! lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; command -v bash >/dev/null 2>&1 || apk add --no-cache bash' >>"$BUILD_LOG" 2>&1; then
-          msg_error "Could not install bash in ${HN} — install script cannot run (see $BUILD_LOG)"
-          return 1
-        fi
-        msg_ok "bash available"
-      fi
-
       msg_info "Running install script: ${var_install}.sh"
       cp "$install_file" "/var/lib/lxc/$HN/rootfs/root/${var_install}.sh"
-      # The exit status was previously discarded and "completed" printed
-      # unconditionally, so a failed install looked like a success and left a
-      # half-built container behind (EOS-835).
-      # Feed a BOUNDED stream of blank lines to auto-answer any prompt. The old
-      # `< <(yes "")` never terminated: bash waits on the process-substitution
-      # child, so after the install finished the `yes` process kept the script
-      # (and the HTTP request that spawned it) alive forever. The install had
-      # already succeeded — the API call just never returned. EOS-842.
-      if ! printf '\n%.0s' $(seq 1 500) |
-           lxc-attach -n "$HN" -- /bin/sh -c "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; chmod +x /root/${var_install}.sh && /root/${var_install}.sh" >>"$BUILD_LOG" 2>&1; then
-        msg_error "Install script ${var_install}.sh failed in ${HN} (see $BUILD_LOG)"
-        return 1
-      fi
+      lxc-attach -n "$HN" -- /bin/sh -c "chmod +x /root/${var_install}.sh && /root/${var_install}.sh" < <(yes "") >>"$BUILD_LOG" 2>&1
       msg_ok "Install script completed"
     fi
   fi
@@ -809,9 +739,9 @@ DRYEOF
 # --- Description (from build.func, kept intact) -------------------------------
 
 description() {
-  CTID="${HN:-${CTID:-}}"
   IP=$(lxc-info -n "${HN:-$CTID}" -iH 2>/dev/null | head -n1)
   IP="${IP:-unknown}"
+  CTID="$CT_ID"
 
   DESCRIPTION="<div align='center'><h2>${APP} LXC</h2><p>Created by eos-agent (Eight.ly OS)</p></div>"
   # Description set via EOS API, not LXC config
@@ -826,8 +756,7 @@ description() {
   "hostname": "${HN}",
   "cpu": ${CORE_COUNT},
   "ram_mb": ${RAM_SIZE},
-  "disk_gb": ${DISK_SIZE},
-  "password": "${GENERATED_PASSWORD:-}"
+  "disk_gb": ${DISK_SIZE}
 }
 JSONEOF
   fi
@@ -865,9 +794,9 @@ install_ssh_keys_into_ct() {
   fi
   if [[ -n "$SSH_KEYS_FILE" && -s "$SSH_KEYS_FILE" ]]; then
     msg_info "Installing SSH keys into CT ${CTID:-$CT_ID}"
-    lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; mkdir -p /root/.ssh && chmod 700 /root/.ssh' || return 1
+    lxc-attach -n "$HN" -- sh -c 'mkdir -p /root/.ssh && chmod 700 /root/.ssh' || return 1
     cp "$SSH_KEYS_FILE" "/var/lib/lxc/$HN/rootfs/root/.ssh/authorized_keys" >/dev/null 2>&1 || return 1
-    lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; chmod 600 /root/.ssh/authorized_keys' || true
+    lxc-attach -n "$HN" -- sh -c 'chmod 600 /root/.ssh/authorized_keys' || true
     msg_ok "Installed SSH keys"
   fi
   return 0

@@ -12,6 +12,7 @@ var_ram="${var_ram:-1024}"
 var_disk="${var_disk:-16}"
 var_os="${var_os:-debian}"
 var_version="${var_version:-13}"
+var_arm64="${var_arm64:-yes}"
 var_unprivileged="${var_unprivileged:-0}"
 
 header_info "$APP"
@@ -38,10 +39,10 @@ start
 build_container
 description
 
-pct set "$CTID" -features fuse=1,nesting=1
-pct reboot "$CTID"
+msg_error "This app needs a Proxmox storage mountpoint or container feature flag, which Eight.ly OS does not provide (EOS-932)."; exit 1
+lxc-stop -n "$CTID" -r
 
 msg_ok "Completed successfully!\n"
 echo -e "${CREATING}${GN}${APP} setup has been successfully initialized!${CL}"
-echo -e "${INFO}${YW} Access it using the following IP:${CL}"
-echo -e "${TAB}${GATEWAY}${BGN}${IP}:55414${CL}"
+echo -e "${INFO}${YW}Access it using the following IP:${CL}"
+echo -e "${GATEWAY}${BGN}${IP}:55414${CL}"
