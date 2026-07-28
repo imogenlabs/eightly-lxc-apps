@@ -9542,8 +9542,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/solidtime-install.sh",
-      "group": "other",
-      "category": "ot-misc"
+      "group": "tools",
+      "category": "system-admin"
     },
     {
       "file": "sonarqube.sh",
@@ -9903,8 +9903,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/storybook-install.sh",
-      "group": "productivity",
-      "category": "web-tools"
+      "group": "tools",
+      "category": "system-admin"
     },
     {
       "file": "storyteller.sh",
