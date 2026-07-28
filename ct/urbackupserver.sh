@@ -39,7 +39,7 @@ start
 build_container
 description
 
-msg_error "This app needs a Proxmox storage mountpoint or container feature flag, which Eight.ly OS does not provide (EOS-932)."; exit 1
+eos_apply_container_features "$CTID" "fuse=1,nesting=1"
 lxc-stop -n "$CTID" -r
 
 msg_ok "Completed successfully!\n"

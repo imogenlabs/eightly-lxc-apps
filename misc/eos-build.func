@@ -806,3 +806,69 @@ install_ssh_keys_into_ct() {
 if [[ -f "${_AGENT_SCRIPT_DIR}/tools.func" ]]; then
   source "${_AGENT_SCRIPT_DIR}/tools.func"
 fi
+
+
+# EOS-932: attach a real backing volume for an EXISTING container.
+#
+# Proxmox's `pct set <ctid> -mp0 <storage>:<size>,mp=<path>` allocates a
+# sized volume from a storage pool and mounts it. EOS has no per-container
+# LXC storage pool allocation yet (EOS-849's pool registry places VM disks,
+# not LXC mountpoints), so the honest equivalent is a real host directory
+# under /var/lib/eightly/lxc-data/<name>/, bind-mounted into the container
+# via lxc.mount.entry. The directory is created BEFORE the mount is
+# declared — a lxc.mount.entry pointing at a path that does not exist yet is
+# exactly the "looks equivalent but silently missing" failure this ticket
+# exists to avoid. Volume sizing (the Proxmox storage pool's GB figure) is
+# not enforced; nothing asked for a quota, and faking one would be the same
+# mistake in a different shape.
+eos_attach_data_volume() {
+  local _name="$1" _mount_path="$2"
+  local _lxc_conf="/var/lib/lxc/${_name}/config"
+  if [[ ! -f "$_lxc_conf" ]]; then
+    msg_error "No LXC config for ${_name} — cannot attach ${_mount_path}"
+    exit 1
+  fi
+  local _host_dir="/var/lib/eightly/lxc-data/${_name}${_mount_path}"
+  mkdir -p "$_host_dir"
+  local _container_path="${_mount_path#/}"
+  local _entry="lxc.mount.entry = ${_host_dir} ${_container_path} none bind,create=dir 0 0"
+  grep -qF "$_entry" "$_lxc_conf" || echo "$_entry" >> "$_lxc_conf"
+}
+
+# EOS-932: apply container feature flags to an EXISTING container.
+#
+# Proxmox's `pct set <ctid> -features fuse=1,nesting=1` flips container
+# feature flags. build_container() above applies the same flags at CREATE
+# time via FEATURES/PCT_OPTIONS; this writes the identical lxc.* config
+# lines to a container that already exists, so a created-then-modified
+# container ends up with the same config either way.
+eos_apply_container_features() {
+  local _name="$1" _features="$2"
+  local _lxc_conf="/var/lib/lxc/${_name}/config"
+  if [[ ! -f "$_lxc_conf" ]]; then
+    msg_error "No LXC config for ${_name} — cannot apply features ${_features}"
+    exit 1
+  fi
+  local _feat
+  IFS=',' read -ra _eos_feat_list <<<"$_features"
+  for _feat in "${_eos_feat_list[@]}"; do
+    case "$_feat" in
+      fuse=1)
+        grep -qF "lxc.mount.entry = /dev/fuse dev/fuse none bind,optional,create=file 0 0" "$_lxc_conf" || \
+          echo "lxc.mount.entry = /dev/fuse dev/fuse none bind,optional,create=file 0 0" >> "$_lxc_conf"
+        grep -qF "lxc.cgroup2.devices.allow = c 10:229 rwm" "$_lxc_conf" || \
+          echo "lxc.cgroup2.devices.allow = c 10:229 rwm" >> "$_lxc_conf"
+        ;;
+      nesting=1)
+        grep -qF "lxc.include = /usr/share/lxc/config/nesting.conf" "$_lxc_conf" || {
+          echo "lxc.include = /usr/share/lxc/config/nesting.conf" >> "$_lxc_conf"
+          echo "lxc.apparmor.profile = unconfined" >> "$_lxc_conf"
+        }
+        ;;
+      *)
+        msg_error "eos_apply_container_features: unmapped feature '${_feat}' for ${_name}"
+        exit 1
+        ;;
+    esac
+  done
+}
