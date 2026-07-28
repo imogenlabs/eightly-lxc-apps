@@ -246,10 +246,10 @@ msg_info "Attaching data storage volume"
 $STD lxc-stop -n "$CTID"
 if [ "${PROTECT_CT:-}" == "1" ] || [ "${PROTECT_CT:-}" == "yes" ]; then
   $STD true # EOS: no delete-protection flag
-  $STD msg_error "This app needs a Proxmox storage mountpoint or container feature flag, which Eight.ly OS does not provide (EOS-932)."; exit 1
+  $STD eos_attach_data_volume "$CTID" "/opt/authentik-data"
   $STD true # EOS: no delete-protection flag
 else
-  $STD msg_error "This app needs a Proxmox storage mountpoint or container feature flag, which Eight.ly OS does not provide (EOS-932)."; exit 1
+  $STD eos_attach_data_volume "$CTID" "/opt/authentik-data"
 fi
 $STD lxc-start -n "$CTID"
 for i in {1..10}; do
