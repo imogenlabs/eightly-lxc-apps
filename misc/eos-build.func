@@ -25,6 +25,7 @@
 #   EOS_SSH_KEY=KEY    — SSH authorized key
 #   EOS_UNPRIVILEGED=0|1 — Container type
 #   EOS_GPU=yes|no     — GPU passthrough
+#   EOS_GPU_DEVICES=…  — Space-separated host device nodes to bind (empty = bind every GPU node present)
 #   EOS_VERBOSE=yes|no — Verbose mode
 #   EOS_TAGS=t1;t2     — Additional tags
 #   EOS_STORAGE=NAME   — Container storage
@@ -664,6 +665,9 @@ DRYEOF
       fi
       # Honor --bridge / auto-detected bridge (overrides the template default)
       [[ -n "${BRG:-}" ]] && echo "lxc.net.0.link = ${BRG}" >> "$_lxc_conf"
+      # GPU passthrough (EOS-1623): device entries must be in the config
+      # BEFORE lxc-start, so setup_hwaccel finds the nodes on first boot.
+      [[ "${ENABLE_GPU:-no}" == "yes" ]] && eos_attach_gpu_devices "$HN"
     fi
 
     # Ensure LXC bridge firewall rules exist (idempotent)
@@ -871,4 +875,48 @@ eos_apply_container_features() {
         ;;
     esac
   done
+}
+
+# EOS-1623: attach GPU device nodes to a container config.
+#
+# The product decides WHICH card this container was given (internal/gpuassign
+# ownership — a card handed to a VM or Nova is never also handed to a
+# container) and passes the exact host device nodes in EOS_GPU_DEVICES.
+# Standalone use (eos-agent CLI without the product) binds every GPU node
+# present on the host. Same shape as the fuse block above: a
+# lxc.cgroup2.devices.allow line plus a lxc.mount.entry per node, each
+# guarded by grep so reruns stay idempotent. EOS_LXC_CONF_DIR is a test
+# seam; real hosts never set it.
+eos_attach_gpu_devices() {
+  local _name="$1"
+  local _lxc_conf="${EOS_LXC_CONF_DIR:-/var/lib/lxc}/${_name}/config"
+  if [[ ! -f "$_lxc_conf" ]]; then
+    msg_error "No LXC config for ${_name} — cannot attach GPU devices"
+    exit 1
+  fi
+  local _devices="${EOS_GPU_DEVICES:-}"
+  if [[ -z "$_devices" ]]; then
+    local _d
+    for _d in /dev/dri/card* /dev/dri/renderD* /dev/nvidia[0-9]* /dev/nvidiactl /dev/nvidia-uvm /dev/nvidia-uvm-tools /dev/nvidia-modeset /dev/kfd; do
+      [[ -e "$_d" ]] && _devices="${_devices:+${_devices} }${_d}"
+    done
+  fi
+  if [[ -z "$_devices" ]]; then
+    msg_warn "GPU requested but no GPU device nodes exist on this host — container created without hardware acceleration"
+    return 0
+  fi
+  local _dev _maj _min
+  for _dev in $_devices; do
+    if [[ ! -c "$_dev" ]]; then
+      msg_warn "Skipping ${_dev}: not a character device on this host"
+      continue
+    fi
+    _maj=$((16#$(stat -c '%t' "$_dev")))
+    _min=$((16#$(stat -c '%T' "$_dev")))
+    grep -qF "lxc.cgroup2.devices.allow = c ${_maj}:${_min} rwm" "$_lxc_conf" || \
+      echo "lxc.cgroup2.devices.allow = c ${_maj}:${_min} rwm" >> "$_lxc_conf"
+    grep -qF "lxc.mount.entry = ${_dev} ${_dev#/} none bind,optional,create=file 0 0" "$_lxc_conf" || \
+      echo "lxc.mount.entry = ${_dev} ${_dev#/} none bind,optional,create=file 0 0" >> "$_lxc_conf"
+  done
+  msg_ok "GPU devices attached: ${_devices}"
 }
