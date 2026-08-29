@@ -121,6 +121,7 @@ All configuration via `EOS_*` environment variables — no interactive prompts.
 | `EOS_SSH` | Enable SSH (yes/no) | no |
 | `EOS_SSH_KEY` | SSH authorized key | — |
 | `EOS_GPU` | GPU passthrough (yes/no) | no |
+| `EOS_GPU_DEVICES` | Space-separated host device nodes to bind for GPU passthrough | Empty = bind every GPU node present |
 | `EOS_TUN` | TUN device (yes/no) | no |
 | `EOS_FUSE` | FUSE support (yes/no) | no |
 | `EOS_UNPRIVILEGED` | Container type (0=priv, 1=unpriv) | App default |
