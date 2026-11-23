@@ -75,7 +75,10 @@ function update_script() {
     $STD curl -fsSL https://github.com/filebrowser/filebrowser/releases/download/v2.23.0/linux-$(arch_resolve)-filebrowser.tar.gz | tar -xzv -C /usr/local/bin
     $STD filebrowser config init -a '0.0.0.0'
     $STD filebrowser config set -a '0.0.0.0'
-    $STD filebrowser users add admin community-scripts.org --perm.admin
+    if [[ -z "${EOS_ADMIN_PASSWORD:-}" ]]; then
+      EOS_ADMIN_PASSWORD=$(openssl rand -hex 24) || exit 1
+    fi
+    $STD filebrowser users add admin "$EOS_ADMIN_PASSWORD" --perm.admin
     msg_ok "Installed FileBrowser"
 
     msg_info "Creating Service"
@@ -95,7 +98,7 @@ WantedBy=default.target" >$service_path
 
     msg_ok "Completed successfully!\n"
     echo -e "FileBrowser should be reachable by going to the following URL.
-         ${BL}http://$LOCAL_IP:8080${CL}   admin|community-scripts.org\n"
+         ${BL}http://$LOCAL_IP:8080${CL}   admin|${EOS_ADMIN_PASSWORD}\n"
     exit
   fi
 }

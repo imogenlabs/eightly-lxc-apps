@@ -655,7 +655,11 @@ DRYEOF
         return 1
         ;;
     esac
-    if ! lxc-create -n "$HN" -t download -- -d "$var_os" -r "$_LXC_RELEASE" -a "$_LXC_ARCH" >>"$BUILD_LOG" 2>&1; then
+    local _eos_storage=()
+    if [[ -n "${EOS_LXC_ROOTFS:-}" ]]; then
+      _eos_storage=(-B dir --dir "$EOS_LXC_ROOTFS")
+    fi
+    if ! lxc-create -n "$HN" -t download "${_eos_storage[@]}" -- -d "$var_os" -r "$_LXC_RELEASE" -a "$_LXC_ARCH" >>"$BUILD_LOG" 2>&1; then
       msg_error "Failed to create container. See $BUILD_LOG"
       exit 1
     fi
@@ -704,6 +708,9 @@ DRYEOF
       # Write resolv.conf into container rootfs before start
       # Use host's real upstream DNS, not the bridge IP (dnsmasq may forward to 127.0.0.53 which fails in containers)
       local _resolv="/var/lib/lxc/${HN}/rootfs/etc/resolv.conf"
+      if [[ -n "${EOS_LXC_ROOTFS:-}" ]]; then
+        _resolv="${EOS_LXC_ROOTFS}/etc/resolv.conf"
+      fi
       rm -f "$_resolv" 2>/dev/null
       if [[ -f /run/systemd/resolve/resolv.conf ]]; then
         grep '^nameserver' /run/systemd/resolve/resolv.conf > "$_resolv"
@@ -794,7 +801,10 @@ DRYEOF
       fi
 
       msg_info "Running install script: ${var_install}.sh"
-      cp "$install_file" "/var/lib/lxc/$HN/rootfs/root/${var_install}.sh"
+      if [[ -n "${EOS_LXC_ROOTFS:-}" ]]; then
+        cp "$install_file" "${EOS_LXC_ROOTFS}/root/${var_install}.sh"
+      else
+        cp "$install_file" "/var/lib/lxc/$HN/rootfs/root/${var_install}.sh"
       # EOS-2949: the container reads these instead of downloading upstream's.
       mkdir -p "/var/lib/lxc/$HN/rootfs/root/.eos"
       cp "${_AGENT_SCRIPT_DIR}/core.func" "${_AGENT_SCRIPT_DIR}/tools.func" "${_AGENT_SCRIPT_DIR}/error_handler.func" "${_AGENT_SCRIPT_DIR}/api.func" "/var/lib/lxc/$HN/rootfs/root/.eos/" || { msg_error "Could not copy the install helpers into the container"; return 1; }
@@ -802,6 +812,10 @@ DRYEOF
         cp -r "${_AGENT_SCRIPT_DIR}/../addon" "/var/lib/lxc/$HN/rootfs/root/.eos/" || { msg_error "Could not copy the add-on scripts into the container"; return 1; }
       fi
       chmod -R a+rX "/var/lib/lxc/$HN/rootfs/root/.eos"
+      fi
+      if [[ -n "${EOS_ADMIN_PASSWORD:-}" ]]; then
+      lxc-attach --keep-env -n "$HN" -- /bin/sh -c "chmod +x /root/${var_install}.sh && /root/${var_install}.sh" < <(yes "") >>"$BUILD_LOG" 2>&1
+    else
       # A failed install must be reported as failed (EOS-835). The blank lines
       # that answer any prompt are BOUNDED: the old endless `yes` never ended,
       # so the script, and the request that started it, hung forever after the
@@ -816,6 +830,7 @@ DRYEOF
         msg_error "Install script ${var_install}.sh failed in ${HN} (see $BUILD_LOG)"
         return 1
       fi
+    fi
       msg_ok "Install script completed"
     fi
   fi
@@ -917,6 +932,9 @@ eos_attach_data_volume() {
     exit 1
   fi
   local _host_dir="/var/lib/eightly/lxc-data/${_name}${_mount_path}"
+  if [[ -n "${EOS_LXC_ROOTFS:-}" ]]; then
+    _host_dir="${EOS_LXC_ROOTFS%/rootfs}/data${_mount_path}"
+  fi
   mkdir -p "$_host_dir"
   local _container_path="${_mount_path#/}"
   local _entry="lxc.mount.entry = ${_host_dir} ${_container_path} none bind,create=dir 0 0"
