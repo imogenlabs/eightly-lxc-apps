@@ -823,9 +823,6 @@ DRYEOF
       fi
       chmod -R a+rX "/var/lib/lxc/$HN/rootfs/root/.eos"
       fi
-      if [[ -n "${EOS_ADMIN_PASSWORD:-}" ]]; then
-      lxc-attach --keep-env -n "$HN" -- /bin/sh -c "chmod +x /root/${var_install}.sh && /root/${var_install}.sh" < <(yes "") >>"$BUILD_LOG" 2>&1
-    else
       # A failed install must be reported as failed (EOS-835). The blank lines
       # that answer any prompt are BOUNDED: the old endless `yes` never ended,
       # so the script, and the request that started it, hung forever after the
@@ -840,7 +837,6 @@ DRYEOF
         msg_error "Install script ${var_install}.sh failed in ${HN} (see $BUILD_LOG)"
         return 1
       fi
-    fi
       msg_ok "Install script completed"
     fi
   fi
