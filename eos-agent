@@ -188,6 +188,7 @@ def cmd_create(args, catalog):
     if args.verbose:
         env["EOS_VERBOSE"] = "yes"
 
+    env["EOS_CT_FILE"] = app["file"]  # EOS-2949: copied into the container for updates
     # Patch the script to use agent-build.func instead of upstream build.func
     # We use a bash wrapper that sources agent-build.func then runs the script body
     agent_func = str(AGENT_BUILD_FUNC)
@@ -284,8 +285,10 @@ def cmd_update(args, catalog):
         text=True,
     )
 
+    # EOS-2949: the container updates itself from the scripts it was installed
+    # with (/usr/bin/update); the host's own copies are not inside it.
     result = subprocess.run(
-        ["lxc-attach", "-n", str(args.name), "--", "bash", "-c", wrapper],
+        ["lxc-attach", "-n", str(args.name), "--", "/usr/bin/update"],
         env=env,
         capture_output=not args.verbose,
         text=True,

@@ -751,7 +751,7 @@ DRYEOF
     # Wait for network (up to 20s)
     local _net_wait=0
     while [[ $_net_wait -lt 60 ]]; do
-      if lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; ping -c 1 -W 1 1.1.1.1' &>/dev/null; then
+      if lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; grep -qE "^[^[:space:]]+[[:space:]]+00000000[[:space:]]" /proc/net/route' &>/dev/null; then
         break
       fi
       sleep 2
@@ -807,9 +807,19 @@ DRYEOF
         cp "$install_file" "/var/lib/lxc/$HN/rootfs/root/${var_install}.sh"
       # EOS-2949: the container reads these instead of downloading upstream's.
       mkdir -p "/var/lib/lxc/$HN/rootfs/root/.eos"
-      cp "${_AGENT_SCRIPT_DIR}/core.func" "${_AGENT_SCRIPT_DIR}/tools.func" "${_AGENT_SCRIPT_DIR}/error_handler.func" "${_AGENT_SCRIPT_DIR}/api.func" "/var/lib/lxc/$HN/rootfs/root/.eos/" || { msg_error "Could not copy the install helpers into the container"; return 1; }
-      if [[ -d "${_AGENT_SCRIPT_DIR}/../addon" ]]; then
-        cp -r "${_AGENT_SCRIPT_DIR}/../addon" "/var/lib/lxc/$HN/rootfs/root/.eos/" || { msg_error "Could not copy the add-on scripts into the container"; return 1; }
+      cp "${_AGENT_SCRIPT_DIR}/core.func" "${_AGENT_SCRIPT_DIR}/tools.func" "${_AGENT_SCRIPT_DIR}/error_handler.func" "${_AGENT_SCRIPT_DIR}/api.func" "${_AGENT_SCRIPT_DIR}/eos-build.func" "${_AGENT_SCRIPT_DIR}/eos-update.sh" "/var/lib/lxc/$HN/rootfs/root/.eos/" || { msg_error "Could not copy the install helpers into the container"; return 1; }
+      # The app's own script, so /usr/bin/update can run its update step later.
+      mkdir -p "/var/lib/lxc/$HN/rootfs/root/.eos/ct"
+      local _eos_ct="${EOS_CT_FILE:-${NSAPP}.sh}" _eos_to
+      cp "${_AGENT_SCRIPT_DIR}/../ct/$_eos_ct" "/var/lib/lxc/$HN/rootfs/root/.eos/ct/" || { msg_error "Could not copy the app script into the container"; return 1; }
+      printf '%s\n' "${_eos_ct%.sh}" >"/var/lib/lxc/$HN/rootfs/root/.eos/app"
+      _eos_to=$(grep -o 'eos-update.sh [A-Za-z0-9._-]*' "${_AGENT_SCRIPT_DIR}/../ct/$_eos_ct" || true)
+      for _eos_to in ${_eos_to//eos-update.sh/}; do
+        cp "${_AGENT_SCRIPT_DIR}/../ct/$_eos_to.sh" "/var/lib/lxc/$HN/rootfs/root/.eos/ct/" || { msg_error "Could not copy the script $_eos_to updates to"; return 1; }
+      done
+      # Add-ons live under misc/ so they travel in the update server's bundle.
+      if [[ -d "${_AGENT_SCRIPT_DIR}/addon" ]]; then
+        cp -r "${_AGENT_SCRIPT_DIR}/addon" "/var/lib/lxc/$HN/rootfs/root/.eos/" || { msg_error "Could not copy the add-on scripts into the container"; return 1; }
       fi
       chmod -R a+rX "/var/lib/lxc/$HN/rootfs/root/.eos"
       fi
