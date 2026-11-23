@@ -19,6 +19,7 @@ License: MIT
 import argparse
 import json
 import os
+import secrets
 import subprocess
 import sys
 from pathlib import Path
@@ -153,6 +154,10 @@ def cmd_create(args, catalog):
 
     # Build environment with overrides
     env = os.environ.copy()
+    admin_login = {'monica': 'admin@local.com', 'npmplus': 'admin@local.com', 'nodebb': 'admin', 'kimai': 'admin', 'archivebox': 'admin'}.get(Path(app['file']).stem, '')
+    show_password = bool(admin_login and not env.get('EOS_ADMIN_PASSWORD'))
+    if show_password:
+        env['EOS_ADMIN_PASSWORD'] = secrets.token_hex(24)
     if args.cpu:
         env["EOS_CPU"] = str(args.cpu)
     if args.ram:
@@ -231,6 +236,8 @@ def cmd_create(args, catalog):
         )
         sys.exit(1)
     print(f"[OK] Container '{expected_name}' is RUNNING", file=sys.stderr)
+    if show_password:
+        print(f"Sign in as {admin_login}. Save this password now; it is shown only once: {env['EOS_ADMIN_PASSWORD']}")
 
 
 def cmd_update(args, catalog):
