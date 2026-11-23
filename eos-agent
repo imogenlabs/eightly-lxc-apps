@@ -266,6 +266,17 @@ def cmd_update(args, catalog):
 
     print(f"Updating {app['app']} on container {args.name}...", file=sys.stderr)
 
+    # The wrapper is bash and Alpine's base image has none, which surfaces as
+    # lxc-attach's misleading "No such file or directory". Install it first if
+    # it is missing, same as the create path in eos-build.func (EOS-835).
+    subprocess.run(
+        ["lxc-attach", "-n", str(args.name), "--", "/bin/sh", "-c",
+         "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; "
+         "command -v bash >/dev/null 2>&1 || (command -v apk >/dev/null 2>&1 && apk add --no-cache bash)"],
+        capture_output=True,
+        text=True,
+    )
+
     result = subprocess.run(
         ["lxc-attach", "-n", str(args.name), "--", "bash", "-c", wrapper],
         env=env,

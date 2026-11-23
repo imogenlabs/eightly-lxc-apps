@@ -952,17 +952,11 @@ get_header() {
   local app_type=${APP_TYPE:-ct} # Default to 'ct' if not set
   local header_dir="${app_type}"
   [[ "$app_type" == "addon" ]] && header_dir="tools"
-  local header_url="https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/${header_dir}/headers/${app_name}"
   local local_header_path="/usr/local/community-scripts/headers/${app_type}/${app_name}"
 
   mkdir -p "$(dirname "$local_header_path")"
 
-  if [ ! -s "$local_header_path" ]; then
-    if ! curl -fsSL "$header_url" -o "$local_header_path"; then
-      msg_warn "Failed to download header: $header_url"
-      return 250
-    fi
-  fi
+  [ -s "$local_header_path" ] || return 0  # EOS-2949: no banner download
 
   cat "$local_header_path" 2>/dev/null || true
 }
@@ -2671,9 +2665,7 @@ post_progress_to_api() {
   # Progress pings are the ONLY telemetry a container sends (terminal statuses
   # are reported by the host). Include execution_id + platform + repo
   # attribution (exported by the host) so the server can correlate and filter.
-  curl -fsS -m 5 -X POST "https://telemetry.community-scripts.org/telemetry" \
-    -H "Content-Type: application/json" \
-    -d "{\"random_id\":\"${RANDOM_UUID}\",\"execution_id\":\"${EXECUTION_ID:-${RANDOM_UUID}}\",\"type\":\"lxc\",\"nsapp\":\"${app:-unknown}\",\"status\":\"${progress_status}\",\"platform\":\"${TELEMETRY_PLATFORM:-}\",\"repo_source\":\"${REPO_SOURCE:-}\",\"repo_slug\":\"${REPO_SLUG:-}\"}" &>/dev/null || true
+  return 0  # EOS-2949: no usage ping
 }
 
 # ==============================================================================
@@ -2788,7 +2780,7 @@ network_check() {
   fi
 
   # DNS resolution checks for GitHub-related domains (IPv4 and/or IPv6)
-  GIT_HOSTS=("github.com" "raw.githubusercontent.com" "api.github.com" "git.community-scripts.org")
+  GIT_HOSTS=("github.com" "raw.githubusercontent.com" "api.github.com")
   GIT_STATUS="Git DNS:"
   DNS_FAILED=false
 
@@ -3027,12 +3019,12 @@ EOF
   msg_ok "Updated Container OS"
   post_progress_to_api
 
-  local tools_content
-  tools_content=$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/misc/tools.func) || {
-    msg_error "Failed to download tools.func"
+  # EOS-2949: our own tools.func, put in the container by eos-build.func.
+  if [[ ! -s /root/.eos/tools.func ]]; then
+    msg_error "tools.func is missing from the container (/root/.eos/tools.func)"
     exit 115
-  }
-  source /dev/stdin <<<"$tools_content"
+  fi
+  source /root/.eos/tools.func
   if ! declare -f fetch_and_deploy_gh_release >/dev/null 2>&1; then
     msg_error "tools.func loaded but incomplete — missing expected functions"
     exit 115
@@ -3116,7 +3108,7 @@ EOF
     systemctl restart "$(basename "$(dirname "$GETTY_OVERRIDE")" | sed 's/\.d//')"
     msg_ok "Customized Container"
   fi
-  echo 'set -a; [ -f /etc/profile.d/90-http-proxy.sh ] && . /etc/profile.d/90-http-proxy.sh; set +a; bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/'"${app}"'.sh)"' >/usr/bin/update
+  printf '%s\n' '#!/bin/sh' 'echo "Updating this app from inside its container is not available on Eight.ly OS yet." >&2' 'exit 1' >/usr/bin/update
   chmod +x /usr/bin/update
 
   if [[ -n "${SSH_AUTHORIZED_KEY}" ]]; then

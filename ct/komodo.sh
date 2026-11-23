@@ -21,7 +21,7 @@ variables
 color
 catch_errors
 
-ADDON_SCRIPT="https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/addon/komodo.sh"
+ADDON_SCRIPT="/root/.eos/addon/komodo.sh"
 
 function update_script() {
   header_info
@@ -36,7 +36,7 @@ function update_script() {
   msg_warn "⚠️  ${APP} has been migrated to an addon script."
   echo ""
   msg_info "This is a one-time migration. After this, you can update ${APP} anytime with:"
-  echo -e "${TAB}${TAB}${GN}update_komodo${CL}  or  ${GN}bash <(curl -fsSL ${ADDON_SCRIPT})${CL}"
+  echo -e "${TAB}${TAB}${GN}update_komodo${CL}  or  ${GN}bash ${ADDON_SCRIPT}${CL}"
   echo ""
   read -r -p "${TAB}Migrate update function now? [y/N]: " CONFIRM
   if [[ ! "${CONFIRM,,}" =~ ^(y|yes)$ ]]; then
@@ -58,7 +58,7 @@ function update_script() {
   msg_info "Migrating update function"
   TMP_UPDATE=$(mktemp)
   cat <<'MIGRATION_EOF' >"$TMP_UPDATE"
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/addon/komodo.sh)"
+bash /root/.eos/addon/komodo.sh
 MIGRATION_EOF
   mv "$TMP_UPDATE" /usr/bin/update
   chmod +x /usr/bin/update
@@ -67,7 +67,7 @@ MIGRATION_EOF
   msg_ok "Migration complete"
 
   msg_info "Running addon update"
-  type=update bash <(curl -fsSL "${ADDON_SCRIPT}")
+  type=update bash "${ADDON_SCRIPT}"
   exit
 }
 

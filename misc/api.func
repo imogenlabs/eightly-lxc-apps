@@ -43,7 +43,7 @@
 # ==============================================================================
 # Telemetry Configuration
 # ==============================================================================
-TELEMETRY_URL="${TELEMETRY_URL:-https://telemetry.community-scripts.org/telemetry}"
+TELEMETRY_URL=""  # EOS-2949: no usage reporting
 
 # Timeout for progress pings (seconds)
 TELEMETRY_TIMEOUT=5
@@ -857,6 +857,7 @@ EOF
 # - Returns 0 on HTTP 2xx, 1 otherwise. Never raises errors.
 # ------------------------------------------------------------------------------
 _tm_send() {
+  return 0  # EOS-2949: nothing is sent
   local payload="$1"
   local timeout="${2:-$TELEMETRY_TIMEOUT}"
   local attempts="${3:-1}"

@@ -190,7 +190,7 @@
       "has_update_script": true,
       "install_script": "install/alpine-borgbackup-server-install.sh",
       "group": "backup",
-      "category": "bk-snapshot"
+      "category": "bk-other"
     },
     {
       "file": "alpine-caddy.sh",
@@ -382,8 +382,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/alpine-ironclaw-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "alpine-it-tools.sh",
@@ -447,7 +447,7 @@
       "has_update_script": true,
       "install_script": "install/alpine-loki-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "tools-other"
     },
     {
       "file": "alpine-mariadb.sh",
@@ -577,8 +577,7 @@
       "has_update_script": true,
       "install_script": "install/alpine-prometheus-install.sh",
       "group": "other",
-      "category": "ot-analytics",
-      "icon": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/prometheus.png"
+      "category": "ot-analytics"
     },
     {
       "file": "alpine-rclone.sh",
@@ -665,7 +664,7 @@
       "has_update_script": true,
       "install_script": "install/alpine-rustdeskserver-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "status-uptime"
     },
     {
       "file": "alpine-rustypaste.sh",
@@ -729,8 +728,8 @@
       "author": "tremor021 (Slavi\u0161a Are\u017eina)",
       "has_update_script": true,
       "install_script": "install/alpine-teamspeak-server-install.sh",
-      "group": "network",
-      "category": "messaging"
+      "group": "productivity",
+      "category": "communication"
     },
     {
       "file": "alpine-tinyauth.sh",
@@ -969,8 +968,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/anchor-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "notes-wikis"
     },
     {
       "file": "anytype-server.sh",
@@ -991,8 +990,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/anytype-server-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "notes-wikis"
     },
     {
       "file": "apache-airflow.sh",
@@ -1013,8 +1012,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/apache-airflow-install.sh",
-      "group": "network",
-      "category": "web-servers"
+      "group": "productivity",
+      "category": "automation"
     },
     {
       "file": "apache-cassandra.sh",
@@ -1034,8 +1033,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/apache-cassandra-install.sh",
-      "group": "network",
-      "category": "web-servers"
+      "group": "tools",
+      "category": "databases"
     },
     {
       "file": "apache-couchdb.sh",
@@ -1054,8 +1053,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/apache-couchdb-install.sh",
-      "group": "network",
-      "category": "web-servers"
+      "group": "tools",
+      "category": "databases"
     },
     {
       "file": "apache-guacamole.sh",
@@ -1096,8 +1095,8 @@
       "author": "Andy Grunwald (andygrunwald)",
       "has_update_script": true,
       "install_script": "install/apache-tika-install.sh",
-      "group": "network",
-      "category": "web-servers"
+      "group": "productivity",
+      "category": "office-docs"
     },
     {
       "file": "apache-tomcat.sh",
@@ -1220,8 +1219,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/aria2-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "downloaders",
+      "category": "dl-other"
     },
     {
       "file": "asterisk.sh",
@@ -1241,8 +1240,8 @@
       "author": "michelroegl-brunner",
       "has_update_script": true,
       "install_script": "install/asterisk-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "messaging"
     },
     {
       "file": "audiobookshelf.sh",
@@ -1518,8 +1517,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/beaverhabits-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "task-management"
     },
     {
       "file": "bentopdf.sh",
@@ -1708,8 +1707,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/bookorbit-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "media",
+      "category": "books"
     },
     {
       "file": "bookstack.sh",
@@ -1853,8 +1852,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/casaos-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "cloud",
+      "category": "cl-other"
     },
     {
       "file": "certimate.sh",
@@ -1876,8 +1875,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/certimate-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "security",
+      "category": "sec-certs"
     },
     {
       "file": "changedetection.sh",
@@ -1917,8 +1916,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/channels-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "media-video",
+      "category": "mv-pvr"
     },
     {
       "file": "checkmate.sh",
@@ -1958,8 +1957,8 @@
       "author": "Michel Roegl-Brunner (michelroegl-brunner)",
       "has_update_script": true,
       "install_script": "install/checkmk-install.sh",
-      "group": "other",
-      "category": "ot-analytics"
+      "group": "tools",
+      "category": "status-uptime"
     },
     {
       "file": "cleanuparr.sh",
@@ -1978,8 +1977,8 @@
       "author": "Lucas Zampieri (zampierilucas) | MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/cleanuparr-install.sh",
-      "group": "downloaders",
-      "category": "dl-other",
+      "group": "media",
+      "category": "arr-tools",
       "icon": "https://raw.githubusercontent.com/Cleanuparr/Cleanuparr/main/Logo/256.png"
     },
     {
@@ -2022,8 +2021,8 @@
       "author": "mathiasnagler",
       "has_update_script": true,
       "install_script": "install/cliproxyapi-install.sh",
-      "group": "network",
-      "category": "web-servers"
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "cloudflare-ddns.sh",
@@ -2108,7 +2107,7 @@
       "has_update_script": true,
       "install_script": "install/cockpit-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "status-uptime"
     },
     {
       "file": "comfyui.sh",
@@ -2231,8 +2230,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/coredns-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "dns"
     },
     {
       "file": "cosmos.sh",
@@ -2252,8 +2251,8 @@
       "author": "Michel Roegl-Brunner (michelroegl-brunner)",
       "has_update_script": true,
       "install_script": "install/cosmos-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "cloud",
+      "category": "cl-other"
     },
     {
       "file": "crafty-controller.sh",
@@ -2272,8 +2271,8 @@
       "author": "CrazyWolf13",
       "has_update_script": true,
       "install_script": "install/crafty-controller-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "game-servers",
+      "category": "gs-other"
     },
     {
       "file": "cronicle.sh",
@@ -2594,8 +2593,8 @@
       "author": "DragoQC | Co-Author: nickheyer",
       "has_update_script": true,
       "install_script": "install/discopanel-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "game-servers",
+      "category": "gs-other"
     },
     {
       "file": "dispatcharr.sh",
@@ -2825,8 +2824,8 @@
       "author": "Kristian Skov",
       "has_update_script": true,
       "install_script": "install/dotnetaspwebapi-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "other",
+      "category": "ot-misc"
     },
     {
       "file": "drawdb.sh",
@@ -2847,7 +2846,7 @@
       "has_update_script": true,
       "install_script": "install/drawdb-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "databases"
     },
     {
       "file": "drawio.sh",
@@ -2929,8 +2928,8 @@
       "author": "Joerg Heinemann (heinemannj)",
       "has_update_script": true,
       "install_script": "install/ebusd-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "automation"
     },
     {
       "file": "elementsynapse.sh",
@@ -2969,8 +2968,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/emby-install.sh",
-      "group": "media",
-      "category": "music",
+      "group": "media-video",
+      "category": "mv-streaming",
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/emby-logo.png"
     },
     {
@@ -3034,8 +3033,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/erpnext-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "crm-hr"
     },
     {
       "file": "ersatztv.sh",
@@ -3077,8 +3076,8 @@
       "author": "John Lombardo (programbo)",
       "has_update_script": true,
       "install_script": "install/espconnect-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "home-automation",
+      "category": "ha-sensors"
     },
     {
       "file": "esphome.sh",
@@ -3247,8 +3246,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/fhem-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "automation"
     },
     {
       "file": "fileflows.sh",
@@ -3458,8 +3457,8 @@
       "author": "Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/foldergram-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "media",
+      "category": "photos"
     },
     {
       "file": "forgejo-runner.sh",
@@ -3580,8 +3579,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/fumadocs-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "notes-wikis"
     },
     {
       "file": "garage.sh",
@@ -3685,8 +3684,8 @@
       "author": "CrazyWolf13",
       "has_update_script": true,
       "install_script": "install/gitea-mirror-install.sh",
-      "group": "tools",
-      "category": "dev-tools"
+      "group": "other",
+      "category": "ot-misc"
     },
     {
       "file": "gitea.sh",
@@ -3727,7 +3726,7 @@
       "has_update_script": true,
       "install_script": "install/github-runner-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "dev-tools"
     },
     {
       "file": "glance.sh",
@@ -3767,8 +3766,8 @@
       "author": "Giovanni Pellerano (evilaliv3)",
       "has_update_script": true,
       "install_script": "install/globaleaks-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "security",
+      "category": "sec-other"
     },
     {
       "file": "glpi.sh",
@@ -4070,8 +4069,8 @@
       "author": "Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/gwn-manager-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "network-other"
     },
     {
       "file": "headscale.sh",
@@ -4154,8 +4153,8 @@
       "author": "Stephen Chin (steveonjava)",
       "has_update_script": true,
       "install_script": "install/hermesagent-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "hev-socks5-server.sh",
@@ -4307,7 +4306,7 @@
       "has_update_script": true,
       "install_script": "install/homelable-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "status-uptime"
     },
     {
       "file": "homepage.sh",
@@ -4431,8 +4430,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/hyperion-install.sh",
-      "group": "tools",
-      "category": "system-admin",
+      "group": "home-automation",
+      "category": "ha-other",
       "icon": "https://raw.githubusercontent.com/EMP83/unraid-templates/refs/heads/main/Hyperion/HyperIcon.png"
     },
     {
@@ -4558,8 +4557,8 @@
       "author": "kristocopani",
       "has_update_script": true,
       "install_script": "install/inspircd-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "messaging"
     },
     {
       "file": "inventree.sh",
@@ -4709,8 +4708,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/ironclaw-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "isponsorblocktv.sh",
@@ -4752,8 +4751,8 @@
       "author": "Florianb63",
       "has_update_script": true,
       "install_script": "install/itsm-ng-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "other",
+      "category": "ot-inventory"
     },
     {
       "file": "iventoy.sh",
@@ -4795,7 +4794,7 @@
       "install_script": "install/jackett-install.sh",
       "group": "downloaders",
       "category": "dl-indexers",
-      "icon": "https://hotio.dev/webhook-avatars/jackett.png"
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/jackett-banner.png"
     },
     {
       "file": "jeedom.sh",
@@ -4815,8 +4814,8 @@
       "author": "Mips2648",
       "has_update_script": true,
       "install_script": "install/jeedom-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "automation"
     },
     {
       "file": "jellyfin.sh",
@@ -4835,8 +4834,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/jellyfin-install.sh",
-      "group": "media",
-      "category": "music",
+      "group": "media-video",
+      "category": "mv-streaming",
       "icon": "https://hotio.dev/webhook-avatars/jellyfin.png"
     },
     {
@@ -4856,8 +4855,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": null,
-      "group": "media-video",
-      "category": "mv-requests"
+      "group": "media",
+      "category": "media-other"
     },
     {
       "file": "jenkins.sh",
@@ -4963,8 +4962,8 @@
       "author": "Dave-code-creater (Tan Dat, Ta)",
       "has_update_script": true,
       "install_script": "install/jupyternotebook-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "kan.sh",
@@ -5111,8 +5110,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/kima-hub-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "media",
+      "category": "music"
     },
     {
       "file": "kimai.sh",
@@ -5175,8 +5174,8 @@
       "author": "MickLesk",
       "has_update_script": true,
       "install_script": "install/kiwix-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "notes-wikis"
     },
     {
       "file": "koel.sh",
@@ -5323,8 +5322,8 @@
       "author": "tteck (tteckster) | Co-Author: ulmentflam",
       "has_update_script": true,
       "install_script": "install/kubo-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "cloud",
+      "category": "cl-transfer"
     },
     {
       "file": "kutt.sh",
@@ -5493,8 +5492,8 @@
       "author": "Joseph Stubberfield (stubbers)",
       "has_update_script": true,
       "install_script": "install/librespeed-rust-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "network-other"
     },
     {
       "file": "libretranslate.sh",
@@ -5722,8 +5721,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/lobehub-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "localagi.sh",
@@ -5742,8 +5741,8 @@
       "author": "BillyOutlast",
       "has_update_script": true,
       "install_script": "install/localagi-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "loki.sh",
@@ -5764,7 +5763,7 @@
       "has_update_script": true,
       "install_script": "install/loki-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "tools-other"
     },
     {
       "file": "lubelogger.sh",
@@ -5870,8 +5869,8 @@
       "author": "tteck (tteckster) | Co-Author Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/magicmirror-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "home-automation",
+      "category": "ha-hubs"
     },
     {
       "file": "mail-archiver.sh",
@@ -6021,8 +6020,8 @@
       "author": "MickLesk (Canbiz)",
       "has_update_script": true,
       "install_script": "install/matterbridge-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "home-automation",
+      "category": "ha-sensors"
     },
     {
       "file": "matterjs-server.sh",
@@ -6045,7 +6044,7 @@
       "has_update_script": true,
       "install_script": "install/matterjs-server-install.sh",
       "group": "home-automation",
-      "category": "ha-hubs"
+      "category": "ha-sensors"
     },
     {
       "file": "mattermost.sh",
@@ -6085,8 +6084,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/mealie-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "other",
+      "category": "ot-recipes"
     },
     {
       "file": "mediamanager.sh",
@@ -6273,8 +6272,8 @@
       "author": "Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/minarca-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "backup",
+      "category": "bk-other"
     },
     {
       "file": "mini-qr.sh",
@@ -6457,8 +6456,8 @@
       "author": "michelroegl-brunner",
       "has_update_script": true,
       "install_script": "install/musicseerr-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "media",
+      "category": "arr-tools"
     },
     {
       "file": "myip.sh",
@@ -6477,8 +6476,8 @@
       "author": "Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/myip-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "network-other"
     },
     {
       "file": "mylar3.sh",
@@ -6586,7 +6585,7 @@
       "has_update_script": true,
       "install_script": "install/nagios-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "status-uptime"
     },
     {
       "file": "nametag.sh",
@@ -6606,8 +6605,8 @@
       "author": "MickLesk",
       "has_update_script": true,
       "install_script": "install/nametag-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "calendar-contacts"
     },
     {
       "file": "navidrome.sh",
@@ -6692,7 +6691,7 @@
       "has_update_script": true,
       "install_script": "install/netbird-install.sh",
       "group": "network",
-      "category": "vpn-privacy"
+      "category": "network-other"
     },
     {
       "file": "netboot-xyz.sh",
@@ -6819,8 +6818,8 @@
       "author": "MickLesk (Canbiz)",
       "has_update_script": true,
       "install_script": "install/nextpvr-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "media-video",
+      "category": "mv-pvr"
     },
     {
       "file": "nginx-ui.sh",
@@ -7007,8 +7006,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/notifiarr-install.sh",
-      "group": "tools",
-      "category": "system-admin",
+      "group": "media",
+      "category": "arr-tools",
       "icon": "https://notifiarr.com/images/logo/notifiarr.png"
     },
     {
@@ -7071,8 +7070,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/nxwitness-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "home-automation",
+      "category": "ha-cameras"
     },
     {
       "file": "nzbget.sh",
@@ -7094,7 +7093,7 @@
       "install_script": "install/nzbget-install.sh",
       "group": "downloaders",
       "category": "dl-usenet",
-      "icon": "https://hotio.dev/webhook-avatars/nzbget.png"
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nzbget-banner.png"
     },
     {
       "file": "oauth2-proxy.sh",
@@ -7134,8 +7133,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/octoprint-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "other",
+      "category": "ot-printing"
     },
     {
       "file": "odoo.sh",
@@ -7196,8 +7195,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/omada-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "management"
     },
     {
       "file": "ombi.sh",
@@ -7217,7 +7216,7 @@
       "has_update_script": true,
       "install_script": "install/ombi-install.sh",
       "group": "media-video",
-      "category": "mv-streaming",
+      "category": "mv-requests",
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/ombi-logo.png"
     },
     {
@@ -7260,8 +7259,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/omv-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "media",
+      "category": "media-other"
     },
     {
       "file": "onedev.sh",
@@ -7455,8 +7454,8 @@
       "author": "MickLesk (CanbiZ) | Co-Author: Tom Frenzel (tomfrenzel)",
       "has_update_script": true,
       "install_script": "install/openthread-br-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "home-automation",
+      "category": "ha-sensors"
     },
     {
       "file": "openwebui.sh",
@@ -7498,8 +7497,8 @@
       "author": "emoscardini",
       "has_update_script": true,
       "install_script": "install/openziti-controller-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "network-other"
     },
     {
       "file": "openziti-tunnel.sh",
@@ -7519,8 +7518,8 @@
       "author": "emoscardini",
       "has_update_script": true,
       "install_script": "install/openziti-tunnel-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "network-other"
     },
     {
       "file": "ots.sh",
@@ -7580,8 +7579,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": null,
-      "group": "media-video",
-      "category": "mv-requests"
+      "group": "media",
+      "category": "media-other"
     },
     {
       "file": "owncast.sh",
@@ -7643,8 +7642,8 @@
       "author": "vhsdream",
       "has_update_script": true,
       "install_script": "install/oxicloud-install.sh",
-      "group": "tools",
-      "category": "databases"
+      "group": "cloud",
+      "category": "cl-file-sync"
     },
     {
       "file": "pairdrop.sh",
@@ -7707,8 +7706,8 @@
       "author": "Fabian Pulch (fpulch)",
       "has_update_script": true,
       "install_script": "install/paperclip-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "paperless-ai.sh",
@@ -7877,8 +7876,8 @@
       "author": "N\u00edcolas Pastorello (opastorello)",
       "has_update_script": true,
       "install_script": "install/paymenter-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "finance"
     },
     {
       "file": "peanut.sh",
@@ -7940,8 +7939,8 @@
       "author": "bvdberg01",
       "has_update_script": true,
       "install_script": "install/pelican-wings-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "game-servers",
+      "category": "gs-other"
     },
     {
       "file": "photoprism.sh",
@@ -7982,8 +7981,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/pialert-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "network-other"
     },
     {
       "file": "pihole.sh",
@@ -8109,9 +8108,9 @@
       "author": "tteck (tteckster) | MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/plex-install.sh",
-      "group": "media",
-      "category": "music",
-      "icon": "https://hotio.dev/webhook-avatars/plex.png"
+      "group": "media-video",
+      "category": "mv-streaming",
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/plex-logo.png"
     },
     {
       "file": "pocketbase.sh",
@@ -8237,8 +8236,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/postiz-install.sh",
-      "group": "tools",
-      "category": "tools-other",
+      "group": "productivity",
+      "category": "communication",
       "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/postiz-icon.png"
     },
     {
@@ -8258,8 +8257,8 @@
       "author": "Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/powerdns-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "dns"
     },
     {
       "file": "privatebin.sh",
@@ -8346,8 +8345,8 @@
       "author": "Andy Grunwald (andygrunwald)",
       "has_update_script": true,
       "install_script": "install/prometheus-alertmanager-install.sh",
-      "group": "other",
-      "category": "ot-analytics"
+      "group": "tools",
+      "category": "status-uptime"
     },
     {
       "file": "prometheus-blackbox-exporter.sh",
@@ -8367,8 +8366,8 @@
       "author": "Marfnl",
       "has_update_script": true,
       "install_script": "install/prometheus-blackbox-exporter-install.sh",
-      "group": "other",
-      "category": "ot-analytics"
+      "group": "tools",
+      "category": "status-uptime"
     },
     {
       "file": "prometheus-pve-exporter.sh",
@@ -8387,8 +8386,8 @@
       "author": "Andy Grunwald (andygrunwald)",
       "has_update_script": true,
       "install_script": "install/prometheus-pve-exporter-install.sh",
-      "group": "other",
-      "category": "ot-analytics"
+      "group": "tools",
+      "category": "status-uptime"
     },
     {
       "file": "prometheus.sh",
@@ -8408,8 +8407,7 @@
       "has_update_script": true,
       "install_script": "install/prometheus-install.sh",
       "group": "other",
-      "category": "ot-analytics",
-      "icon": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/prometheus.png"
+      "category": "ot-analytics"
     },
     {
       "file": "protonmail-bridge.sh",
@@ -8449,8 +8447,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/prowlarr-install.sh",
-      "group": "tools",
-      "category": "system-admin",
+      "group": "media",
+      "category": "arr-tools",
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/prowlarr-logo.png"
     },
     {
@@ -8512,8 +8510,8 @@
       "author": "thost96 (thost96)",
       "has_update_script": true,
       "install_script": "install/proxmox-mail-gateway-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "messaging"
     },
     {
       "file": "ps5-mqtt.sh",
@@ -8575,8 +8573,8 @@
       "author": "bvdberg01",
       "has_update_script": true,
       "install_script": "install/pterodactyl-wings-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "game-servers",
+      "category": "gs-other"
     },
     {
       "file": "pulse.sh",
@@ -8617,8 +8615,8 @@
       "author": "michelroegl-brunner",
       "has_update_script": true,
       "install_script": "install/pve-scripts-local-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "other",
+      "category": "ot-misc"
     },
     {
       "file": "qbittorrent.sh",
@@ -8639,7 +8637,7 @@
       "install_script": "install/qbittorrent-install.sh",
       "group": "downloaders",
       "category": "dl-torrent",
-      "icon": "https://hotio.dev/webhook-avatars/qbittorrent.png"
+      "icon": "https://github.com/linuxserver/docker-templates/raw/master/linuxserver.io/img/qbittorrent-icon.png"
     },
     {
       "file": "qdrant.sh",
@@ -8744,7 +8742,7 @@
       "install_script": "install/radarr-install.sh",
       "group": "media-video",
       "category": "mv-pvr",
-      "icon": "https://hotio.dev/webhook-avatars/radarr.png"
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/radarr.png"
     },
     {
       "file": "radicale.sh",
@@ -8826,8 +8824,9 @@
       "author": "vhsdream | MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/reactive-resume-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "office-docs",
+      "icon": "https://raw.githubusercontent.com/Eurotimmy/unraid-templates/main/RxV4/RxV4.png"
     },
     {
       "file": "readarr.sh",
@@ -8973,8 +8972,8 @@
       "author": "Slavi\u0161a Are\u017eina (tremor021)",
       "has_update_script": true,
       "install_script": "install/revealjs-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "office-docs"
     },
     {
       "file": "romm.sh",
@@ -9035,7 +9034,7 @@
       "has_update_script": true,
       "install_script": "install/rustdeskserver-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "virtual-desktops"
     },
     {
       "file": "rustypaste.sh",
@@ -9076,8 +9075,8 @@
       "author": "vhsdream",
       "has_update_script": true,
       "install_script": null,
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "task-management"
     },
     {
       "file": "sabnzbd.sh",
@@ -9098,7 +9097,7 @@
       "install_script": "install/sabnzbd-install.sh",
       "group": "downloaders",
       "category": "dl-usenet",
-      "icon": "https://hotio.dev/webhook-avatars/sabnzbd.png"
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/sabnzbd-banner.png"
     },
     {
       "file": "salt.sh",
@@ -9117,8 +9116,8 @@
       "author": "bvdberg01",
       "has_update_script": true,
       "install_script": "install/salt-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "automation"
     },
     {
       "file": "satisfactory.sh",
@@ -9479,8 +9478,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/snapotter-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "media",
+      "category": "media-other"
     },
     {
       "file": "snipeit.sh",
@@ -9520,8 +9519,8 @@
       "author": "TuroYT",
       "has_update_script": true,
       "install_script": "install/snowshare-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "cloud",
+      "category": "cl-transfer"
     },
     {
       "file": "solidtime.sh",
@@ -9542,8 +9541,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/solidtime-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "task-management"
     },
     {
       "file": "sonarqube.sh",
@@ -9585,7 +9584,7 @@
       "install_script": "install/sonarr-install.sh",
       "group": "media-video",
       "category": "mv-pvr",
-      "icon": "https://hotio.dev/webhook-avatars/sonarr.png"
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/sonarr-banner.png"
     },
     {
       "file": "sonobarr.sh",
@@ -9650,8 +9649,8 @@
       "author": "Tom Frenzel (tomfrenzel)",
       "has_update_script": true,
       "install_script": "install/sparkyfitness-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "other",
+      "category": "ot-health"
     },
     {
       "file": "speedtest-tracker.sh",
@@ -9735,7 +9734,7 @@
       "has_update_script": true,
       "install_script": "install/splunk-enterprise-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "status-uptime"
     },
     {
       "file": "spoolman.sh",
@@ -9819,7 +9818,7 @@
       "has_update_script": true,
       "install_script": "install/sqlserver2025-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "databases"
     },
     {
       "file": "squid.sh",
@@ -9904,7 +9903,7 @@
       "has_update_script": true,
       "install_script": "install/storybook-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "dev-tools"
     },
     {
       "file": "storyteller.sh",
@@ -9946,8 +9945,8 @@
       "author": "pespinel",
       "has_update_script": true,
       "install_script": "install/strapi-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "web-publishing"
     },
     {
       "file": "streamlink-webui.sh",
@@ -9967,8 +9966,8 @@
       "author": "CrazyWolf13",
       "has_update_script": true,
       "install_script": "install/streamlink-webui-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "downloaders",
+      "category": "dl-managers"
     },
     {
       "file": "stylus.sh",
@@ -9987,8 +9986,8 @@
       "author": "luismco",
       "has_update_script": true,
       "install_script": "install/stylus-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "network",
+      "category": "network-other"
     },
     {
       "file": "sure.sh",
@@ -10007,8 +10006,8 @@
       "author": "vhsdream",
       "has_update_script": true,
       "install_script": "install/sure-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "finance"
     },
     {
       "file": "swizzin.sh",
@@ -10027,8 +10026,8 @@
       "author": "EEJoshua",
       "has_update_script": true,
       "install_script": "install/swizzin-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "downloaders",
+      "category": "dl-torrent"
     },
     {
       "file": "sync-in.sh",
@@ -10091,8 +10090,8 @@
       "author": "MickLesk (Canbiz)",
       "has_update_script": true,
       "install_script": "install/tandoor-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "other",
+      "category": "ot-recipes"
     },
     {
       "file": "tasmoadmin.sh",
@@ -10154,8 +10153,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/tautulli-install.sh",
-      "group": "media-video",
-      "category": "mv-streaming",
+      "group": "media",
+      "category": "companions",
       "icon": "https://hotio.dev/webhook-avatars/tautulli.png"
     },
     {
@@ -10219,8 +10218,8 @@
       "author": "tremor021 (Slavi\u0161a Are\u017eina)",
       "has_update_script": true,
       "install_script": "install/teamspeak-server-install.sh",
-      "group": "network",
-      "category": "messaging"
+      "group": "ai",
+      "category": "ai-speech"
     },
     {
       "file": "technitiumdns.sh",
@@ -10239,8 +10238,8 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/technitiumdns-install.sh",
-      "group": "security",
-      "category": "sec-ad-block"
+      "group": "network",
+      "category": "dns"
     },
     {
       "file": "teddycloud.sh",
@@ -10367,8 +10366,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/thingsboard-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "home-automation",
+      "category": "ha-sensors"
     },
     {
       "file": "threadfin.sh",
@@ -10451,8 +10450,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/tolgee-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "productivity-other"
     },
     {
       "file": "traccar.sh",
@@ -10579,7 +10578,7 @@
       "has_update_script": true,
       "install_script": "install/transmute-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "file-managers"
     },
     {
       "file": "trek.sh",
@@ -10600,8 +10599,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/trek-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "other",
+      "category": "ot-maps"
     },
     {
       "file": "trilium.sh",
@@ -10791,8 +10790,8 @@
       "author": "zackwithak13",
       "has_update_script": true,
       "install_script": "install/uhf-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "media",
+      "category": "media-other"
     },
     {
       "file": "umami.sh",
@@ -10875,7 +10874,7 @@
       "has_update_script": true,
       "install_script": "install/unifi-os-server-install.sh",
       "group": "network",
-      "category": "dns",
+      "category": "management",
       "icon": "https://raw.githubusercontent.com/bmartino1/unraid-docker-templates/refs/heads/main/images/unifi.png"
     },
     {
@@ -10917,8 +10916,8 @@
       "author": "Eduard Gonz\u00e1lez (wanetty)",
       "has_update_script": true,
       "install_script": "install/upgopher-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "cloud",
+      "category": "cl-transfer"
     },
     {
       "file": "upsnap.sh",
@@ -10980,7 +10979,7 @@
       "has_update_script": true,
       "install_script": "install/urbackupserver-install.sh",
       "group": "backup",
-      "category": "bk-snapshot"
+      "category": "bk-other"
     },
     {
       "file": "valkey.sh",
@@ -11253,8 +11252,8 @@
       "author": "Don Locke (DonLocke)",
       "has_update_script": true,
       "install_script": "install/wavelog-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "other",
+      "category": "ot-misc"
     },
     {
       "file": "wazuh.sh",
@@ -11295,8 +11294,8 @@
       "author": "CrazyWolf13",
       "has_update_script": true,
       "install_script": "install/wealthfolio-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "productivity",
+      "category": "finance"
     },
     {
       "file": "web-check.sh",
@@ -11598,8 +11597,8 @@
       "author": "CrazyWolf13",
       "has_update_script": true,
       "install_script": "install/yt-dlp-webui-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "downloaders",
+      "category": "dl-other"
     },
     {
       "file": "yubal.sh",
@@ -11661,8 +11660,8 @@
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/yuvomi-install.sh",
-      "group": "tools",
-      "category": "system-admin"
+      "group": "other",
+      "category": "ot-genealogy"
     },
     {
       "file": "zabbix.sh",
@@ -11746,7 +11745,7 @@
       "has_update_script": true,
       "install_script": "install/zerotier-one-install.sh",
       "group": "network",
-      "category": "vpn-privacy"
+      "category": "network-other"
     },
     {
       "file": "zigbee2mqtt.sh",
