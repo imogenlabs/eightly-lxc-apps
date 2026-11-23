@@ -2,6 +2,21 @@
 
 Non-interactive LXC app catalog for Eight.ly OS. 509+ self-hosted apps deployable via CLI with zero interactive prompts. Uses native Linux `lxc-*` commands — no Proxmox dependency.
 
+## Before you rebuild anything (EOS-2949, 2026-11-22)
+
+**Rebuild only with the EOS-2949 converter.** The converter on `imogenlabs/eightly` `dev` and `main`
+does not yet have the fixes that make LXC installs work (no upstream downloads, working network wait,
+in-container updates). A rebuild with it erases them silently, as the July 2026 rebuild erased EOS-835,
+EOS-842 and EOS-1623.
+
+| This repo | What it is | Rebuild it with |
+|-----------|------------|-----------------|
+| `main` | the set the v3.0.0 image bakes | `imogenlabs/eightly` PR #2348 (`fix/EOS-2949-seal-lxc-scripts-to-dev`) until it merges, then `dev` |
+| `release/EOS-2949-v2.5.x-server-set` | what updates.eight.ly serves to v2.5.x boxes | `imogenlabs/eightly` `fix/EOS-2949-sealed-scripts-for-released-boxes` |
+
+After any rebuild: `python3 tools/eos-agent/seal.py <output>` must report 0 breaches, `misc/eos-update.sh`
+must exist, and the set must install and update on a box before it is published.
+
 ## How This Repo Works
 
 This repo is **generated output** — don't edit files here directly. The source of truth is:
