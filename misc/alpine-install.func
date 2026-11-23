@@ -2838,7 +2838,7 @@ EOF
     msg_ok "Customized Container"
   fi
 
-  printf '%s\n' '#!/bin/sh' 'echo "Updating this app from inside its container is not available on Eight.ly OS yet." >&2' 'exit 1' >/usr/bin/update
+  printf '%s\n' '#!/bin/sh' 'exec bash /root/.eos/eos-update.sh' >/usr/bin/update
   chmod +x /usr/bin/update
   post_progress_to_api
 }

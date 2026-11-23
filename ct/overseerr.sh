@@ -48,7 +48,7 @@ function update_script() {
     msg_info "Switching update script to Seerr"
     TMP_UPDATE=$(mktemp)
     cat <<'EOF' >"$TMP_UPDATE"
-echo "Updating this app from inside its container is not available on Eight.ly OS yet." >&2; exit 1
+exec bash /root/.eos/eos-update.sh seerr
 EOF
     mv "$TMP_UPDATE" /usr/bin/update
     chmod +x /usr/bin/update
