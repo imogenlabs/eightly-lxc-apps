@@ -11878,5 +11878,6 @@
       "icon": "https://raw.githubusercontent.com/digiblur/unraid-docker-templates/master/images/zwave-js-ui.png"
     }
   ],
+  "catalog_format": 2,
   "taxonomy_source": "eightly-templates"
 }
