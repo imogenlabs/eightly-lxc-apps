@@ -25,5 +25,4 @@ jobs:
           [ -n "$tag" ] || { echo "::error::CHANGELOG.md has no '## lxc-YYYY.MM.DD' entry for this set"; exit 1; }
           if gh release view "$tag" >/dev/null 2>&1; then echo "::error::$tag already released: add a new CHANGELOG entry for this set"; exit 1; fi
           awk -v t="## $tag" 'index($0,t)==1{p=1;next} /^## /{if(p)exit} p' CHANGELOG.md > notes.md
-          apps=$(python3 -c "import json;print(len(json.load(open('catalog.json'))['apps']))")
-          gh release create "$tag" --target "$GITHUB_SHA" --title "LXC apps ${tag#lxc-} ($apps apps)" --notes-file notes.md --latest
+          gh release create "$tag" --target "$GITHUB_SHA" --title "LXC apps ${tag#lxc-}" --notes-file notes.md --latest
