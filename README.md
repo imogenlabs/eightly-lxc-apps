@@ -19,7 +19,7 @@ flowchart LR
   U[community-scripts/ProxmoxVE<br/>upstream apps] -->|merged daily| F[pve-agent-scripts<br/>our copy of upstream]
   K[community-scripts/core<br/>upstream install engine] --> T
   F --> T[converter<br/>Eight.ly OS repo]
-  T -->|sealed set| B[test box<br/>every app installed]
+  T -->|sealed set| B[test box<br/>the required app tests]
   B -->|apps that pass, by pull request| M[eos-agent-scripts main<br/>this repo]
   M --> R[release + changelog]
   M -->|publish| S[updates.eight.ly]
