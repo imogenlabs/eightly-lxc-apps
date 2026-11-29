@@ -11,7 +11,7 @@ sequenceDiagram
   participant Job as daily sync job (Eight.ly OS repo)
   participant Fork as pve-agent-scripts
   participant Test as test box
-  participant Repo as eos-agent-scripts main
+  participant Repo as eightly-lxc-apps main
   participant Server as updates.eight.ly
   Job->>Fork: merge upstream (upstream's files take upstream's version)
   Job->>Job: convert, seal (0 breaches or stop)

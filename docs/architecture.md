@@ -17,7 +17,7 @@ flowchart TB
     T[test box on the current Eight.ly release<br/>each app installed through the App Store]
   end
   subgraph Deliver
-    M[eos-agent-scripts main<br/>pull request only]
+    M[eightly-lxc-apps main<br/>pull request only]
     R[GitHub release + CHANGELOG]
     P["updates.eight.ly<br/>publish-only key, keeps the previous set"]
   end
