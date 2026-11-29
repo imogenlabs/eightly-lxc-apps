@@ -28,8 +28,8 @@ python3 tools/eos-agent/seal.py <this repo>     # must say 0 breaches
 
 Then install the apps on a test box running the current Eight.ly release, open a PR into `main` with the
 passing set, and publish it to the update server (the publish key can only send a sealed set and refresh the
-catalogue; it keeps the previous set and puts it back if anything fails). Add the CHANGELOG entry and the
-release in the same step.
+catalogue; it keeps the previous set and puts it back if anything fails). Add a `## lxc-YYYY.MM.DD` CHANGELOG entry in the same PR: when the set lands on the served branch, the release
+is created from that entry automatically (`.github/workflows/release.yml`).
 
 ## Automatically
 

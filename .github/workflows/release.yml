@@ -1,0 +1,29 @@
+name: Release the set boxes are served
+
+# Every set that reaches boxes is a release. The served branch changes only when a tested set is
+# merged, so a change there that touches the apps makes one release named by the newest CHANGELOG.md
+# entry (lxc-YYYY.MM.DD); a change to documentation alone makes none.
+on:
+  push:
+    branches: [release/EOS-2949-v3.0.0-catalog-format-2]
+    paths: [catalog.json, 'ct/**', 'install/**', 'misc/**', eos-agent]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+      - name: Create the release from the newest CHANGELOG entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(grep -m1 -o '^## lxc-[0-9.]*' CHANGELOG.md | sed 's/^## //')
+          [ -n "$tag" ] || { echo "::error::CHANGELOG.md has no '## lxc-YYYY.MM.DD' entry for this set"; exit 1; }
+          if gh release view "$tag" >/dev/null 2>&1; then echo "::error::$tag already released: add a new CHANGELOG entry for this set"; exit 1; fi
+          awk -v t="## $tag" 'index($0,t)==1{p=1;next} /^## /{if(p)exit} p' CHANGELOG.md > notes.md
+          apps=$(python3 -c "import json;print(len(json.load(open('catalog.json'))['apps']))")
+          gh release create "$tag" --target "$GITHUB_SHA" --title "LXC apps ${tag#lxc-} ($apps apps)" --notes-file notes.md --latest
