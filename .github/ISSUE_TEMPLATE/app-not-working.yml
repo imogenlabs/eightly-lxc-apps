@@ -1,0 +1,37 @@
+name: An app doesn't work
+description: An LXC app from the Eight.ly App Store fails to install, start or open.
+labels: ["app"]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: The app's name as the App Store shows it.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Eight.ly version
+      description: Settings > About, or `eightly --version` on the box.
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did it go wrong?
+      options:
+        - The install failed
+        - It installed but won't start
+        - It runs but its page won't open
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What you saw
+      description: Paste the install output or the error. Leave out passwords and keys.
+      render: text
+    validations:
+      required: true

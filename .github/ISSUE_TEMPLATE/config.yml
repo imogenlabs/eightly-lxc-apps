@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Request a new app, or report a bug in an app's own software
+    url: https://github.com/community-scripts/ProxmoxVE/issues
+    about: Apps come from community-scripts. New apps appear here once they are there and pass our box test.
+  - name: Report a security problem privately
+    url: https://github.com/imogenlabs/eightly-lxc-apps/security/advisories/new
+    about: Never in a public issue. See SECURITY.md.
