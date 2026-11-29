@@ -19,13 +19,13 @@ flowchart TB
   subgraph Deliver
     M[eos-agent-scripts main<br/>pull request only]
     R[GitHub release + CHANGELOG]
-    P[updates.eight.ly<br/>publish-only key, keeps the previous set]
+    P["updates.eight.ly<br/>publish-only key, keeps the previous set"]
   end
   subgraph Box["An Eight.ly box"]
-    D[/var/lib/eightly/eos-agent<br/>the set, refreshed daily/]
-    A[App Store → LXC]
-    E[eos-agent create]
-    X[LXC container<br/>app + /root/.eos sealed copy]
+    D["/var/lib/eightly/eos-agent<br/>the set, refreshed daily"]
+    A["App Store → LXC"]
+    E["eos-agent create"]
+    X["LXC container<br/>app + /root/.eos sealed copy"]
   end
   U --> F --> C
   K --> C
