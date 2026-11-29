@@ -41,4 +41,4 @@ flowchart LR
 
 ## License
 
-Proprietary, Eight.ly. Apps are converted from community-scripts (MIT).
+Proprietary, Eight.ly. The app scripts are converted from community-scripts (MIT): see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
