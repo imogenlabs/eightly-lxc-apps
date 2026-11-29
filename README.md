@@ -63,6 +63,12 @@ eos-agent update adguard --name adguard-ct
 - [The eos-agent command](docs/eos-agent-command.md): commands and settings.
 - [Changelog](CHANGELOG.md) and [releases](https://github.com/imogenlabs/eightly-lxc-apps/releases): what boxes have.
 
+## Getting help
+
+An app that won't install or run: open an issue with the "An app doesn't work" form. New apps and bugs in an app's
+own software: [community-scripts](https://github.com/community-scripts/ProxmoxVE). How to help: [CONTRIBUTING.md](CONTRIBUTING.md).
+Security: [SECURITY.md](SECURITY.md).
+
 ## Credits and license
 
 [tteck](https://github.com/tteck) (RIP) created the Proxmox VE Helper Scripts; the
