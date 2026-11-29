@@ -16,7 +16,7 @@ sequenceDiagram
   Job->>Fork: merge upstream (upstream's files take upstream's version)
   Job->>Job: convert, seal (0 breaches or stop)
   Job-->>Test: the new set, as a build artifact
-  Test->>Test: install every new or changed app through the App Store
+  Test->>Test: install the apps the rule above names, through the App Store
   Test-->>Repo: pull request with the apps that passed + a CHANGELOG entry
   Repo->>Repo: release lxc-YYYY.MM.DD, made automatically from that entry
   Repo->>Server: publish (keeps the previous set, restores it if the refresh fails)
