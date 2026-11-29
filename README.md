@@ -20,8 +20,8 @@ flowchart LR
 
 - **What boxes have right now** = the newest [release](https://github.com/smashingtags/eos-agent-scripts/releases).
   Every set that reaches boxes is a release, listed in [CHANGELOG.md](CHANGELOG.md).
-- **Branches:** `main` holds the newest proven set. `release/EOS-2949-v3.0.0-catalog-format-2` is the set the
-  update server serves, and the OS image bakes one pinned commit of it.
+- **One branch, `main`:** it holds the set boxes get, and changes only through a pull request after the set
+  passes on a test box. The OS image bakes one pinned commit of it.
 
 ## What's in it
 

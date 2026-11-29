@@ -1,11 +1,11 @@
 name: Release the set boxes are served
 
-# Every set that reaches boxes is a release. The served branch changes only when a tested set is
-# merged, so a change there that touches the apps makes one release named by the newest CHANGELOG.md
+# Every set that reaches boxes is a release. main changes only through a pull request after the set
+# passes on a test box, so a change there that touches the apps makes one release named by the newest CHANGELOG.md
 # entry (lxc-YYYY.MM.DD); a change to documentation alone makes none.
 on:
   push:
-    branches: [release/EOS-2949-v3.0.0-catalog-format-2]
+    branches: [main]
     paths: [catalog.json, 'ct/**', 'install/**', 'misc/**', eos-agent]
 
 permissions:
