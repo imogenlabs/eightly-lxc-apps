@@ -12,7 +12,7 @@ apps added, fixed, hidden and removed, and the converter commit that built it.
   - Upstream: the `pve-agent-scripts` fork as refreshed on 27 Jul 2026. The exact fork commit was not recorded.
   - Engine: upstream's engine as it stood in that fork (before it moved to `community-scripts/core`).
 - Box test on record: Eight.ly v2.5.2 on `eightly-t320-a`, 21-22 Nov 2026, of the set one step before this commit
-  (bundle `3ae3da7256e3`): 433 installed and answered, 128 failed, nothing hidden. The final fixes in this commit
+  (bundle `3ae3da7256e3`): 433 installed (417 answered on their port, 13 running, 3 unverified), 128 failed. The final fixes in this commit
   were not re-tested across the whole set. Releases from the next one on carry exact source commits and per-app
   results for the set itself.
 - Fixed: credential apps install through the one fixed install line (EOS-2962); in-container updates run from the
