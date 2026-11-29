@@ -1,5 +1,7 @@
 # Eight.ly LXC Apps
 
+<sub>Formerly `eos-agent-scripts`. `eos-agent` is the installer tool inside it, and keeps its name on every box.</sub>
+
 The LXC app store for [Eight.ly OS](https://eight.ly). Every app is a
 [community-scripts](https://github.com/community-scripts/ProxmoxVE) Proxmox app, converted to install on
 Eight.ly with no prompts, our scripts and engine shipped inside the set, and no tracking. Every set is
@@ -20,7 +22,7 @@ flowchart LR
   K[community-scripts/core<br/>upstream install engine] --> T
   F --> T[converter<br/>Eight.ly OS repo]
   T -->|sealed set| B[test box<br/>the required app tests]
-  B -->|apps that pass, by pull request| M[eos-agent-scripts main<br/>this repo]
+  B -->|apps that pass, by pull request| M[eightly-lxc-apps main<br/>this repo]
   M --> R[release + changelog]
   M -->|publish| S[updates.eight.ly]
   S -->|daily check| X[every Eight.ly box]
@@ -59,7 +61,7 @@ eos-agent update adguard --name adguard-ct
 - [What the conversion changes](docs/what-the-conversion-changes.md)
 - [Making a new set](docs/making-a-new-set.md): build, test, release, publish.
 - [The eos-agent command](docs/eos-agent-command.md): commands and settings.
-- [Changelog](CHANGELOG.md) and [releases](https://github.com/smashingtags/eos-agent-scripts/releases): what boxes have.
+- [Changelog](CHANGELOG.md) and [releases](https://github.com/imogenlabs/eightly-lxc-apps/releases): what boxes have.
 
 ## Credits and license
 
