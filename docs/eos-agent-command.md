@@ -6,7 +6,7 @@
 ./eos-agent info adguard         # one app's details
 ./eos-agent create adguard       # create a container with the app's defaults
 ./eos-agent create plex --cpu 4 --ram 4096 --disk 16 --hostname plex-server
-./eos-agent create adguard --dry-run --json
+./eos-agent --json create adguard --dry-run   # --json goes before the command
 ./eos-agent update adguard --name adguard-ct
 ./eos-agent catalog              # counts
 ```
