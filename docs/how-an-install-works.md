@@ -1,24 +1,26 @@
 # How an install works
 
-When someone installs an LXC app from the App Store, the box runs `eos-agent create <app>` from its copy of
-this repo (`/var/lib/eightly/eos-agent`).
-
 ```mermaid
 sequenceDiagram
-  participant Store as App Store (Eight.ly OS)
+  actor Owner
+  participant Store as App Store → LXC
   participant Agent as eos-agent
-  participant LXC as New container
-  Store->>Agent: create <app> (settings as EOS_* variables)
-  Agent->>Agent: read the app from catalog.json and ct/<app>.sh
-  Agent->>LXC: lxc-create from the OS image the app asks for, apply CPU, memory, disk
-  Agent->>LXC: start, wait for its network (default route)
-  Agent->>LXC: copy in the install engine and install/<app>-install.sh
-  LXC->>LXC: install the app (no prompts, no upstream downloads of our files)
-  Agent->>Store: result as JSON (address, root password if one was made)
+  participant Host as Eight.ly box
+  participant CT as new container
+  Owner->>Store: Install (form: name, CPU, memory, disk, network, any passwords)
+  Store->>Agent: create <app> with EOS_* settings
+  Agent->>Agent: read catalog.json and ct/<app>.sh
+  Agent->>Host: lxc-create from the app's base OS, apply CPU, memory, disk, GPU/TUN if asked
+  Host->>CT: start
+  Agent->>CT: wait for its network (default route), DHCP and DNS
+  Agent->>CT: copy in the engine, the answers and install/<app>-install.sh (to /root/.eos)
+  CT->>CT: install the app (packages from the OS and the app's own project)
+  Agent-->>Store: result: address, root password if one was made
+  Store-->>Owner: the app's card, with its address
 ```
 
-- **No prompts:** every choice comes from `EOS_*` variables or the app's defaults.
+- **No prompts:** every choice is an `EOS_*` setting or the app's default ([settings](eos-agent-command.md)).
+- **No upstream fetch:** our scripts and engine come from the box's copy of this repo; the app itself still
+  downloads from its own project, as it would anywhere.
 - **Network:** the box sets up the bridge, DHCP and DNS, so a new container reaches the internet at once.
-- **Passwords:** if no root password is given, a random one is made and returned in the JSON result.
-- **Updates:** inside a container, `update` runs the app's own update step from the copy it was installed
-  with (`/root/.eos/`), so an update never fetches our scripts from the internet.
+- **Passwords:** answered from the install form; if no root password is given, a random one is made and returned.

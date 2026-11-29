@@ -1,44 +1,65 @@
 # Eight.ly LXC Apps
 
-The LXC apps that Eight.ly OS installs from its App Store's LXC tab. Every app here is converted from the
-[community-scripts](https://github.com/community-scripts/ProxmoxVE) project so it runs on Eight.ly with no
-prompts, downloads nothing from upstream at install, and sends no telemetry.
+The LXC app store for [Eight.ly OS](https://eight.ly). Every app is a
+[community-scripts](https://github.com/community-scripts/ProxmoxVE) Proxmox app, converted to install on
+Eight.ly with no prompts, nothing fetched from upstream while installing, and no tracking. Every set is
+installed on a real Eight.ly box before it is released to anyone.
 
-**This repo is generated. Don't edit files here by hand**: they are rebuilt from upstream by the converter in
-the Eight.ly OS repo, and hand edits are lost.
+This repo is generated: the converter in the Eight.ly OS repo rebuilds it from upstream, so a hand edit here
+is lost on the next rebuild.
 
-## How the apps reach a box
+## How it fits together
 
 ```mermaid
 flowchart LR
-  A[community-scripts<br/>upstream] -->|daily merge| B[pve-agent-scripts<br/>our copy of upstream]
-  B -->|converter in the OS repo<br/>tools/eos-agent| C[eos-agent-scripts<br/>this repo]
-  C -->|tested on a box,<br/>then published| D[updates.eight.ly]
-  D -->|daily check| E[Every Eight.ly box]
-  C -->|pinned copy baked in| F[OS image]
+  U[community-scripts/ProxmoxVE<br/>upstream apps] -->|merged daily| F[pve-agent-scripts<br/>our copy of upstream]
+  K[community-scripts/core<br/>upstream install engine] --> T
+  F --> T[converter<br/>Eight.ly OS repo]
+  T -->|sealed set| B[test box<br/>every app installed]
+  B -->|apps that pass, by pull request| M[eos-agent-scripts main<br/>this repo]
+  M --> R[release + changelog]
+  M -->|publish| S[updates.eight.ly]
+  S -->|daily check| X[every Eight.ly box]
 ```
 
-- **What boxes have right now** = the newest [release](https://github.com/smashingtags/eos-agent-scripts/releases).
-  Every set that reaches boxes is a release, listed in [CHANGELOG.md](CHANGELOG.md).
-- **One branch, `main`:** it holds the set boxes get, and changes only through a pull request after the set
-  passes on a test box. The OS image bakes one pinned commit of it.
+## Quick start (on an Eight.ly box)
 
-## What's in it
+Owners install from **App Store → LXC** in the dashboard. The same thing from a shell:
 
-| Path | What it is |
-|------|------------|
-| `catalog.json` | the list of apps the store shows (name, category, icon, CPU, memory, disk) |
-| `ct/<app>.sh` | one app's settings |
-| `install/<app>-install.sh` | what runs inside the container to install the app |
-| `misc/` | the shared install engine every app uses |
-| `eos-agent` | the command the box runs to create, update and list apps |
+```bash
+eos-agent list                     # every app
+eos-agent search media             # by name, tag or OS
+eos-agent info adguard             # one app's defaults
+eos-agent create adguard           # create the container and install the app
+eos-agent update adguard --name adguard-ct
+```
+
+## What this repo adds to upstream
+
+| Upstream | Eight.ly |
+|----------|----------|
+| menus (whiptail) for every choice | no prompts: every choice is an `EOS_*` setting with the app's default |
+| Proxmox commands (`pct`, `pvesh`) | native LXC (`lxc-create`, `lxc-start`, `lxc-attach`) |
+| downloads its engine while installing | the engine ships inside the set; a check (the seal) fails the build if anything would be fetched from upstream |
+| install telemetry | turned off |
+| updates fetch the newest scripts | a container updates from the copy it was installed with |
+| passwords asked in a prompt | answered from the Eight.ly install form |
+| a flat list of apps | categories and icons shared with the Eight.ly Docker App Store |
+| `build.func` | `misc/eos-build.func`, and the `eos-agent` command |
 
 ## More
 
-- [How an install works](docs/how-an-install-works.md): what happens when someone clicks Install.
-- [Making a new set](docs/making-a-new-set.md): convert, check, test on a box, publish.
+- [Architecture](docs/architecture.md): every part, from upstream to a running container.
+- [How an install works](docs/how-an-install-works.md)
+- [How an app updates](docs/how-an-app-updates.md)
+- [What the conversion changes](docs/what-the-conversion-changes.md)
+- [Making a new set](docs/making-a-new-set.md): build, test, release, publish.
 - [The eos-agent command](docs/eos-agent-command.md): commands and settings.
+- [Changelog](CHANGELOG.md) and [releases](https://github.com/smashingtags/eos-agent-scripts/releases): what boxes have.
 
-## License
+## Credits and license
 
-MIT ([LICENSE](LICENSE)). The app scripts are converted from community-scripts, also MIT: see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[tteck](https://github.com/tteck) (RIP) created the Proxmox VE Helper Scripts; the
+[community-scripts](https://github.com/community-scripts/ProxmoxVE) maintainers keep them. Eight.ly conversion
+by Imogen Labs. MIT, same as upstream: [LICENSE](LICENSE), upstream's notice in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
