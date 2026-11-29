@@ -6,17 +6,17 @@ Nothing reaches boxes untested.
 sequenceDiagram
   participant Job as daily sync job (Eight.ly OS repo)
   participant Fork as pve-agent-scripts
-  participant Box as test box
+  participant Test as test box
   participant Repo as eos-agent-scripts main
   participant Server as updates.eight.ly
   Job->>Fork: merge upstream (upstream's files take upstream's version)
   Job->>Job: convert, seal (0 breaches or stop)
-  Job-->>Box: the new set, as a build artifact
-  Box->>Box: install every new or changed app through the App Store
-  Box-->>Repo: pull request with the apps that passed + a CHANGELOG entry
+  Job-->>Test: the new set, as a build artifact
+  Test->>Test: install every new or changed app through the App Store
+  Test-->>Repo: pull request with the apps that passed + a CHANGELOG entry
   Repo->>Repo: release lxc-YYYY.MM.DD, made automatically from that entry
   Repo->>Server: publish (keeps the previous set, restores it if the refresh fails)
-  Server-->>Box: every box picks it up on its daily check
+  Server-->>Test: every box picks it up on its daily check
 ```
 
 ## By hand
