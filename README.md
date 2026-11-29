@@ -2,8 +2,12 @@
 
 The LXC app store for [Eight.ly OS](https://eight.ly). Every app is a
 [community-scripts](https://github.com/community-scripts/ProxmoxVE) Proxmox app, converted to install on
-Eight.ly with no prompts, nothing fetched from upstream while installing, and no tracking. Every set is
-installed on a real Eight.ly box before it is released to anyone.
+Eight.ly with no prompts, our scripts and engine shipped inside the set, and no tracking. Every set is
+tested on a real Eight.ly box before it is released to anyone.
+
+**What "sealed" means:** the scripts and install engine an app needs come from this set, never from upstream at
+install time, and the build fails if any would be fetched. The app itself still downloads from its own
+project, as it would on any system.
 
 This repo is generated: the converter in the Eight.ly OS repo rebuilds it from upstream, so a hand edit here
 is lost on the next rebuild.
@@ -40,7 +44,7 @@ eos-agent update adguard --name adguard-ct
 |----------|----------|
 | menus (whiptail) for every choice | no prompts: every choice is an `EOS_*` setting with the app's default |
 | Proxmox commands (`pct`, `pvesh`) | native LXC (`lxc-create`, `lxc-start`, `lxc-attach`) |
-| downloads its engine while installing | the engine ships inside the set; a check (the seal) fails the build if anything would be fetched from upstream |
+| downloads its engine while installing | the engine ships inside the set (sealed); the build fails if any script would be fetched from upstream |
 | install telemetry | turned off |
 | updates fetch the newest scripts | a container updates from the copy it was installed with |
 | passwords asked in a prompt | answered from the Eight.ly install form |

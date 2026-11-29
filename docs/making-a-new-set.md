@@ -2,6 +2,10 @@
 
 Nothing reaches boxes untested.
 
+**What gets tested:** when the install engine or the shared helpers (`misc/`) change, every app in the set; otherwise
+every new or changed app. Each release's CHANGELOG entry records the exact upstream, core-engine and converter commits
+it was built from, the Eight.ly release it was tested on, and the result per app (with any app left out and why).
+
 ```mermaid
 sequenceDiagram
   participant Job as daily sync job (Eight.ly OS repo)
