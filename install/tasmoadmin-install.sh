@@ -44,7 +44,7 @@ EOF
 sed -i '6iListen 9999' /etc/apache2/ports.conf
 $STD a2ensite tasmoadmin
 $STD a2enmod rewrite
-systemctl reload apache2
+systemctl restart apache2
 systemctl restart apache2
 msg_ok "Configured TasmoAdmin"
 

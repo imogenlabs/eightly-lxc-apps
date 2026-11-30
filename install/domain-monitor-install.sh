@@ -59,7 +59,7 @@ cat <<EOF >/etc/apache2/sites-enabled/000-default.conf
 EOF
 chown -R www-data:www-data /opt/domain-monitor
 $STD a2enmod rewrite headers
-$STD systemctl reload apache2
+$STD systemctl restart apache2
 msg_ok "Setup Domain Monitor"
 
 motd_ssh

@@ -30,8 +30,8 @@ function update_script() {
     exit
   fi
   msg_info "Updating OS"
-  $STD apt-get update
-  $STD apt-get -y upgrade
+  apt_update_safe
+  $STD apt -y upgrade
   msg_ok "Updated OS"
 
   msg_info "Updating $APP LXC"

@@ -85,7 +85,7 @@ cat <<EOF >/etc/apache2/sites-available/bookstack.conf
 EOF
 $STD a2ensite bookstack.conf
 $STD a2dissite 000-default.conf
-$STD systemctl reload apache2
+$STD systemctl restart apache2
 msg_ok "Created Services"
 
 motd_ssh

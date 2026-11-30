@@ -35,11 +35,10 @@ function update_script() {
 
   msg_warn "⚠️  ${APP} has been migrated to an addon script."
   echo ""
-  msg_info "This is a one-time migration. After this, you can update ${APP} anytime with:"
+  echo -e "${INFO}${YW}This is a one-time migration. After this, you can update ${APP} anytime with:${CL}"
   echo -e "${TAB}${TAB}${GN}update_dokploy${CL}  or  ${GN}bash ${ADDON_SCRIPT}${CL}"
   echo ""
-  read -r -p "${TAB}Migrate update function now? [y/N]: " CONFIRM
-  if [[ ! "${CONFIRM,,}" =~ ^(y|yes)$ ]]; then
+  if ! prompt_confirm "${TAB}Migrate update function now?" "n"; then
     msg_warn "Migration skipped. The old update will continue to work for now."
     msg_info "Updating ${APP} (legacy)"
     curl -sSL https://dokploy.com/install.sh | $STD bash -s update
@@ -58,7 +57,7 @@ MIGRATION_EOF
   ln -sf /usr/bin/update /usr/bin/update_dokploy 2>/dev/null || true
   msg_ok "Migration complete"
 
-  msg_info "Running addon update"
+  echo -e "${INFO}${YW}Running addon update${CL}"
   type=update bash "${ADDON_SCRIPT}"
   exit
 }

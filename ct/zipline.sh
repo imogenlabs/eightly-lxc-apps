@@ -9,7 +9,7 @@
 APP="Zipline"
 var_tags="${var_tags:-file;sharing}"
 var_cpu="${var_cpu:-2}"
-var_ram="${var_ram:-2048}"
+var_ram="${var_ram:-3072}"
 var_disk="${var_disk:-5}"
 var_os="${var_os:-debian}"
 var_version="${var_version:-13}"
@@ -38,7 +38,7 @@ function update_script() {
 
     mkdir -p /opt/zipline-uploads
     if [ -d /opt/zipline/uploads ] && [ "$(ls -A /opt/zipline/uploads)" ]; then
-      cp -R /opt/zipline/uploads/* /opt/zipline-uploads/
+      cp -R /opt/zipline/uploads/. /opt/zipline-uploads/
     fi
     cp /opt/zipline/.env /opt/
     rm -R /opt/zipline

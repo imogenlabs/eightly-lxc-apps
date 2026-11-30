@@ -111,7 +111,9 @@ variables() {
   RANDOM_UUID="$(cat /proc/sys/kernel/random/uuid)"
   EXECUTION_ID="${RANDOM_UUID}"
   SESSION_ID="${RANDOM_UUID:0:8}"
-  BUILD_LOG="/tmp/create-lxc-${SESSION_ID}.log"
+  # EOS-2977: the product names the log so it can tell a working build from a stuck one.
+  BUILD_LOG="${EOS_BUILD_LOG:-/tmp/create-lxc-${SESSION_ID}.log}"
+  _HOST_LOGFILE="$BUILD_LOG"
   CTTYPE="${CTTYPE:-${CT_TYPE:-1}}"
 
   if command -v lxc-create >/dev/null 2>&1; then
@@ -158,27 +160,18 @@ variables() {
 # Source the real core/error functions from local repo
 _AGENT_SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-if [[ -f "${_AGENT_SCRIPT_DIR}/api.func" ]]; then
-  source "${_AGENT_SCRIPT_DIR}/api.func"
-fi
-
-if [[ -f "${_AGENT_SCRIPT_DIR}/core.func" ]]; then
-  source "${_AGENT_SCRIPT_DIR}/core.func"
-  if [[ -f "${_AGENT_SCRIPT_DIR}/error_handler.func" ]]; then
-    source "${_AGENT_SCRIPT_DIR}/error_handler.func"
+# EOS-2977: the community-scripts/core engine, put next to this file by the converter.
+export COMMUNITY_SCRIPTS_CORE_DIR="${_AGENT_SCRIPT_DIR}/core"
+for _eos_engine_file in core/core.func api/exitcodes.func api/errorlog.func core/error_handler.func; do
+  if [[ ! -s "${COMMUNITY_SCRIPTS_CORE_DIR}/${_eos_engine_file}" ]]; then
+    echo "ERROR: ${_eos_engine_file} is missing from ${COMMUNITY_SCRIPTS_CORE_DIR}" >&2
+    return 1 2>/dev/null || exit 1
   fi
-  if declare -f load_functions >/dev/null 2>&1; then
-    load_functions
-  fi
-else
-  # Fallback: source from upstream if local files not available
-  if command -v curl >/dev/null 2>&1; then
-    source "${_AGENT_SCRIPT_DIR}/core.func" 2>/dev/null || true
-    source "${_AGENT_SCRIPT_DIR}/error_handler.func" 2>/dev/null || true
-    if declare -f load_functions >/dev/null 2>&1; then
-      load_functions
-    fi
-  fi
+  source "${COMMUNITY_SCRIPTS_CORE_DIR}/${_eos_engine_file}"
+done
+unset _eos_engine_file
+if declare -f load_functions >/dev/null 2>&1; then
+  load_functions
 fi
 
 catch_errors() {
@@ -557,11 +550,7 @@ DRYEOF
   TEMP_DIR=$(mktemp -d)
   pushd "$TEMP_DIR" >/dev/null
   local _func_url
-  if [[ "$var_os" == "alpine" ]]; then
-    _func_url="file://${_AGENT_SCRIPT_DIR}/alpine-install.func"
-  else
-    _func_url="file://${_AGENT_SCRIPT_DIR}/install.func"
-  fi
+  _func_url="file://${_AGENT_SCRIPT_DIR}/core/lxc/install.func"
   export FUNCTIONS_FILE_PATH="$(curl -fsSL "$_func_url")"
   if [[ -z "$FUNCTIONS_FILE_PATH" || ${#FUNCTIONS_FILE_PATH} -lt 100 ]]; then
     msg_error "Failed to download install functions from: $_func_url"
@@ -569,6 +558,8 @@ DRYEOF
   fi
 
   # Core exports
+  # EOS-2977: as upstream, the container logs its quiet ($STD) commands to its own disk.
+  export INSTALL_LOG="/root/.install-${SESSION_ID}.log"
   export DIAGNOSTICS="${DIAGNOSTICS:-no}"
   export RANDOM_UUID EXECUTION_ID SESSION_ID
   export CACHER="$APT_CACHER"
@@ -616,10 +607,18 @@ DRYEOF
             24.04|noble) echo "noble" ;; 22.04|jammy) echo "jammy" ;;
             20.04|focal) echo "focal" ;; *) echo "$2" ;;
           esac ;;
+        # EOS-2977: the image server's names for releases the scripts name as
+        # Proxmox's templates do, mapped as upstream's own engine maps them.
+        archlinux) case "$2" in base) echo "current" ;; *) echo "$2" ;; esac ;;
+        devuan) case "$2" in 5|5.0) echo "daedalus" ;; *) echo "$2" ;; esac ;;
+        centos) case "$2" in *-*) echo "$2" ;; *) echo "$2-Stream" ;; esac ;;
         *) echo "$2" ;;
       esac
     }
     _LXC_RELEASE=$(_eos_codename "$var_os" "$var_version")
+    # Gentoo is published only as the openrc and systemd variants (upstream leads with openrc).
+    local _eos_template_extra=()
+    [[ "$var_os" == "gentoo" ]] && _eos_template_extra=(--variant openrc)
     TEMPLATE="${var_os}-${_LXC_RELEASE}"
     if [[ -z "$TEMPLATE" ]]; then
       msg_error "No template found for ${var_os}-${var_version}"
@@ -659,7 +658,21 @@ DRYEOF
     if [[ -n "${EOS_LXC_ROOTFS:-}" ]]; then
       _eos_storage=(-B dir --dir "$EOS_LXC_ROOTFS")
     fi
-    if ! lxc-create -n "$HN" -t download "${_eos_storage[@]}" -- -d "$var_os" -r "$_LXC_RELEASE" -a "$_LXC_ARCH" >>"$BUILD_LOG" 2>&1; then
+    # EOS-2977: unprivileged unless the app's script says otherwise, as upstream
+    # creates it on Proxmox. GPU access still needs a privileged container here:
+    # mapping the card's device groups into a user namespace is not built yet.
+    local _eos_create_conf=()
+    if [[ "${CT_TYPE:-1}" == "1" && "${ENABLE_GPU:-no}" == "yes" ]]; then
+      msg_warn "GPU access requested: ${HN} runs privileged so the app can reach the card"
+    elif [[ "${CT_TYPE:-1}" == "1" ]]; then
+      eos_ensure_root_idmap || return 1
+      local _eos_conf_file
+      _eos_conf_file=$(mktemp /var/tmp/eos-lxc-create.XXXXXX) || return 1
+      printf 'lxc.include = /etc/lxc/default.conf\nlxc.idmap = u 0 %s %s\nlxc.idmap = g 0 %s %s\n' \
+        "$EOS_IDMAP_BASE" "$EOS_IDMAP_SIZE" "$EOS_IDMAP_BASE" "$EOS_IDMAP_SIZE" >"$_eos_conf_file"
+      _eos_create_conf=(-f "$_eos_conf_file")
+    fi
+    if ! lxc-create -n "$HN" -t download "${_eos_create_conf[@]}" "${_eos_storage[@]}" -- -d "$var_os" -r "$_LXC_RELEASE" -a "$_LXC_ARCH" "${_eos_template_extra[@]}" >>"$BUILD_LOG" 2>&1; then
       msg_error "Failed to create container. See $BUILD_LOG"
       exit 1
     fi
@@ -670,19 +683,40 @@ DRYEOF
     if [[ -f "$_lxc_conf" ]]; then
       echo "lxc.cgroup2.memory.max = ${RAM_SIZE}M" >> "$_lxc_conf"
       echo "lxc.cgroup2.cpu.max = ${CORE_COUNT}00000 100000" >> "$_lxc_conf"
-      [[ -n "$FEATURES" ]] && echo "lxc.mount.auto = proc:rw sys:rw cgroup:rw" >> "$_lxc_conf"
-      if [[ "${ENABLE_NESTING:-1}" == "1" ]]; then
-        echo "lxc.include = /usr/share/lxc/config/nesting.conf" >> "$_lxc_conf"
-        # AppArmor's with-nesting profile still denies containerd's rbind
-        # mounts (docker-in-LXC). These are privileged appliance containers;
-        # run them unconfined so nested runtimes work (EOS-706).
-        echo "lxc.apparmor.profile = unconfined" >> "$_lxc_conf"
+      if grep -q '^lxc.idmap' "$_lxc_conf"; then
+        # EOS-2977: put root's ID range back before every start. A box whose /etc
+        # is not kept across restarts loses the line, and without it an
+        # unprivileged container cannot start (proven on the i9, 28 Nov 2026).
+        local _eos_hook="${_lxc_conf%/config}/eos-idmap-hook"
+        printf '#!/bin/sh
+for f in /etc/subuid /etc/subgid; do grep -qx "root:%s:%s" "$f" 2>/dev/null || echo "root:%s:%s" >> "$f"; done
+'           "$EOS_IDMAP_BASE" "$EOS_IDMAP_SIZE" "$EOS_IDMAP_BASE" "$EOS_IDMAP_SIZE" >"$_eos_hook" && chmod 755 "$_eos_hook"           && echo "lxc.hook.pre-start = $_eos_hook" >> "$_lxc_conf"
+        # Unprivileged. AppArmor stays on: LXC's generated profile
+        # allows nested runtimes (Docker inside proven on the i9, 28 Nov 2026,
+        # where the stock with-nesting profile denied containerd's bind mounts).
+        if [[ "${ENABLE_NESTING:-1}" == "1" ]]; then
+          echo "lxc.mount.auto = proc:rw sys:rw cgroup:rw:force" >> "$_lxc_conf"
+          echo "lxc.apparmor.profile = generated" >> "$_lxc_conf"
+          echo "lxc.apparmor.allow_nesting = 1" >> "$_lxc_conf"
+        elif [[ -n "$FEATURES" ]]; then
+          echo "lxc.mount.auto = proc:rw sys:rw cgroup:rw" >> "$_lxc_conf"
+        fi
+      else
+        # Privileged (the app's script asks for it, or a GPU): as before (EOS-706).
+        [[ -n "$FEATURES" ]] && echo "lxc.mount.auto = proc:rw sys:rw cgroup:rw" >> "$_lxc_conf"
+        if [[ "${ENABLE_NESTING:-1}" == "1" ]]; then
+          echo "lxc.include = /usr/share/lxc/config/nesting.conf" >> "$_lxc_conf"
+          echo "lxc.apparmor.profile = unconfined" >> "$_lxc_conf"
+        fi
       fi
       # Honor --bridge / auto-detected bridge (overrides the template default)
       [[ -n "${BRG:-}" ]] && echo "lxc.net.0.link = ${BRG}" >> "$_lxc_conf"
       # GPU passthrough (EOS-1623): device entries must be in the config
       # BEFORE lxc-start, so setup_hwaccel finds the nodes on first boot.
       [[ "${ENABLE_GPU:-no}" == "yes" ]] && eos_attach_gpu_devices "$HN"
+      # TUN/TAP for an app that asks for it with var_tun=yes (EOS-2977),
+      # in the config before lxc-start, as upstream writes it.
+      [[ "${ENABLE_TUN:-no}" == "yes" ]] && eos_attach_tun "$HN"
     fi
 
     # Ensure LXC bridge firewall rules exist (idempotent)
@@ -692,6 +726,14 @@ DRYEOF
       _br_ip=$(ip -4 addr show "$_lxc_bridge" 2>/dev/null | awk '/inet / {print $2}' | cut -d/ -f1)
       local _br_subnet
       _br_subnet=$(ip -4 addr show "$_lxc_bridge" 2>/dev/null | awk '/inet / {print $2}')
+      if [[ -n "$(ip -4 route show default dev "$_lxc_bridge" 2>/dev/null)" ]]; then
+        # EOS-2977: the LAN bridge (it carries the box's own default route).
+        # The owner's router hands out the address; the box must not NAT or
+        # open its other networks to it. Only switching between the bridge's
+        # own ports is allowed through a FORWARD policy Docker may set to DROP.
+        iptables -C FORWARD -i "$_lxc_bridge" -o "$_lxc_bridge" -j ACCEPT 2>/dev/null || \
+          iptables -I FORWARD -i "$_lxc_bridge" -o "$_lxc_bridge" -j ACCEPT 2>/dev/null || true
+      else
       # FORWARD rules for bridge traffic
       iptables -C FORWARD -i "$_lxc_bridge" -j ACCEPT 2>/dev/null || \
         iptables -I FORWARD -i "$_lxc_bridge" -j ACCEPT 2>/dev/null || true
@@ -704,6 +746,7 @@ DRYEOF
       if [[ -n "$_br_subnet" ]]; then
         iptables -t nat -C POSTROUTING -s "$_br_subnet" ! -d "$_br_subnet" -j MASQUERADE 2>/dev/null || \
           iptables -t nat -I POSTROUTING -s "$_br_subnet" ! -d "$_br_subnet" -j MASQUERADE 2>/dev/null || true
+      fi
       fi
       # Write resolv.conf into container rootfs before start
       # Use host's real upstream DNS, not the bridge IP (dnsmasq may forward to 127.0.0.53 which fails in containers)
@@ -792,8 +835,16 @@ DRYEOF
         # Debian and Ubuntu: upstream installs these before the app script runs,
         # and scripts use them without checking (gpg for package keys is the
         # common one). Our host script installed none of them.
+        # cron, wget and uuid-runtime come with Proxmox's standard templates,
+        # which upstream's scripts are written for, and not with the
+        # linuxcontainers images we build from: authentik, glpi and itsm-ng
+        # stopped on "crontab: command not found", gramps-web on wget and
+        # nodebb on uuidgen in the 25 Nov 2026 sweep (EOS-2977).
+        # RHEL, SUSE, Arch and Gentoo images (AlmaLinux, Amazon Linux, Fedora, ...)
+        # have no apt-get. Upstream's Proxmox build only makes sure curl is there
+        # on those, and never fails on it (core pve/backend.func); so does this.
         msg_info "Installing the tools the install script needs"
-        if ! lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq sudo curl mc gnupg2 jq' >>"$BUILD_LOG" 2>&1; then
+        if ! lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; if command -v apt-get >/dev/null 2>&1; then export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq sudo curl mc gnupg2 jq cron wget uuid-runtime; else command -v curl >/dev/null 2>&1 || (command -v dnf >/dev/null 2>&1 && dnf install -y curl) || (command -v yum >/dev/null 2>&1 && yum install -y curl) || (command -v zypper >/dev/null 2>&1 && zypper -n install curl) || (command -v pacman >/dev/null 2>&1 && pacman -Sy --noconfirm curl) || (command -v emerge >/dev/null 2>&1 && emerge --quiet net-misc/curl) || true; fi' >>"$BUILD_LOG" 2>&1; then
           msg_error "Could not install the base tools in ${HN} — install script cannot run (see $BUILD_LOG)"
           return 1
         fi
@@ -801,28 +852,34 @@ DRYEOF
       fi
 
       msg_info "Running install script: ${var_install}.sh"
-      if [[ -n "${EOS_LXC_ROOTFS:-}" ]]; then
-        cp "$install_file" "${EOS_LXC_ROOTFS}/root/${var_install}.sh"
-      else
-        cp "$install_file" "/var/lib/lxc/$HN/rootfs/root/${var_install}.sh"
+      # EOS-2977: one root filesystem path for every copy (a pool-backed store
+      # passes EOS_LXC_ROOTFS; the helpers used to go only to the default path).
+      local _eos_rootfs="${EOS_LXC_ROOTFS:-/var/lib/lxc/$HN/rootfs}"
+      cp "$install_file" "${_eos_rootfs}/root/${var_install}.sh"
       # EOS-2949: the container reads these instead of downloading upstream's.
-      mkdir -p "/var/lib/lxc/$HN/rootfs/root/.eos"
-      cp "${_AGENT_SCRIPT_DIR}/core.func" "${_AGENT_SCRIPT_DIR}/tools.func" "${_AGENT_SCRIPT_DIR}/error_handler.func" "${_AGENT_SCRIPT_DIR}/api.func" "${_AGENT_SCRIPT_DIR}/eos-build.func" "${_AGENT_SCRIPT_DIR}/eos-update.sh" "/var/lib/lxc/$HN/rootfs/root/.eos/" || { msg_error "Could not copy the install helpers into the container"; return 1; }
+      mkdir -p "${_eos_rootfs}/root/.eos"
+      cp "${_AGENT_SCRIPT_DIR}/eos-build.func" "${_AGENT_SCRIPT_DIR}/eos-update.sh" "${_eos_rootfs}/root/.eos/" || { msg_error "Could not copy the install helpers into the container"; return 1; }
+      cp -r "${_AGENT_SCRIPT_DIR}/core" "${_eos_rootfs}/root/.eos/" || { msg_error "Could not copy the install engine into the container"; return 1; }
+      if [[ -f "${_AGENT_SCRIPT_DIR}/eos-answers.func" ]]; then
+        cp "${_AGENT_SCRIPT_DIR}/eos-answers.func" "${_eos_rootfs}/root/.eos/" || { msg_error "Could not copy the install answers into the container"; return 1; }
+      fi
       # The app's own script, so /usr/bin/update can run its update step later.
-      mkdir -p "/var/lib/lxc/$HN/rootfs/root/.eos/ct"
+      mkdir -p "${_eos_rootfs}/root/.eos/ct"
       local _eos_ct="${EOS_CT_FILE:-${NSAPP}.sh}" _eos_to
-      cp "${_AGENT_SCRIPT_DIR}/../ct/$_eos_ct" "/var/lib/lxc/$HN/rootfs/root/.eos/ct/" || { msg_error "Could not copy the app script into the container"; return 1; }
-      printf '%s\n' "${_eos_ct%.sh}" >"/var/lib/lxc/$HN/rootfs/root/.eos/app"
+      cp "${_AGENT_SCRIPT_DIR}/../ct/$_eos_ct" "${_eos_rootfs}/root/.eos/ct/" || { msg_error "Could not copy the app script into the container"; return 1; }
+      printf '%s\n' "${_eos_ct%.sh}" >"${_eos_rootfs}/root/.eos/app"
       _eos_to=$(grep -o 'eos-update.sh [A-Za-z0-9._-]*' "${_AGENT_SCRIPT_DIR}/../ct/$_eos_ct" || true)
       for _eos_to in ${_eos_to//eos-update.sh/}; do
-        cp "${_AGENT_SCRIPT_DIR}/../ct/$_eos_to.sh" "/var/lib/lxc/$HN/rootfs/root/.eos/ct/" || { msg_error "Could not copy the script $_eos_to updates to"; return 1; }
+        cp "${_AGENT_SCRIPT_DIR}/../ct/$_eos_to.sh" "${_eos_rootfs}/root/.eos/ct/" || { msg_error "Could not copy the script $_eos_to updates to"; return 1; }
       done
       # Add-ons live under misc/ so they travel in the update server's bundle.
       if [[ -d "${_AGENT_SCRIPT_DIR}/addon" ]]; then
-        cp -r "${_AGENT_SCRIPT_DIR}/addon" "/var/lib/lxc/$HN/rootfs/root/.eos/" || { msg_error "Could not copy the add-on scripts into the container"; return 1; }
+        cp -r "${_AGENT_SCRIPT_DIR}/addon" "${_eos_rootfs}/root/.eos/" || { msg_error "Could not copy the add-on scripts into the container"; return 1; }
       fi
-      chmod -R a+rX "/var/lib/lxc/$HN/rootfs/root/.eos"
-      fi
+      chmod -R a+rX "${_eos_rootfs}/root/.eos"
+      # In an unprivileged container, files the host's root copies in belong to
+      # nobody inside; give them to the container's root.
+      eos_own_by_container "$HN" "${_eos_rootfs}/root/.eos" "${_eos_rootfs}/root/${var_install}.sh" || return 1
       # A failed install must be reported as failed (EOS-835). The blank lines
       # that answer any prompt are BOUNDED: the old endless `yes` never ended,
       # so the script, and the request that started it, hung forever after the
@@ -831,9 +888,9 @@ DRYEOF
       # and tools.func stops on an unset HOME (found on v2.5.2, 2026-11-21).
       # The mode is set here, on the host, and bash is named: in an unprivileged
       # container a file copied in by the host's root cannot be chmod-ed from inside.
-      chmod 0755 "/var/lib/lxc/$HN/rootfs/root/${var_install}.sh"
+      chmod 0755 "${_eos_rootfs}/root/${var_install}.sh"
       if ! printf '\n%.0s' $(seq 1 500) |
-           lxc-attach -n "$HN" -- /bin/sh -c "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; export HOME=/root USER=root; /bin/bash /root/${var_install}.sh" >>"$BUILD_LOG" 2>&1; then
+           lxc-attach -n "$HN" -- /bin/sh -c "export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; export HOME=/root USER=root COMMUNITY_SCRIPTS_CORE_DIR=/root/.eos/core; /bin/bash /root/${var_install}.sh" >>"$BUILD_LOG" 2>&1; then
         msg_error "Install script ${var_install}.sh failed in ${HN} (see $BUILD_LOG)"
         return 1
       fi
@@ -848,9 +905,9 @@ DRYEOF
 # --- Description (from build.func, kept intact) -------------------------------
 
 description() {
-  IP=$(lxc-info -n "${HN:-$CTID}" -iH 2>/dev/null | head -n1)
+  IP=$(lxc-info -n "${HN:-$CTID}" -iH 2>/dev/null | awk 'ip == "" && /^[0-9]+[.][0-9]+[.][0-9]+[.][0-9]+$/ && !/^172[.]17[.]/ {ip = $0} END {print ip}' || true)
   IP="${IP:-unknown}"
-  CTID="$CT_ID"
+  CTID="$HN"  # EOS-2977: lxc-* commands name containers by name, not the number 100
 
   DESCRIPTION="<div align='center'><h2>${APP} LXC</h2><p>Created by eos-agent (Eight.ly OS)</p></div>"
   # Description set via EOS API, not LXC config
@@ -904,17 +961,23 @@ install_ssh_keys_into_ct() {
   if [[ -n "$SSH_KEYS_FILE" && -s "$SSH_KEYS_FILE" ]]; then
     msg_info "Installing SSH keys into CT ${CTID:-$CT_ID}"
     lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; mkdir -p /root/.ssh && chmod 700 /root/.ssh' || return 1
-    cp "$SSH_KEYS_FILE" "/var/lib/lxc/$HN/rootfs/root/.ssh/authorized_keys" >/dev/null 2>&1 || return 1
+    lxc-attach -n "$HN" -- /bin/sh -c 'cat >/root/.ssh/authorized_keys' <"$SSH_KEYS_FILE" || return 1
     lxc-attach -n "$HN" -- /bin/sh -c 'export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin; chmod 600 /root/.ssh/authorized_keys' || true
     msg_ok "Installed SSH keys"
   fi
   return 0
 }
 
-# --- Source tools.func if available -------------------------------------------
-if [[ -f "${_AGENT_SCRIPT_DIR}/tools.func" ]]; then
-  source "${_AGENT_SCRIPT_DIR}/tools.func"
+# --- The engine's app helpers (fetch_and_deploy_gh_release and the rest) --------
+if [[ -f /etc/alpine-release ]]; then
+  _eos_tools="${_AGENT_SCRIPT_DIR}/core/lib/alpine.func"
+else
+  _eos_tools="${_AGENT_SCRIPT_DIR}/core/lib/tools.func"
 fi
+if [[ -s "$_eos_tools" ]]; then
+  source "$_eos_tools"
+fi
+unset _eos_tools
 
 
 # EOS-932: attach a real backing volume for an EXISTING container.
@@ -942,6 +1005,7 @@ eos_attach_data_volume() {
     _host_dir="${EOS_LXC_ROOTFS%/rootfs}/data${_mount_path}"
   fi
   mkdir -p "$_host_dir"
+  eos_own_by_container "$_name" "$_host_dir" || exit 1
   local _container_path="${_mount_path#/}"
   local _entry="lxc.mount.entry = ${_host_dir} ${_container_path} none bind,create=dir 0 0"
   grep -qF "$_entry" "$_lxc_conf" || echo "$_entry" >> "$_lxc_conf"
@@ -968,14 +1032,23 @@ eos_apply_container_features() {
       fuse=1)
         grep -qF "lxc.mount.entry = /dev/fuse dev/fuse none bind,optional,create=file 0 0" "$_lxc_conf" || \
           echo "lxc.mount.entry = /dev/fuse dev/fuse none bind,optional,create=file 0 0" >> "$_lxc_conf"
-        grep -qF "lxc.cgroup2.devices.allow = c 10:229 rwm" "$_lxc_conf" || \
+        # EOS-2977: as for TUN, an unprivileged container takes no device allow line.
+        grep -q '^lxc.idmap' "$_lxc_conf" || grep -qF "lxc.cgroup2.devices.allow = c 10:229 rwm" "$_lxc_conf" || \
           echo "lxc.cgroup2.devices.allow = c 10:229 rwm" >> "$_lxc_conf"
         ;;
       nesting=1)
-        grep -qF "lxc.include = /usr/share/lxc/config/nesting.conf" "$_lxc_conf" || {
-          echo "lxc.include = /usr/share/lxc/config/nesting.conf" >> "$_lxc_conf"
-          echo "lxc.apparmor.profile = unconfined" >> "$_lxc_conf"
-        }
+        if grep -q '^lxc.idmap' "$_lxc_conf"; then
+          grep -qF "lxc.apparmor.allow_nesting = 1" "$_lxc_conf" || {
+            echo "lxc.mount.auto = proc:rw sys:rw cgroup:rw:force" >> "$_lxc_conf"
+            echo "lxc.apparmor.profile = generated" >> "$_lxc_conf"
+            echo "lxc.apparmor.allow_nesting = 1" >> "$_lxc_conf"
+          }
+        else
+          grep -qF "lxc.include = /usr/share/lxc/config/nesting.conf" "$_lxc_conf" || {
+            echo "lxc.include = /usr/share/lxc/config/nesting.conf" >> "$_lxc_conf"
+            echo "lxc.apparmor.profile = unconfined" >> "$_lxc_conf"
+          }
+        fi
         ;;
       *)
         msg_error "eos_apply_container_features: unmapped feature '${_feat}' for ${_name}"
@@ -1026,4 +1099,90 @@ eos_attach_gpu_devices() {
       echo "lxc.mount.entry = ${_dev} ${_dev#/} none bind,optional,create=file 0 0" >> "$_lxc_conf"
   done
   msg_ok "GPU devices attached: ${_devices}"
+}
+
+# EOS-2977: give a container /dev/net/tun (var_tun=yes), the two lines
+# upstream's build.func writes. EOS_LXC_CONF_DIR is for tests.
+eos_attach_tun() {
+  local _name="$1"
+  local _lxc_conf="${EOS_LXC_CONF_DIR:-/var/lib/lxc}/${_name}/config"
+  local _tun="${EOS_TUN_DEVICE:-/dev/net/tun}"
+  if [[ ! -f "$_lxc_conf" ]]; then
+    msg_error "No LXC config for ${_name} — cannot attach /dev/net/tun"
+    exit 1
+  fi
+  if [[ ! -c "$_tun" ]]; then
+    modprobe tun >/dev/null 2>&1 || true
+  fi
+  if [[ ! -c "$_tun" ]]; then
+    msg_error "${APP:-This app} needs /dev/net/tun and this box has none (the tun kernel module did not load)"
+    exit 1
+  fi
+  # EOS-2977: an unprivileged container has no device rules of its own; one allow
+  # line would switch it to "deny every other device" (no /dev/null, no network).
+  grep -q '^lxc.idmap' "$_lxc_conf" || grep -qF "lxc.cgroup2.devices.allow = c 10:200 rwm" "$_lxc_conf" || \
+    echo "lxc.cgroup2.devices.allow = c 10:200 rwm" >> "$_lxc_conf"
+  grep -qF "lxc.mount.entry = /dev/net/tun dev/net/tun none bind,create=file 0 0" "$_lxc_conf" || \
+    echo "lxc.mount.entry = /dev/net/tun dev/net/tun none bind,create=file 0 0" >> "$_lxc_conf"
+}
+
+# EOS-2977: the host-side calls an app script makes after build_container.
+ct_exec() {
+  lxc-attach -n "$CTID" -- env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin "$@"
+}
+
+ct_restart() {
+  lxc-stop -n "$CTID" -r
+}
+
+ct_exec_hint() {
+  echo "lxc-attach -n ${CTID} -- $*"
+}
+
+# ct_attach_volume <size in GB> <mount point>: the size is not enforced, as in eos_attach_data_volume.
+ct_attach_volume() {
+  local size="$1" mp="$2" i
+  lxc-stop -n "$CTID" >>"${BUILD_LOG:-/dev/null}" 2>&1 || true
+  eos_attach_data_volume "$CTID" "$mp" || return 1
+  lxc-start -n "$CTID" >>"${BUILD_LOG:-/dev/null}" 2>&1 || {
+    msg_error "Could not start ${CTID} again after attaching ${mp}"
+    return 1
+  }
+  for i in {1..10}; do
+    lxc-info -n "$CTID" -s 2>/dev/null | grep -q RUNNING && return 0
+    sleep 1
+  done
+  msg_error "${CTID} did not come back after attaching a volume at ${mp}"
+  return 1
+}
+
+# EOS-2977: root needs an ID range on the host before it can start an
+# unprivileged container (newuidmap refuses the map otherwise). Proxmox
+# ships the same line. Added once; an existing line is left alone.
+EOS_IDMAP_BASE=${EOS_IDMAP_BASE:-100000}
+EOS_IDMAP_SIZE=${EOS_IDMAP_SIZE:-65536}
+eos_ensure_root_idmap() {
+  local _f
+  for _f in "${EOS_SUBID_DIR:-/etc}/subuid" "${EOS_SUBID_DIR:-/etc}/subgid"; do
+    grep -qx "root:${EOS_IDMAP_BASE}:${EOS_IDMAP_SIZE}" "$_f" 2>/dev/null && continue
+    echo "root:${EOS_IDMAP_BASE}:${EOS_IDMAP_SIZE}" >>"$_f" || {
+      msg_error "Could not give root an ID range in ${_f}, which an unprivileged container needs"
+      return 1
+    }
+  done
+}
+
+# EOS-2977: give paths the host wrote to the container's root. Does nothing
+# for a privileged container (its config has no ID map).
+eos_own_by_container() {
+  local _name="$1"; shift
+  local _lxc_conf="${EOS_LXC_CONF_DIR:-/var/lib/lxc}/${_name}/config"
+  local _uid _gid
+  _uid=$(awk '$1=="lxc.idmap" && $3=="u" && $4=="0" {print $5; exit}' "$_lxc_conf" 2>/dev/null)
+  _gid=$(awk '$1=="lxc.idmap" && $3=="g" && $4=="0" {print $5; exit}' "$_lxc_conf" 2>/dev/null)
+  [[ -z "$_uid" || -z "$_gid" ]] && return 0
+  chown -R "${_uid}:${_gid}" "$@" || {
+    msg_error "Could not hand $* to the container's root user"
+    return 1
+  }
 }

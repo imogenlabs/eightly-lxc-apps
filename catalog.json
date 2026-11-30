@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "generated_by": "tools/eos-agent/transform.py",
-  "app_count": 561,
+  "app_count": 716,
   "apps": [
     {
       "file": "2fauth.sh",
@@ -24,6 +24,73 @@
       "group": "security",
       "category": "sec-other",
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/2fauth.png"
+    },
+    {
+      "file": "8mblocal.sh",
+      "app": "8mbLocal",
+      "tags": [
+        "media",
+        "video",
+        "compression"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/JMS1717/8mb.local",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/8mblocal-install.sh",
+      "group": "tools",
+      "category": "converters"
+    },
+    {
+      "file": "9router.sh",
+      "app": "9Router",
+      "tags": [
+        "ai",
+        "llm",
+        "gateway"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/decolua/9router",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/9router-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
+    },
+    {
+      "file": "activepieces.sh",
+      "app": "Activepieces",
+      "tags": [
+        "automation",
+        "workflow",
+        "ai"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/activepieces/activepieces",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/activepieces-install.sh",
+      "group": "productivity",
+      "category": "automation",
+      "icon": "https://i.imgur.com/Uzf57nx.png"
     },
     {
       "file": "actualbudget.sh",
@@ -130,46 +197,91 @@
       "icon": "https://ispycontent.azureedge.net/img/ispy2.png"
     },
     {
-      "file": "alpine-adguard.sh",
-      "app": "Alpine-AdGuard",
+      "file": "aiostreams.sh",
+      "app": "AIOStreams",
       "tags": [
-        "alpine",
-        "adblock"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://adguardhome.com/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-adguard-install.sh",
-      "group": "security",
-      "category": "sec-ad-block"
-    },
-    {
-      "file": "alpine-bitmagnet.sh",
-      "app": "Alpine-bitmagnet",
-      "tags": [
-        "alpine",
-        "torrent"
+        "media",
+        "streaming",
+        "stremio"
       ],
       "cpu": 2,
       "ram": 2048,
-      "disk": 3,
-      "os": "alpine",
-      "version": "3.24",
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://github.com/bitmagnet-io/bitmagnet",
-      "author": "Slavi\u0161a Are\u017eina (tremor021)",
+      "source_url": "https://github.com/Viren070/AIOStreams",
+      "author": "MrNRod",
       "has_update_script": true,
-      "install_script": "install/alpine-bitmagnet-install.sh",
-      "group": "downloaders",
-      "category": "dl-other"
+      "install_script": "install/aiostreams-install.sh",
+      "group": "media-video",
+      "category": "mv-streaming",
+      "icon": "https://raw.githubusercontent.com/JamsRepos/Unraid-Templates/master/logos/aiostreams.png"
+    },
+    {
+      "file": "airconnect.sh",
+      "app": "AirConnect",
+      "tags": [
+        "airplay",
+        "audio",
+        "streaming"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/philippe44/AirConnect",
+      "author": "Chris Moriarty (cwmoriarty)",
+      "has_update_script": true,
+      "install_script": "install/airconnect-install.sh",
+      "group": "media",
+      "category": "companions",
+      "icon": "https://i.imgur.com/hatCnm0.png"
+    },
+    {
+      "file": "airtrail.sh",
+      "app": "AirTrail",
+      "tags": [
+        "flights",
+        "tracking"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/johanohly/AirTrail",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/airtrail-install.sh",
+      "group": "other",
+      "category": "ot-maps"
+    },
+    {
+      "file": "almalinux.sh",
+      "app": "AlmaLinux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "almalinux",
+      "version": "10",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://almalinux.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/almalinux-install.sh",
+      "group": "tools",
+      "category": "system-admin"
     },
     {
       "file": "alpine-borgbackup-server.sh",
@@ -193,27 +305,6 @@
       "category": "bk-other"
     },
     {
-      "file": "alpine-caddy.sh",
-      "app": "Alpine-Caddy",
-      "tags": [
-        "webserver"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 3,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://caddyserver.com/",
-      "author": "cobalt (cobaltgit)",
-      "has_update_script": true,
-      "install_script": "install/alpine-caddy-install.sh",
-      "group": "network",
-      "category": "web-servers",
-      "icon": "https://hotio.dev/webhook-avatars/caddy.png"
-    },
-    {
       "file": "alpine-cinny.sh",
       "app": "Alpine-Cinny",
       "tags": [
@@ -233,157 +324,6 @@
       "install_script": "install/alpine-cinny-install.sh",
       "group": "network",
       "category": "messaging"
-    },
-    {
-      "file": "alpine-docker.sh",
-      "app": "Alpine-Docker",
-      "tags": [
-        "docker",
-        "alpine"
-      ],
-      "cpu": 1,
-      "ram": 1024,
-      "disk": 2,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://www.docker.com/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/alpine-docker-install.sh",
-      "group": "tools",
-      "category": "system-admin"
-    },
-    {
-      "file": "alpine-forgejo.sh",
-      "app": "Alpine-Forgejo",
-      "tags": [
-        "alpine",
-        "git"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://forgejo.org/",
-      "author": "Johann3s-H (An!ma)",
-      "has_update_script": true,
-      "install_script": "install/alpine-forgejo-install.sh",
-      "group": "tools",
-      "category": "dev-tools",
-      "icon": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/forgejo.png"
-    },
-    {
-      "file": "alpine-garage.sh",
-      "app": "Alpine-Garage",
-      "tags": [
-        "alpine",
-        "object-storage"
-      ],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 5,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://garagehq.deuxfleurs.fr/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-garage-install.sh",
-      "group": "cloud",
-      "category": "cl-object-storage"
-    },
-    {
-      "file": "alpine-gatus.sh",
-      "app": "Alpine-gatus",
-      "tags": [
-        "alpine",
-        "monitoring"
-      ],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 3,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/TwiN/gatus",
-      "author": "Slavi\u0161a Are\u017eina (tremor021)",
-      "has_update_script": true,
-      "install_script": "install/alpine-gatus-install.sh",
-      "group": "other",
-      "category": "ot-analytics"
-    },
-    {
-      "file": "alpine-gitea.sh",
-      "app": "Alpine-Gitea",
-      "tags": [
-        "alpine",
-        "git"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://gitea.io/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-gitea-install.sh",
-      "group": "productivity",
-      "category": "finance",
-      "icon": "https://raw.githubusercontent.com/fanningert/unraid-docker-templates/master/fanningert/icons/gitea.png"
-    },
-    {
-      "file": "alpine-grafana.sh",
-      "app": "Alpine-Grafana",
-      "tags": [
-        "alpine",
-        "monitoring"
-      ],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 2,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://grafana.com/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/alpine-grafana-install.sh",
-      "group": "other",
-      "category": "ot-analytics",
-      "icon": "https://github.com/atribe/unRAID-docker/raw/master/icons/grafana.png"
-    },
-    {
-      "file": "alpine-ironclaw.sh",
-      "app": "Alpine-IronClaw",
-      "tags": [
-        "ai",
-        "agent",
-        "alpine"
-      ],
-      "cpu": 1,
-      "ram": 1024,
-      "disk": 8,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/nearai/ironclaw",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-ironclaw-install.sh",
-      "group": "ai",
-      "category": "ai-llm"
     },
     {
       "file": "alpine-it-tools.sh",
@@ -424,52 +364,9 @@
       "source_url": "https://komo.do/",
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": null,
+      "install_script": "install/alpine-komodo-install.sh",
       "group": "tools",
       "category": "dev-tools"
-    },
-    {
-      "file": "alpine-loki.sh",
-      "app": "Alpine-Loki",
-      "tags": [
-        "alpine",
-        "monitoring"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/grafana/loki",
-      "author": "hoholms",
-      "has_update_script": true,
-      "install_script": "install/alpine-loki-install.sh",
-      "group": "tools",
-      "category": "tools-other"
-    },
-    {
-      "file": "alpine-mariadb.sh",
-      "app": "Alpine-MariaDB",
-      "tags": [
-        "alpine",
-        "database"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://mariadb.org/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-mariadb-install.sh",
-      "group": "network",
-      "category": "management",
-      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mariadb-logo.png"
     },
     {
       "file": "alpine-nextcloud.sh",
@@ -494,136 +391,6 @@
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/nextcloud-logo.png"
     },
     {
-      "file": "alpine-node-red.sh",
-      "app": "Alpine-Node-RED",
-      "tags": [
-        "alpine",
-        "automation"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://nodered.org/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-node-red-install.sh",
-      "group": "home-automation",
-      "category": "ha-other",
-      "icon": "https://nodered.org/about/resources/media/node-red-icon.png"
-    },
-    {
-      "file": "alpine-ntfy.sh",
-      "app": "Alpine-ntfy",
-      "tags": [
-        "notification"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 2,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://ntfy.sh/",
-      "author": "cobalt (cobaltgit)",
-      "has_update_script": true,
-      "install_script": "install/alpine-ntfy-install.sh",
-      "group": "productivity",
-      "category": "notifications",
-      "icon": "https://raw.githubusercontent.com/binwiederhier/ntfy/main/docs/static/img/ntfy.png"
-    },
-    {
-      "file": "alpine-postgresql.sh",
-      "app": "Alpine-PostgreSQL",
-      "tags": [
-        "alpine",
-        "database"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://www.postgresql.org/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-postgresql-install.sh",
-      "group": "network",
-      "category": "management",
-      "icon": "https://www.iconattitude.com/icons/open_icon_library/apps/png/256/postgresql.png"
-    },
-    {
-      "file": "alpine-prometheus.sh",
-      "app": "Alpine-Prometheus",
-      "tags": [
-        "alpine",
-        "monitoring"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://prometheus.io/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-prometheus-install.sh",
-      "group": "other",
-      "category": "ot-analytics"
-    },
-    {
-      "file": "alpine-rclone.sh",
-      "app": "Alpine-rclone",
-      "tags": [
-        "alpine",
-        "backup"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/rclone/rclone",
-      "author": "Slavi\u0161a Are\u017eina (tremor021)",
-      "has_update_script": true,
-      "install_script": "install/alpine-rclone-install.sh",
-      "group": "backup",
-      "category": "bk-sync",
-      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/rclone-icon.png"
-    },
-    {
-      "file": "alpine-redis.sh",
-      "app": "Alpine-Redis",
-      "tags": [
-        "alpine",
-        "database"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://redis.io/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-redis-install.sh",
-      "group": "tools",
-      "category": "databases",
-      "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/redis.png"
-    },
-    {
       "file": "alpine-redlib.sh",
       "app": "Alpine-Redlib",
       "tags": [
@@ -644,202 +411,6 @@
       "group": "network",
       "category": "web-servers",
       "icon": "https://raw.githubusercontent.com/Joshndroid/joshndroid-unraid-docker-templates/main/icons/redlib.png"
-    },
-    {
-      "file": "alpine-rustdeskserver.sh",
-      "app": "Alpine-RustDeskServer",
-      "tags": [
-        "alpine",
-        "monitoring"
-      ],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 3,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/rustdesk/rustdesk-server",
-      "author": "Slavi\u0161a Are\u017eina (tremor021)",
-      "has_update_script": true,
-      "install_script": "install/alpine-rustdeskserver-install.sh",
-      "group": "tools",
-      "category": "status-uptime"
-    },
-    {
-      "file": "alpine-rustypaste.sh",
-      "app": "Alpine-RustyPaste",
-      "tags": [
-        "alpine",
-        "pastebin",
-        "storage"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 4,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/orhun/rustypaste",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-rustypaste-install.sh",
-      "group": "cloud",
-      "category": "cl-file-sync"
-    },
-    {
-      "file": "alpine-syncthing.sh",
-      "app": "Alpine-Syncthing",
-      "tags": [
-        "alpine",
-        "networking"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://syncthing.net/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-syncthing-install.sh",
-      "group": "cloud",
-      "category": "cl-file-sync",
-      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/syncthing-logo.png"
-    },
-    {
-      "file": "alpine-teamspeak-server.sh",
-      "app": "Alpine-TeamSpeak-Server",
-      "tags": [
-        "alpine",
-        "communication"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 2,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://teamspeak.com/en/",
-      "author": "tremor021 (Slavi\u0161a Are\u017eina)",
-      "has_update_script": true,
-      "install_script": "install/alpine-teamspeak-server-install.sh",
-      "group": "productivity",
-      "category": "communication"
-    },
-    {
-      "file": "alpine-tinyauth.sh",
-      "app": "Alpine-Tinyauth",
-      "tags": [
-        "alpine",
-        "auth"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 2,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/tinyauthapp/tinyauth",
-      "author": "Slavi\u0161a Are\u017eina (tremor021) | Co-Author: Stavros (steveiliop56)",
-      "has_update_script": true,
-      "install_script": "install/alpine-tinyauth-install.sh",
-      "group": "network",
-      "category": "web-servers",
-      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/tinyauth-icon.png"
-    },
-    {
-      "file": "alpine-traefik.sh",
-      "app": "Alpine-Traefik",
-      "tags": [
-        "os",
-        "alpine"
-      ],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://alpinelinux.org/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-traefik-install.sh",
-      "group": "network",
-      "category": "web-servers",
-      "icon": "https://raw.githubusercontent.com/ibracorp/unraid-templates/master/traefik/traefik.png"
-    },
-    {
-      "file": "alpine-transmission.sh",
-      "app": "Alpine-Transmission",
-      "tags": [
-        "alpine",
-        "torrent"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://transmissionbt.com/",
-      "author": "Slavi\u0161a Are\u017eina (tremor021)",
-      "has_update_script": true,
-      "install_script": "install/alpine-transmission-install.sh",
-      "group": "downloaders",
-      "category": "dl-torrent",
-      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/transmission-logo.png"
-    },
-    {
-      "file": "alpine-valkey.sh",
-      "app": "Alpine-Valkey",
-      "tags": [
-        "alpine",
-        "database"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://valkey.io/",
-      "author": "pshankinclarke (lazarillo)",
-      "has_update_script": true,
-      "install_script": "install/alpine-valkey-install.sh",
-      "group": "tools",
-      "category": "databases",
-      "icon": "https://raw.githubusercontent.com/SnuK87/unraid-templates/refs/heads/main/icons/valkey-logo.png"
-    },
-    {
-      "file": "alpine-vaultwarden.sh",
-      "app": "Alpine-Vaultwarden",
-      "tags": [
-        "alpine",
-        "vault"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/dani-garcia/vaultwarden",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/alpine-vaultwarden-install.sh",
-      "group": "security",
-      "category": "sec-passwords",
-      "icon": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/vaultwarden.png"
     },
     {
       "file": "alpine-wakapi.sh",
@@ -864,51 +435,6 @@
       "icon": "https://raw.githubusercontent.com/manuel-rw/unraid-templates/master/templates/wakapi/logo.png"
     },
     {
-      "file": "alpine-wireguard.sh",
-      "app": "Alpine-Wireguard",
-      "tags": [
-        "alpine",
-        "vpn"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://www.wireguard.com/",
-      "author": "MickLesk (CanbiZ)",
-      "has_update_script": true,
-      "install_script": "install/alpine-wireguard-install.sh",
-      "group": "security",
-      "category": "sec-network"
-    },
-    {
-      "file": "alpine-zigbee2mqtt.sh",
-      "app": "Alpine-Zigbee2MQTT",
-      "tags": [
-        "alpine",
-        "zigbee",
-        "mqtt",
-        "smarthome"
-      ],
-      "cpu": 1,
-      "ram": 256,
-      "disk": 1,
-      "os": "alpine",
-      "version": "3.24",
-      "unprivileged": false,
-      "gpu": false,
-      "source_url": "https://www.zigbee2mqtt.io/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/alpine-zigbee2mqtt-install.sh",
-      "group": "home-automation",
-      "category": "ha-mqtt",
-      "icon": "https://raw.githubusercontent.com/imagegenius/templates/main/unraid/img/zigbee2mqtt.png"
-    },
-    {
       "file": "alpine.sh",
       "app": "Alpine",
       "tags": [
@@ -926,6 +452,26 @@
       "author": "tteck (tteckster)",
       "has_update_script": true,
       "install_script": "install/alpine-install.sh",
+      "group": "tools",
+      "category": "system-admin"
+    },
+    {
+      "file": "amazonlinux.sh",
+      "app": "Amazon Linux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "amazonlinux",
+      "version": "2023",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://aws.amazon.com/linux/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/amazonlinux-install.sh",
       "group": "tools",
       "category": "system-admin"
     },
@@ -970,6 +516,72 @@
       "install_script": "install/anchor-install.sh",
       "group": "productivity",
       "category": "notes-wikis"
+    },
+    {
+      "file": "anki-sync-server.sh",
+      "app": "Anki-Sync-Server",
+      "tags": [
+        "anki",
+        "flashcards",
+        "sync"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://docs.ankiweb.net/sync-server.html",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/anki-sync-server-install.sh",
+      "group": "backup",
+      "category": "bk-sync"
+    },
+    {
+      "file": "anubis.sh",
+      "app": "Anubis",
+      "tags": [
+        "proxy",
+        "security"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://anubis.techaro.lol/",
+      "author": "Nicolas Pastorello (opastorello)",
+      "has_update_script": true,
+      "install_script": "install/anubis-install.sh",
+      "group": "network",
+      "category": "management",
+      "icon": "https://raw.githubusercontent.com/TecharoHQ/anubis/refs/heads/main/docs/static/img/anubis/happy.webp"
+    },
+    {
+      "file": "anythingllm.sh",
+      "app": "AnythingLLM",
+      "tags": [
+        "ai",
+        "rag"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/Mintplex-Labs/anything-llm",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/anythingllm-install.sh",
+      "group": "ai",
+      "category": "ai-llm",
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/anythingllm-icon.png"
     },
     {
       "file": "anytype-server.sh",
@@ -1183,6 +795,26 @@
       "icon": "https://raw.githubusercontent.com/Mainfrezzer/UnRaid-Templates/main/icon/archivebox.png"
     },
     {
+      "file": "archlinux.sh",
+      "app": "Arch Linux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "archlinux",
+      "version": "base",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://archlinux.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/archlinux-install.sh",
+      "group": "tools",
+      "category": "system-admin"
+    },
+    {
       "file": "argus.sh",
       "app": "Argus",
       "tags": [
@@ -1264,6 +896,50 @@
       "group": "media",
       "category": "podcasts-audiobooks",
       "icon": "https://github.com/advplyr/audiobookshelf/raw/master/client/static/Logo.png"
+    },
+    {
+      "file": "audiomuse-ai.sh",
+      "app": "AudioMuse-AI",
+      "tags": [
+        "music",
+        "ai"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/NeptuneHub/AudioMuse-AI",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/audiomuse-ai-install.sh",
+      "group": "media",
+      "category": "music"
+    },
+    {
+      "file": "aurral.sh",
+      "app": "Aurral",
+      "tags": [
+        "music",
+        "lidarr",
+        "discovery"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/lklynet/aurral",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/aurral-install.sh",
+      "group": "media",
+      "category": "music",
+      "icon": "https://raw.githubusercontent.com/lklynet/aurral/main/frontend/public/arralogo.svg"
     },
     {
       "file": "authelia.sh",
@@ -1585,6 +1261,27 @@
       "icon": "https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/images/bichon-logo.png"
     },
     {
+      "file": "bifrost.sh",
+      "app": "Bifrost",
+      "tags": [
+        "ai",
+        "proxy"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/maximhq/bifrost",
+      "author": "cheesejaguar",
+      "has_update_script": true,
+      "install_script": "install/bifrost-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
+    },
+    {
       "file": "birdnet-go.sh",
       "app": "BirdNET-Go",
       "tags": [
@@ -1650,6 +1347,29 @@
       "category": "dl-other"
     },
     {
+      "file": "blinko.sh",
+      "app": "Blinko",
+      "tags": [
+        "notes",
+        "ai",
+        "knowledge"
+      ],
+      "cpu": 2,
+      "ram": 6144,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/blinkospace/blinko",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/blinko-install.sh",
+      "group": "productivity",
+      "category": "communication",
+      "icon": "https://github.com/UnToobed/Unraid-Docker-Templates/blob/main/Icons/Blinko-Icon-256x256.png?raw=true"
+    },
+    {
       "file": "blocky.sh",
       "app": "Blocky",
       "tags": [
@@ -1671,24 +1391,6 @@
       "icon": "https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/images/blocky-logo.png"
     },
     {
-      "file": "booklore.sh",
-      "app": "BookLore",
-      "tags": [],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 2,
-      "os": "debian",
-      "version": "12",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": null,
-      "author": null,
-      "has_update_script": false,
-      "install_script": null,
-      "group": "media",
-      "category": "books"
-    },
-    {
       "file": "bookorbit.sh",
       "app": "BookOrbit",
       "tags": [
@@ -1697,7 +1399,7 @@
         "reading"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 4096,
       "disk": 10,
       "os": "debian",
       "version": "13",
@@ -1732,6 +1434,116 @@
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/bookstack-logo.png"
     },
     {
+      "file": "borg-ui.sh",
+      "app": "Borg-UI",
+      "tags": [
+        "backup"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/karanhudia/borg-ui",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/borg-ui-install.sh",
+      "group": "backup",
+      "category": "bk-other"
+    },
+    {
+      "file": "budget-board.sh",
+      "app": "Budget-Board",
+      "tags": [
+        "finance",
+        "budget",
+        "money"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/teelur/budget-board",
+      "author": "Slavi\u0161a Are\u017eina (tremor021)",
+      "has_update_script": true,
+      "install_script": "install/budget-board-install.sh",
+      "group": "productivity",
+      "category": "finance"
+    },
+    {
+      "file": "budibase.sh",
+      "app": "Budibase",
+      "tags": [
+        "low-code",
+        "apps",
+        "automation"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Budibase/budibase",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/budibase-install.sh",
+      "group": "tools",
+      "category": "system-admin",
+      "icon": "https://raw.githubusercontent.com/PlazzmiK/unraid_templates/main/images/budibase.png"
+    },
+    {
+      "file": "bugsink.sh",
+      "app": "Bugsink",
+      "tags": [
+        "monitoring",
+        "error-tracking",
+        "sentry"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/bugsink/bugsink",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/bugsink-install.sh",
+      "group": "tools",
+      "category": "dev-tools",
+      "icon": "https://www.bugsink.com/static/images/bugsink-logo.7a9597e724ff.webp"
+    },
+    {
+      "file": "bulwark.sh",
+      "app": "Bulwark",
+      "tags": [
+        "mail",
+        "webmail",
+        "jmap"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/bulwarkmail/webmail",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/bulwark-install.sh",
+      "group": "productivity",
+      "category": "email"
+    },
+    {
       "file": "bunkerweb.sh",
       "app": "BunkerWeb",
       "tags": [
@@ -1749,7 +1561,8 @@
       "has_update_script": true,
       "install_script": "install/bunkerweb-install.sh",
       "group": "security",
-      "category": "sec-other"
+      "category": "sec-other",
+      "external_installer": "https://github.com/bunkerity/bunkerweb/raw/v${RELEASE}/misc/install-bunkerweb.sh"
     },
     {
       "file": "byparr.sh",
@@ -1772,13 +1585,35 @@
       "category": "web-servers"
     },
     {
+      "file": "bytechef.sh",
+      "app": "ByteChef",
+      "tags": [
+        "automation",
+        "workflow",
+        "integration"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/bytechefhq/bytechef",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/bytechef-install.sh",
+      "group": "productivity",
+      "category": "automation"
+    },
+    {
       "file": "bytestash.sh",
       "app": "ByteStash",
       "tags": [
         "code"
       ],
-      "cpu": 1,
-      "ram": 1024,
+      "cpu": 2,
+      "ram": 2048,
       "disk": 4,
       "os": "debian",
       "version": "13",
@@ -1812,6 +1647,27 @@
       "group": "network",
       "category": "web-servers",
       "icon": "https://hotio.dev/webhook-avatars/caddy.png"
+    },
+    {
+      "file": "calagopus.sh",
+      "app": "Calagopus",
+      "tags": [
+        "panel",
+        "game-server"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 40,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://calagopus.com/",
+      "author": "Jelcoo",
+      "has_update_script": true,
+      "install_script": "install/calagopus-install.sh",
+      "group": "other",
+      "category": "ot-misc"
     },
     {
       "file": "calibre-web.sh",
@@ -1853,7 +1709,51 @@
       "has_update_script": true,
       "install_script": "install/casaos-install.sh",
       "group": "cloud",
-      "category": "cl-other"
+      "category": "cl-other",
+      "external_installer": "https://get.casaos.io/"
+    },
+    {
+      "file": "casdoor.sh",
+      "app": "Casdoor",
+      "tags": [
+        "auth",
+        "sso",
+        "iam"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/casdoor/casdoor",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/casdoor-install.sh",
+      "group": "security",
+      "category": "sec-auth",
+      "icon": "https://i.imgur.com/ZtDhiyt.png"
+    },
+    {
+      "file": "centos.sh",
+      "app": "CentOS",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "centos",
+      "version": "10",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.centos.org/centos-stream/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/centos-install.sh",
+      "group": "tools",
+      "category": "system-admin"
     },
     {
       "file": "certimate.sh",
@@ -1879,6 +1779,28 @@
       "category": "sec-certs"
     },
     {
+      "file": "certmate.sh",
+      "app": "CertMate",
+      "tags": [
+        "ssl",
+        "certificates",
+        "acme"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/fabriziosalmi/certmate",
+      "author": "fabriziosalmi",
+      "has_update_script": true,
+      "install_script": "install/certmate-install.sh",
+      "group": "security",
+      "category": "sec-certs"
+    },
+    {
       "file": "changedetection.sh",
       "app": "Change Detection",
       "tags": [
@@ -1889,11 +1811,11 @@
       "ram": 4096,
       "disk": 10,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://changedetection.io/",
-      "author": "tteck (tteckster)",
+      "author": "tteck (tteckster) | Co-Author: CrazyWolf13, MickLesk",
       "has_update_script": true,
       "install_script": "install/changedetection-install.sh",
       "group": "productivity",
@@ -1917,7 +1839,75 @@
       "has_update_script": true,
       "install_script": "install/channels-install.sh",
       "group": "media-video",
-      "category": "mv-pvr"
+      "category": "mv-pvr",
+      "external_installer": "https://getchannels.com/dvr/setup.sh"
+    },
+    {
+      "file": "chartdb.sh",
+      "app": "ChartDB",
+      "tags": [
+        "database",
+        "diagram",
+        "dev-tools"
+      ],
+      "cpu": 2,
+      "ram": 6144,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/chartdb/chartdb",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/chartdb-install.sh",
+      "group": "tools",
+      "category": "databases",
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/chartdb-icon.png"
+    },
+    {
+      "file": "chatto.sh",
+      "app": "Chatto",
+      "tags": [
+        "chat",
+        "messaging"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/chattocorp/chatto",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/chatto-install.sh",
+      "group": "network",
+      "category": "messaging"
+    },
+    {
+      "file": "chatwoot.sh",
+      "app": "Chatwoot",
+      "tags": [
+        "support",
+        "chat",
+        "helpdesk",
+        "crm"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.chatwoot.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/chatwoot-install.sh",
+      "group": "productivity",
+      "category": "communication"
     },
     {
       "file": "checkmate.sh",
@@ -1959,6 +1949,117 @@
       "install_script": "install/checkmk-install.sh",
       "group": "tools",
       "category": "status-uptime"
+    },
+    {
+      "file": "chevereto.sh",
+      "app": "Chevereto",
+      "tags": [
+        "image-hosting",
+        "gallery",
+        "media"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://chevereto.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/chevereto-install.sh",
+      "group": "media",
+      "category": "photos",
+      "icon": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/chevereto.png"
+    },
+    {
+      "file": "chirpstack.sh",
+      "app": "ChirpStack",
+      "tags": [
+        "lorawan",
+        "iot"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/chirpstack/chirpstack",
+      "author": "Tom Frenzel (tomfrenzel)",
+      "has_update_script": true,
+      "install_script": "install/chirpstack-install.sh",
+      "group": "home-automation",
+      "category": "ha-sensors"
+    },
+    {
+      "file": "chroma.sh",
+      "app": "Chroma",
+      "tags": [
+        "database",
+        "vector",
+        "ai"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/chroma-core/chroma",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/chroma-install.sh",
+      "group": "tools",
+      "category": "databases"
+    },
+    {
+      "file": "cinephage.sh",
+      "app": "Cinephage",
+      "tags": [
+        "arr",
+        "media",
+        "torrent",
+        "usenet"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/MoldyTaint/Cinephage",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/cinephage-install.sh",
+      "group": "media-video",
+      "category": "mv-pvr"
+    },
+    {
+      "file": "clamav.sh",
+      "app": "ClamAV",
+      "tags": [
+        "antivirus",
+        "security"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.clamav.net/",
+      "author": "cisox",
+      "has_update_script": true,
+      "install_script": "install/clamav-install.sh",
+      "group": "productivity",
+      "category": "office-docs",
+      "icon": "https://raw.githubusercontent.com/micahsnyder/clamav-documentation/main/src/images/logo.png"
     },
     {
       "file": "cleanuparr.sh",
@@ -2030,11 +2131,11 @@
       "tags": [
         "network"
       ],
-      "cpu": 2,
+      "cpu": 1,
       "ram": 1024,
       "disk": 3,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://github.com/favonia/cloudflare-ddns",
@@ -2043,7 +2144,61 @@
       "install_script": "install/cloudflare-ddns-install.sh",
       "group": "network",
       "category": "dns",
-      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/cloudflare-ddns-icon.png"
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/cloudflare-ddns-icon.png",
+      "questions": [
+        {
+          "key": "CF_API_TOKEN",
+          "label": "Cloudflare API token",
+          "kind": "token",
+          "help": "A token with Zone DNS edit rights",
+          "secret": true,
+          "required": true
+        },
+        {
+          "key": "CF_DOMAINS",
+          "label": "Domains to keep up to date",
+          "kind": "domains",
+          "help": "Separated by commas, e.g. *.example.org,www.example.org",
+          "required": true,
+          "secret": false
+        },
+        {
+          "key": "CF_PROXIED",
+          "label": "Proxied through Cloudflare",
+          "kind": "choice",
+          "default": "n",
+          "options": [
+            {
+              "value": "n",
+              "label": "No"
+            },
+            {
+              "value": "y",
+              "label": "Yes"
+            }
+          ],
+          "required": false,
+          "secret": false
+        },
+        {
+          "key": "CF_IPV6",
+          "label": "Keep IPv6 addresses up to date too",
+          "kind": "choice",
+          "default": "n",
+          "options": [
+            {
+              "value": "n",
+              "label": "No"
+            },
+            {
+              "value": "y",
+              "label": "Yes"
+            }
+          ],
+          "required": false,
+          "secret": false
+        }
+      ]
     },
     {
       "file": "cloudflared.sh",
@@ -2108,6 +2263,50 @@
       "install_script": "install/cockpit-install.sh",
       "group": "tools",
       "category": "status-uptime"
+    },
+    {
+      "file": "coder.sh",
+      "app": "Coder",
+      "tags": [
+        "development",
+        "ide",
+        "workspaces"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/coder/coder",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/coder-install.sh",
+      "group": "tools",
+      "category": "databases"
+    },
+    {
+      "file": "colanode.sh",
+      "app": "Colanode",
+      "tags": [
+        "collaboration",
+        "notes",
+        "chat"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://colanode.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/colanode-install.sh",
+      "group": "productivity",
+      "category": "communication"
     },
     {
       "file": "comfyui.sh",
@@ -2192,25 +2391,48 @@
       "icon": "https://raw.githubusercontent.com/C4illin/ConvertX/refs/heads/main/public/favicon.svg"
     },
     {
-      "file": "coolify.sh",
-      "app": "Coolify",
+      "file": "convex.sh",
+      "app": "Convex",
       "tags": [
-        "docker",
-        "paas"
+        "backend",
+        "database",
+        "realtime"
       ],
       "cpu": 2,
-      "ram": 4096,
-      "disk": 30,
+      "ram": 1024,
+      "disk": 4,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://coolify.io/",
+      "source_url": "https://github.com/get-convex/convex-backend",
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": null,
+      "install_script": "install/convex-install.sh",
       "group": "tools",
-      "category": "dev-tools"
+      "category": "databases"
+    },
+    {
+      "file": "cookcli.sh",
+      "app": "CookCLI",
+      "tags": [
+        "recipes",
+        "cooking",
+        "food"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/cooklang/cookcli",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/cookcli-install.sh",
+      "group": "other",
+      "category": "ot-recipes"
     },
     {
       "file": "coredns.sh",
@@ -2362,6 +2584,27 @@
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/cyberchef.png"
     },
     {
+      "file": "cypht.sh",
+      "app": "Cypht",
+      "tags": [
+        "email",
+        "webmail"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/cypht-org/cypht",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/cypht-install.sh",
+      "group": "productivity",
+      "category": "email"
+    },
+    {
       "file": "dagu.sh",
       "app": "Dagu",
       "tags": [
@@ -2403,6 +2646,28 @@
       "group": "tools",
       "category": "dashboards",
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/dashy.png"
+    },
+    {
+      "file": "databasement.sh",
+      "app": "Databasement",
+      "tags": [
+        "backup",
+        "database"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/David-Crty/databasement",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/databasement-install.sh",
+      "group": "backup",
+      "category": "bk-snapshot",
+      "icon": "https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/images/databasement-logo.png"
     },
     {
       "file": "databasus.sh",
@@ -2534,6 +2799,71 @@
       "icon": "https://raw.githubusercontent.com/SpaceinvaderOne/Docker-Templates-Unraid/master/spaceinvaderone/docker_icons/deconz.png"
     },
     {
+      "file": "decypharr.sh",
+      "app": "Decypharr",
+      "tags": [
+        "arr",
+        "debrid"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/sirrobot01/decypharr",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/decypharr-install.sh",
+      "group": "downloaders",
+      "category": "dl-torrent"
+    },
+    {
+      "file": "deemix.sh",
+      "app": "Deemix",
+      "tags": [
+        "music",
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/bambanah/deemix",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/deemix-install.sh",
+      "group": "downloaders",
+      "category": "dl-managers",
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/deemix-icon.png"
+    },
+    {
+      "file": "defguard.sh",
+      "app": "Defguard",
+      "tags": [
+        "vpn",
+        "wireguard",
+        "sso"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/DefGuard/defguard",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/defguard-install.sh",
+      "group": "network",
+      "category": "vpn-privacy"
+    },
+    {
       "file": "degoog.sh",
       "app": "degoog",
       "tags": [
@@ -2577,6 +2907,70 @@
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/deluge-logo.png"
     },
     {
+      "file": "devuan.sh",
+      "app": "Devuan",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "devuan",
+      "version": "5.0",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.devuan.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/devuan-install.sh",
+      "group": "tools",
+      "category": "system-admin"
+    },
+    {
+      "file": "dietpi.sh",
+      "app": "DietPi",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://dietpi.com/",
+      "author": "mews-se",
+      "has_update_script": true,
+      "install_script": "install/dietpi-install.sh",
+      "group": "tools",
+      "category": "system-admin"
+    },
+    {
+      "file": "directus.sh",
+      "app": "Directus",
+      "tags": [
+        "cms",
+        "api",
+        "database",
+        "headless"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://directus.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/directus-install.sh",
+      "group": "network",
+      "category": "web-servers",
+      "icon": "https://github.com/GlassedSilver/unRAID-CAs/raw/master/directus/directus_logo.png"
+    },
+    {
       "file": "discopanel.sh",
       "app": "DiscoPanel",
       "tags": [
@@ -2597,6 +2991,28 @@
       "category": "gs-other"
     },
     {
+      "file": "discourse.sh",
+      "app": "Discourse",
+      "tags": [
+        "forum",
+        "community",
+        "discussion"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.discourse.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/discourse-install.sh",
+      "group": "productivity",
+      "category": "communication"
+    },
+    {
       "file": "dispatcharr.sh",
       "app": "Dispatcharr",
       "tags": [
@@ -2604,7 +3020,7 @@
         "arr"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 4096,
       "disk": 8,
       "os": "debian",
       "version": "13",
@@ -2654,7 +3070,7 @@
       "source_url": "https://dockge.kuma.pet/",
       "author": "tteck (tteckster) | Migration: MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": null,
+      "install_script": "install/dockge-install.sh",
       "group": "network",
       "category": "management",
       "icon": "https://raw.githubusercontent.com/alex3305/unraid-docker-templates/master/images/dockge.png"
@@ -2679,6 +3095,29 @@
       "group": "productivity",
       "category": "office-docs",
       "icon": "https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/images/docmost-logo.png"
+    },
+    {
+      "file": "docspell.sh",
+      "app": "Docspell",
+      "tags": [
+        "documents",
+        "ocr",
+        "paperless",
+        "productivity"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://docspell.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/docspell-install.sh",
+      "group": "productivity",
+      "category": "office-docs"
     },
     {
       "file": "docuseal.sh",
@@ -2719,9 +3158,32 @@
       "source_url": "https://dokploy.com/",
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": null,
+      "install_script": "install/dokploy-install.sh",
       "group": "tools",
-      "category": "dev-tools"
+      "category": "dev-tools",
+      "external_installer": "https://dokploy.com/"
+    },
+    {
+      "file": "dokuwiki.sh",
+      "app": "DokuWiki",
+      "tags": [
+        "wiki",
+        "documentation"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/dokuwiki/dokuwiki",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/dokuwiki-install.sh",
+      "group": "productivity",
+      "category": "notes-wikis",
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/dokuwiki-logo.png"
     },
     {
       "file": "dolibarr.sh",
@@ -2816,16 +3278,37 @@
       "cpu": 1,
       "ram": 1024,
       "disk": 8,
-      "os": "ubuntu",
-      "version": "24.04",
-      "unprivileged": false,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
       "gpu": false,
-      "source_url": "https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-nginx?view=aspnetcore-9.0&tabs=linux-ubuntu",
+      "source_url": "https://learn.microsoft.com/en-us/dotnet/core/install/linux-debian",
       "author": "Kristian Skov",
       "has_update_script": true,
       "install_script": "install/dotnetaspwebapi-install.sh",
       "group": "other",
       "category": "ot-misc"
+    },
+    {
+      "file": "downtify.sh",
+      "app": "Downtify",
+      "tags": [
+        "music",
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/henriquesebastiao/downtify",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/downtify-install.sh",
+      "group": "media",
+      "category": "music"
     },
     {
       "file": "drawdb.sh",
@@ -2867,6 +3350,48 @@
       "install_script": "install/drawio-install.sh",
       "group": "productivity",
       "category": "office-docs"
+    },
+    {
+      "file": "dreeve.sh",
+      "app": "Dreeve",
+      "tags": [
+        "fitness",
+        "dashboard"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/dreeveapp/dreeve",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/dreeve-install.sh",
+      "group": "other",
+      "category": "ot-health"
+    },
+    {
+      "file": "droppedneedle.sh",
+      "app": "DroppedNeedle",
+      "tags": [
+        "arr",
+        "media"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://droppedneedle.com/",
+      "author": "michelroegl-brunner | Co-Author: vhsdream",
+      "has_update_script": true,
+      "install_script": "install/droppedneedle-install.sh",
+      "group": "media",
+      "category": "arr-tools"
     },
     {
       "file": "duplicati.sh",
@@ -2932,6 +3457,28 @@
       "category": "automation"
     },
     {
+      "file": "elasticsearch.sh",
+      "app": "Elasticsearch",
+      "tags": [
+        "database",
+        "search"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.elastic.co/elasticsearch",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/elasticsearch-install.sh",
+      "group": "tools",
+      "category": "databases",
+      "icon": "https://raw.githubusercontent.com/d8sychain/unraid-ca-templates/master/images/elasticsearch.png"
+    },
+    {
       "file": "elementsynapse.sh",
       "app": "Element Synapse",
       "tags": [
@@ -2949,7 +3496,17 @@
       "has_update_script": true,
       "install_script": "install/elementsynapse-install.sh",
       "group": "network",
-      "category": "messaging"
+      "category": "messaging",
+      "questions": [
+        {
+          "key": "SYNAPSE_SERVER_NAME",
+          "label": "Server name",
+          "kind": "domain",
+          "help": "The domain your Matrix accounts will end in, e.g. matrix.example.com",
+          "required": true,
+          "secret": false
+        }
+      ]
     },
     {
       "file": "emby.sh",
@@ -2971,6 +3528,27 @@
       "group": "media-video",
       "category": "mv-streaming",
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/emby-logo.png"
+    },
+    {
+      "file": "emdash.sh",
+      "app": "EmDash",
+      "tags": [
+        "cms",
+        "blog"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/emdash-cms/emdash",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/emdash-install.sh",
+      "group": "productivity",
+      "category": "web-publishing"
     },
     {
       "file": "emqx.sh",
@@ -3013,6 +3591,28 @@
       "install_script": "install/endurain-install.sh",
       "group": "security",
       "category": "sec-other"
+    },
+    {
+      "file": "engram.sh",
+      "app": "Engram",
+      "tags": [
+        "ai",
+        "mcp",
+        "memory"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Gentleman-Programming/engram",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/engram-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "erpnext.sh",
@@ -3101,6 +3701,27 @@
       "icon": "https://raw.githubusercontent.com/imagegenius/templates/main/unraid/img/esphome.png"
     },
     {
+      "file": "espocrm.sh",
+      "app": "EspoCRM",
+      "tags": [
+        "crm",
+        "business"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.espocrm.com/",
+      "author": "Masked-Kunsiquat",
+      "has_update_script": true,
+      "install_script": "install/espocrm-install.sh",
+      "group": "other",
+      "category": "ot-misc"
+    },
+    {
       "file": "etherpad.sh",
       "app": "Etherpad",
       "tags": [
@@ -3121,6 +3742,28 @@
       "install_script": "install/etherpad-install.sh",
       "group": "productivity",
       "category": "notes-wikis"
+    },
+    {
+      "file": "euro-office.sh",
+      "app": "Euro-Office",
+      "tags": [
+        "office",
+        "documents",
+        "collaboration"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Euro-Office/DocumentServer",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/euro-office-install.sh",
+      "group": "productivity",
+      "category": "office-docs"
     },
     {
       "file": "evcc.sh",
@@ -3207,6 +3850,67 @@
       "category": "finance"
     },
     {
+      "file": "factorio.sh",
+      "app": "Factorio",
+      "tags": [
+        "gaming"
+      ],
+      "cpu": 1,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.factorio.com/",
+      "author": "William Lindholm (LindholmLabs)",
+      "has_update_script": true,
+      "install_script": "install/factorio-install.sh",
+      "group": "game-servers",
+      "category": "gs-other"
+    },
+    {
+      "file": "faraday.sh",
+      "app": "Faraday",
+      "tags": [
+        "security",
+        "vulnerability"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/infobyte/faraday",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/faraday-install.sh",
+      "group": "security",
+      "category": "sec-other"
+    },
+    {
+      "file": "fedora.sh",
+      "app": "Fedora",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "fedora",
+      "version": "43",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://fedoraproject.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/fedora-install.sh",
+      "group": "tools",
+      "category": "system-admin"
+    },
+    {
       "file": "feishin.sh",
       "app": "Feishin",
       "tags": [
@@ -3272,6 +3976,28 @@
       "icon": "https://raw.githubusercontent.com/revenz/FileFlowsUnraid/master/icon.png?raw=true"
     },
     {
+      "file": "firecrawl.sh",
+      "app": "Firecrawl",
+      "tags": [
+        "scraping",
+        "ai",
+        "crawler"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 30,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.firecrawl.dev/",
+      "author": "esatbayhan",
+      "has_update_script": true,
+      "install_script": "install/firecrawl-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
+    },
+    {
       "file": "firefly.sh",
       "app": "Firefly",
       "tags": [
@@ -3290,6 +4016,27 @@
       "install_script": "install/firefly-install.sh",
       "group": "productivity",
       "category": "finance"
+    },
+    {
+      "file": "firefox-syncserver.sh",
+      "app": "Firefox-Syncserver",
+      "tags": [
+        "sync",
+        "firefox"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/mozilla-services/syncstorage-rs",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/firefox-syncserver-install.sh",
+      "group": "backup",
+      "category": "bk-sync"
     },
     {
       "file": "fireshare.sh",
@@ -3399,6 +4146,51 @@
       "icon": "https://raw.githubusercontent.com/tquizzle/Docker-xml/master/img/flatnotes.png"
     },
     {
+      "file": "fleet.sh",
+      "app": "Fleet",
+      "tags": [
+        "monitoring",
+        "device-management",
+        "security"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "ubuntu",
+      "version": "24.04",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/fleetdm/fleet",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/fleet-install.sh",
+      "group": "tools",
+      "category": "status-uptime"
+    },
+    {
+      "file": "floppy.sh",
+      "app": "Floppy",
+      "tags": [
+        "media",
+        "tracker",
+        "movies",
+        "anime"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/dannyvfilms/Floppy",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/floppy-install.sh",
+      "group": "media",
+      "category": "media-other"
+    },
+    {
       "file": "fluid-calendar.sh",
       "app": "fluid-calendar",
       "tags": [
@@ -3461,6 +4253,28 @@
       "category": "photos"
     },
     {
+      "file": "foldingathome.sh",
+      "app": "FoldingAtHome",
+      "tags": [
+        "science",
+        "distributed-computing"
+      ],
+      "cpu": 4,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/FoldingAtHome/fah-client-bastet",
+      "author": "MickLesk (CanbiZ) | Co-Author: 007hacky007",
+      "has_update_script": true,
+      "install_script": "install/foldingathome-install.sh",
+      "group": "tools",
+      "category": "status-uptime",
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/foldingathome-logo.png"
+    },
+    {
       "file": "forgejo-runner.sh",
       "app": "Forgejo-Runner",
       "tags": [
@@ -3478,7 +4292,33 @@
       "has_update_script": true,
       "install_script": "install/forgejo-runner-install.sh",
       "group": "tools",
-      "category": "dev-tools"
+      "category": "dev-tools",
+      "questions": [
+        {
+          "key": "FORGEJO_URL",
+          "label": "Forgejo address",
+          "kind": "url",
+          "default": "https://codeberg.org",
+          "required": false,
+          "secret": false
+        },
+        {
+          "key": "FORGEJO_RUNNER_UUID",
+          "label": "Runner UUID",
+          "kind": "token",
+          "help": "From the runner you registered in Forgejo",
+          "required": true,
+          "secret": false
+        },
+        {
+          "key": "FORGEJO_RUNNER_TOKEN",
+          "label": "Runner token",
+          "kind": "token",
+          "help": "From the runner you registered in Forgejo",
+          "secret": true,
+          "required": true
+        }
+      ]
     },
     {
       "file": "forgejo.sh",
@@ -3502,6 +4342,29 @@
       "icon": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/forgejo.png"
     },
     {
+      "file": "formbricks.sh",
+      "app": "Formbricks",
+      "tags": [
+        "survey",
+        "feedback",
+        "forms"
+      ],
+      "cpu": 4,
+      "ram": 12288,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/formbricks/formbricks",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/formbricks-install.sh",
+      "group": "productivity",
+      "category": "surveys-forms",
+      "icon": "https://i.imgur.com/4XxnmqB.png"
+    },
+    {
       "file": "freepbx.sh",
       "app": "FreePBX",
       "tags": [],
@@ -3519,6 +4382,28 @@
       "group": "network",
       "category": "messaging",
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/freepbx.png"
+    },
+    {
+      "file": "freescout.sh",
+      "app": "FreeScout",
+      "tags": [
+        "helpdesk",
+        "ticketing"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/freescout-help-desk/freescout",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/freescout-install.sh",
+      "group": "network",
+      "category": "messaging",
+      "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/freescout.png"
     },
     {
       "file": "freshrss.sh",
@@ -3548,8 +4433,8 @@
         "nvr"
       ],
       "cpu": 8,
-      "ram": 4096,
-      "disk": 20,
+      "ram": 6144,
+      "disk": 25,
       "os": "debian",
       "version": "12",
       "unprivileged": false,
@@ -3609,7 +4494,7 @@
         "monitoring"
       ],
       "cpu": 1,
-      "ram": 512,
+      "ram": 2048,
       "disk": 4,
       "os": "debian",
       "version": "13",
@@ -3623,6 +4508,26 @@
       "category": "ot-analytics"
     },
     {
+      "file": "gentoo.sh",
+      "app": "Gentoo",
+      "tags": [
+        "os"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "gentoo",
+      "version": "current",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.gentoo.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/gentoo-install.sh",
+      "group": "tools",
+      "category": "system-admin"
+    },
+    {
       "file": "geopulse.sh",
       "app": "GeoPulse",
       "tags": [
@@ -3632,7 +4537,7 @@
       ],
       "cpu": 2,
       "ram": 1024,
-      "disk": 8,
+      "disk": 12,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
@@ -3688,6 +4593,28 @@
       "category": "ot-misc"
     },
     {
+      "file": "gitea-runner.sh",
+      "app": "Gitea-Runner",
+      "tags": [
+        "ci",
+        "git"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://gitea.com/gitea/runner",
+      "author": "community-scripts",
+      "has_update_script": true,
+      "install_script": "install/gitea-runner-install.sh",
+      "group": "tools",
+      "category": "dev-tools",
+      "icon": "https://avatars.githubusercontent.com/u/54465427?v=4"
+    },
+    {
       "file": "gitea.sh",
       "app": "Gitea",
       "tags": [
@@ -3727,6 +4654,28 @@
       "install_script": "install/github-runner-install.sh",
       "group": "tools",
       "category": "dev-tools"
+    },
+    {
+      "file": "gitlab.sh",
+      "app": "GitLab",
+      "tags": [
+        "git",
+        "devtools"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 40,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://about.gitlab.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/gitlab-install.sh",
+      "group": "tools",
+      "category": "dev-tools",
+      "icon": "https://avatars.githubusercontent.com/u/1086321"
     },
     {
       "file": "glance.sh",
@@ -3836,6 +4785,51 @@
       "icon": "https://s12550.pcdn.co/wp-content/uploads/2015/09/WebRTC-icon-WB.png"
     },
     {
+      "file": "goatcounter.sh",
+      "app": "GoatCounter",
+      "tags": [
+        "analytics",
+        "privacy"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/arp242/goatcounter",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/goatcounter-install.sh",
+      "group": "network",
+      "category": "web-servers",
+      "icon": "https://github.com/jgennari/goatcounter/blob/docker/public/logo.png?raw=true"
+    },
+    {
+      "file": "godoxy.sh",
+      "app": "GoDoxy",
+      "tags": [
+        "reverse-proxy",
+        "webserver",
+        "network"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/yusing/godoxy",
+      "author": "MickLesk (CanbiZ) | Co-Authors: yusing",
+      "has_update_script": true,
+      "install_script": "install/godoxy-install.sh",
+      "group": "network",
+      "category": "web-servers",
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/go-doxy-icon.png"
+    },
+    {
       "file": "gogs.sh",
       "app": "Gogs",
       "tags": [
@@ -3878,6 +4872,49 @@
       "install_script": "install/gokapi-install.sh",
       "group": "cloud",
       "category": "cl-file-sync"
+    },
+    {
+      "file": "gopeed.sh",
+      "app": "Gopeed",
+      "tags": [
+        "downloader",
+        "torrent"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/GopeedLab/gopeed",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/gopeed-install.sh",
+      "group": "downloaders",
+      "category": "dl-managers"
+    },
+    {
+      "file": "gotenberg.sh",
+      "app": "Gotenberg",
+      "tags": [
+        "document",
+        "pdf"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 15,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/gotenberg/gotenberg",
+      "author": "CrazyWolf13",
+      "has_update_script": true,
+      "install_script": "install/gotenberg-install.sh",
+      "group": "productivity",
+      "category": "office-docs",
+      "icon": "https://raw.githubusercontent.com/sgraaf/Unraid-Docker-Templates/main/gotenberg/icon.png"
     },
     {
       "file": "gotify.sh",
@@ -3987,6 +5024,29 @@
       "category": "ot-analytics"
     },
     {
+      "file": "grimmory.sh",
+      "app": "Grimmory",
+      "tags": [
+        "books",
+        "ebooks",
+        "library"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/grimmory-tools/grimmory",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/grimmory-install.sh",
+      "group": "media",
+      "category": "books",
+      "icon": "https://raw.githubusercontent.com/Watso4183/Unraid/master/grimmory.png"
+    },
+    {
       "file": "grist.sh",
       "app": "Grist",
       "tags": [
@@ -4073,6 +5133,70 @@
       "category": "network-other"
     },
     {
+      "file": "hammer.sh",
+      "app": "Hammer",
+      "tags": [
+        "writing",
+        "sync-server"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Darkrock-Studios/hammer-editor",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/hammer-install.sh",
+      "group": "productivity",
+      "category": "notes-wikis"
+    },
+    {
+      "file": "haproxy.sh",
+      "app": "HAProxy",
+      "tags": [
+        "network",
+        "proxy"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.haproxy.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/haproxy-install.sh",
+      "group": "network",
+      "category": "network-other"
+    },
+    {
+      "file": "hatchet.sh",
+      "app": "Hatchet",
+      "tags": [
+        "workflow",
+        "queue",
+        "automation"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/hatchet-dev/hatchet",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/hatchet-install.sh",
+      "group": "productivity",
+      "category": "automation"
+    },
+    {
       "file": "headscale.sh",
       "app": "Headscale",
       "tags": [
@@ -4115,6 +5239,28 @@
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/healthchecks.png"
     },
     {
+      "file": "hedgedoc.sh",
+      "app": "HedgeDoc",
+      "tags": [
+        "notes",
+        "markdown"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/hedgedoc/hedgedoc",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/hedgedoc-install.sh",
+      "group": "productivity",
+      "category": "notes-wikis",
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/hedgedoc-logo.png"
+    },
+    {
       "file": "heimdall-dashboard.sh",
       "app": "Heimdall-Dashboard",
       "tags": [
@@ -4154,7 +5300,8 @@
       "has_update_script": true,
       "install_script": "install/hermesagent-install.sh",
       "group": "ai",
-      "category": "ai-llm"
+      "category": "ai-llm",
+      "external_installer": "https://hermes-agent.nousresearch.com/install.sh"
     },
     {
       "file": "hev-socks5-server.sh",
@@ -4350,6 +5497,50 @@
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/homer.png"
     },
     {
+      "file": "hometube.sh",
+      "app": "HomeTube",
+      "tags": [
+        "media",
+        "youtube",
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/EgalitarianMonkey/hometube",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/hometube-install.sh",
+      "group": "downloaders",
+      "category": "dl-managers"
+    },
+    {
+      "file": "honcho.sh",
+      "app": "Honcho",
+      "tags": [
+        "ai",
+        "memory",
+        "agents"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/plastic-labs/honcho",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/honcho-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
+    },
+    {
       "file": "hoodik.sh",
       "app": "Hoodik",
       "tags": [
@@ -4385,7 +5576,7 @@
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://github.com/danielbrendel/hortusfox-web",
-      "author": "MickLesk (CanbiZ)",
+      "author": "MickLesk (CanbiZ) | Co-Author: Tom Frenzel (tomfrenzel)",
       "has_update_script": true,
       "install_script": "install/hortusfox-install.sh",
       "group": "productivity",
@@ -4433,6 +5624,49 @@
       "group": "home-automation",
       "category": "ha-other",
       "icon": "https://raw.githubusercontent.com/EMP83/unraid-templates/refs/heads/main/Hyperion/HyperIcon.png"
+    },
+    {
+      "file": "ideon.sh",
+      "app": "Ideon",
+      "tags": [
+        "notes",
+        "canvas",
+        "collaboration"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/3xpyth0n/ideon",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/ideon-install.sh",
+      "group": "productivity",
+      "category": "task-management"
+    },
+    {
+      "file": "ignis.sh",
+      "app": "Ignis",
+      "tags": [
+        "notes",
+        "obsidian"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Nystik-gh/ignis",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/ignis-install.sh",
+      "group": "productivity",
+      "category": "notes-wikis"
     },
     {
       "file": "igotify.sh",
@@ -4485,7 +5719,7 @@
         "slideshow"
       ],
       "cpu": 1,
-      "ram": 1024,
+      "ram": 2048,
       "disk": 8,
       "os": "debian",
       "version": "13",
@@ -4539,6 +5773,28 @@
       "group": "tools",
       "category": "databases",
       "icon": "https://raw.githubusercontent.com/pootzko/InfluxData.Net/master/nuget-icon.png"
+    },
+    {
+      "file": "inngest.sh",
+      "app": "Inngest",
+      "tags": [
+        "automation",
+        "queue",
+        "workflow"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/inngest/inngest",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/inngest-install.sh",
+      "group": "productivity",
+      "category": "automation"
     },
     {
       "file": "inspircd.sh",
@@ -4687,7 +5943,8 @@
       "install_script": "install/iobroker-install.sh",
       "group": "home-automation",
       "category": "ha-hubs",
-      "icon": "https://raw.githubusercontent.com/mgutt/unraid-docker-templates/main/mgutt/images/iobroker.png"
+      "icon": "https://raw.githubusercontent.com/mgutt/unraid-docker-templates/main/mgutt/images/iobroker.png",
+      "external_installer": "https://iobroker.net/install.sh"
     },
     {
       "file": "ironclaw.sh",
@@ -4797,25 +6054,24 @@
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/jackett-banner.png"
     },
     {
-      "file": "jeedom.sh",
-      "app": "Jeedom",
+      "file": "jdownloader.sh",
+      "app": "JDownloader",
       "tags": [
-        "automation",
-        "smarthome"
+        "downloader"
       ],
       "cpu": 2,
-      "ram": 2048,
-      "disk": 16,
+      "ram": 1024,
+      "disk": 8,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://jeedom.com/",
-      "author": "Mips2648",
+      "source_url": "https://jdownloader.org/",
+      "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": "install/jeedom-install.sh",
-      "group": "productivity",
-      "category": "automation"
+      "install_script": "install/jdownloader-install.sh",
+      "group": "downloaders",
+      "category": "dl-managers"
     },
     {
       "file": "jellyfin.sh",
@@ -4837,26 +6093,6 @@
       "group": "media-video",
       "category": "mv-streaming",
       "icon": "https://hotio.dev/webhook-avatars/jellyfin.png"
-    },
-    {
-      "file": "jellyseerr.sh",
-      "app": "Jellyseerr",
-      "tags": [
-        "media"
-      ],
-      "cpu": 4,
-      "ram": 4096,
-      "disk": 8,
-      "os": "debian",
-      "version": "12",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://docs.jellyseerr.dev/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": null,
-      "group": "media",
-      "category": "media-other"
     },
     {
       "file": "jenkins.sh",
@@ -4891,7 +6127,7 @@
       "ram": 4096,
       "disk": 12,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://jitsi.org/",
@@ -4945,6 +6181,48 @@
       "icon": "https://raw.githubusercontent.com/fccview/unraid-templates/refs/heads/main/icons/jotty.png"
     },
     {
+      "file": "journiv.sh",
+      "app": "Journiv",
+      "tags": [
+        "journal",
+        "notes"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/journiv/journiv-app",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/journiv-install.sh",
+      "group": "productivity",
+      "category": "notes-wikis"
+    },
+    {
+      "file": "jumpserver.sh",
+      "app": "JumpServer",
+      "tags": [
+        "bastion-host",
+        "pam"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 50,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.jumpserver.org/",
+      "author": "N\u00edcolas Pastorello (opastorello)",
+      "has_update_script": true,
+      "install_script": "install/jumpserver-install.sh",
+      "group": "other",
+      "category": "ot-misc"
+    },
+    {
       "file": "jupyternotebook.sh",
       "app": "JupyterNotebook",
       "tags": [
@@ -4966,6 +6244,27 @@
       "category": "ai-llm"
     },
     {
+      "file": "kalilinux.sh",
+      "app": "Kali Linux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "kali",
+      "version": "current",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.kali.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/kalilinux-install.sh",
+      "group": "tools",
+      "category": "system-admin",
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/linuxserver-ls-logo.png"
+    },
+    {
       "file": "kan.sh",
       "app": "Kan",
       "tags": [
@@ -4985,6 +6284,27 @@
       "install_script": "install/kan-install.sh",
       "group": "productivity",
       "category": "task-management"
+    },
+    {
+      "file": "kaneo.sh",
+      "app": "Kaneo",
+      "tags": [
+        "project-management",
+        "productivity"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/usekaneo/kaneo",
+      "author": "onionrings29",
+      "has_update_script": true,
+      "install_script": "install/kaneo-install.sh",
+      "group": "tools",
+      "category": "databases"
     },
     {
       "file": "kapowarr.sh",
@@ -5047,7 +6367,8 @@
       "install_script": "install/kasm-install.sh",
       "group": "cloud",
       "category": "cl-remote-access",
-      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/kasm-logo.png"
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/kasm-logo.png",
+      "external_installer": "https://www.kasmweb.com/"
     },
     {
       "file": "kavita.sh",
@@ -5069,6 +6390,27 @@
       "group": "media",
       "category": "books",
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/kavita-logo.png"
+    },
+    {
+      "file": "keeper.sh",
+      "app": "Keeper",
+      "tags": [
+        "calendar",
+        "sync"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/ridafkih/keeper.sh",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/keeper-install.sh",
+      "group": "tools",
+      "category": "databases"
     },
     {
       "file": "keycloak.sh",
@@ -5260,7 +6602,32 @@
       "install_script": "install/kometa-install.sh",
       "group": "media",
       "category": "arr-tools",
-      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/kometa-logo.png"
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/kometa-logo.png",
+      "questions": [
+        {
+          "key": "TMDB_KEY",
+          "label": "TMDb API key",
+          "kind": "token",
+          "help": "From your account at themoviedb.org",
+          "secret": true,
+          "required": true
+        },
+        {
+          "key": "PLEX_URL",
+          "label": "Plex address",
+          "kind": "url",
+          "help": "Your Plex server's address, e.g. http://192.168.1.10:32400",
+          "required": true,
+          "secret": false
+        },
+        {
+          "key": "PLEX_TOKEN",
+          "label": "Plex token",
+          "kind": "token",
+          "secret": true,
+          "required": true
+        }
+      ]
     },
     {
       "file": "komga.sh",
@@ -5301,7 +6668,7 @@
       "source_url": "https://komo.do/",
       "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": null,
+      "install_script": "install/komodo-install.sh",
       "group": "tools",
       "category": "dev-tools"
     },
@@ -5345,6 +6712,50 @@
       "group": "tools",
       "category": "tools-other",
       "icon": "https://raw.githubusercontent.com/C4ArtZ/Unraid-Templates/master/templates/icons/kutt.png"
+    },
+    {
+      "file": "kyoo.sh",
+      "app": "Kyoo",
+      "tags": [
+        "media",
+        "streaming"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/zoriya/Kyoo",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/kyoo-install.sh",
+      "group": "media-video",
+      "category": "mv-streaming"
+    },
+    {
+      "file": "langflow.sh",
+      "app": "Langflow",
+      "tags": [
+        "ai",
+        "llm",
+        "agents"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/langflow-ai/langflow",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/langflow-install.sh",
+      "group": "ai",
+      "category": "ai-llm",
+      "icon": "https://avatars.githubusercontent.com/u/85702467?v=4"
     },
     {
       "file": "languagetool.sh",
@@ -5433,6 +6844,26 @@
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/leantime.png"
     },
     {
+      "file": "lemonade-server.sh",
+      "app": "Lemonade-Server",
+      "tags": [
+        "ai"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 80,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/lemonade-sdk/lemonade",
+      "author": "Jamie (jamiej)",
+      "has_update_script": true,
+      "install_script": "install/lemonade-server-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
+    },
+    {
       "file": "librechat.sh",
       "app": "LibreChat",
       "tags": [
@@ -5455,6 +6886,27 @@
       "icon": "https://raw.githubusercontent.com/danny-avila/LibreChat/main/client/public/assets/logo.png"
     },
     {
+      "file": "libredbstudio.sh",
+      "app": "LibreDB Studio",
+      "tags": [
+        "database",
+        "sql"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://libredb.org",
+      "author": "Yusuf Gundogdu (yusuf-gundogdu)",
+      "has_update_script": true,
+      "install_script": "install/libredbstudio-install.sh",
+      "group": "tools",
+      "category": "databases"
+    },
+    {
       "file": "librenms.sh",
       "app": "LibreNMS",
       "tags": [
@@ -5462,7 +6914,7 @@
       ],
       "cpu": 2,
       "ram": 2048,
-      "disk": 4,
+      "disk": 8,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
@@ -5540,6 +6992,27 @@
       "icon": "https://hotio.dev/webhook-avatars/lidarr.png"
     },
     {
+      "file": "lidify.sh",
+      "app": "Lidify",
+      "tags": [
+        "arr",
+        "music"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/TheWicklowWolf/Lidify",
+      "author": "Tim Moore (angusmaul)",
+      "has_update_script": true,
+      "install_script": "install/lidify-install.sh",
+      "group": "media",
+      "category": "arr-tools"
+    },
+    {
       "file": "limesurvey.sh",
       "app": "LimeSurvey",
       "tags": [
@@ -5558,6 +7031,28 @@
       "install_script": "install/limesurvey-install.sh",
       "group": "productivity",
       "category": "surveys-forms"
+    },
+    {
+      "file": "lingarr.sh",
+      "app": "Lingarr",
+      "tags": [
+        "arr",
+        "subtitles"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/lingarr-translate/lingarr",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/lingarr-install.sh",
+      "group": "media",
+      "category": "music",
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/lingarr-icon.png"
     },
     {
       "file": "linkding.sh",
@@ -5624,6 +7119,48 @@
       "icon": "https://raw.githubusercontent.com/UNRA1DUser/unraid-docker-templates/main/templates/img/linkwarden.png"
     },
     {
+      "file": "linuxmint.sh",
+      "app": "Linux Mint",
+      "tags": [
+        "os"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "mint",
+      "version": "zena",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://linuxmint.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/linuxmint-install.sh",
+      "group": "tools",
+      "category": "system-admin"
+    },
+    {
+      "file": "listenarr.sh",
+      "app": "Listenarr",
+      "tags": [
+        "arr",
+        "audiobook"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Listenarrs/Listenarr",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/listenarr-install.sh",
+      "group": "media",
+      "category": "podcasts-audiobooks",
+      "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/listenarr.png"
+    },
+    {
       "file": "listmonk.sh",
       "app": "listmonk",
       "tags": [
@@ -5645,25 +7182,6 @@
       "icon": "https://github.com/andaks/unraid-templates/blob/master/listmonk/listmonk-logo.png?raw=true"
     },
     {
-      "file": "litellm.sh",
-      "app": "LiteLLM",
-      "tags": [],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 2,
-      "os": "debian",
-      "version": "12",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": null,
-      "author": null,
-      "has_update_script": false,
-      "install_script": null,
-      "group": "network",
-      "category": "web-servers",
-      "icon": "https://raw.githubusercontent.com/BerriAI/litellm/refs/heads/main/ui/litellm-dashboard/src/app/favicon.ico"
-    },
-    {
       "file": "livebook.sh",
       "app": "Livebook",
       "tags": [
@@ -5681,7 +7199,8 @@
       "has_update_script": true,
       "install_script": "install/livebook-install.sh",
       "group": "tools",
-      "category": "dev-tools"
+      "category": "dev-tools",
+      "external_installer": "https://elixir-lang.org/install.sh"
     },
     {
       "file": "lldap.sh",
@@ -5743,6 +7262,50 @@
       "install_script": "install/localagi-install.sh",
       "group": "ai",
       "category": "ai-llm"
+    },
+    {
+      "file": "localai.sh",
+      "app": "LocalAI",
+      "tags": [
+        "ai",
+        "llm",
+        "api"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 30,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://localai.io",
+      "author": "Bryan Lieberman (BryanCLieberman)",
+      "has_update_script": true,
+      "install_script": "install/localai-install.sh",
+      "group": "ai",
+      "category": "ai-llm",
+      "icon": "https://github.com/go-skynet/LocalAI/assets/2420543/0966aa2a-166e-4f99-a3e5-6c915fc997dd?raw=1"
+    },
+    {
+      "file": "logseq.sh",
+      "app": "Logseq",
+      "tags": [
+        "notes",
+        "knowledge-base"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://logseq.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/logseq-install.sh",
+      "group": "productivity",
+      "category": "notes-wikis"
     },
     {
       "file": "loki.sh",
@@ -5894,6 +7457,52 @@
       "icon": "https://raw.githubusercontent.com/rschuiling/unraid-templates/refs/heads/main/icons/envelope-check.png"
     },
     {
+      "file": "mailpit.sh",
+      "app": "Mailpit",
+      "tags": [
+        "smtp",
+        "email",
+        "testing",
+        "development"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://mailpit.axllent.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/mailpit-install.sh",
+      "group": "productivity",
+      "category": "email"
+    },
+    {
+      "file": "maintainerr.sh",
+      "app": "Maintainerr",
+      "tags": [
+        "media",
+        "arr",
+        "cleanup"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 24,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Maintainerr/Maintainerr",
+      "author": "Karolis Stanelis (kstanelis)",
+      "has_update_script": true,
+      "install_script": "install/maintainerr-install.sh",
+      "group": "media",
+      "category": "arr-tools",
+      "icon": "https://github.com/jorenn92/Maintainerr/blob/main/ui/public/logo.png?raw=true"
+    },
+    {
       "file": "managemydamnlife.sh",
       "app": "Manage My Damn Life",
       "tags": [
@@ -5957,6 +7566,95 @@
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mariadb-logo.png"
     },
     {
+      "file": "marimo.sh",
+      "app": "marimo",
+      "tags": [
+        "notebook",
+        "python",
+        "data"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/marimo-team/marimo",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/marimo-install.sh",
+      "group": "other",
+      "category": "ot-misc"
+    },
+    {
+      "file": "martin.sh",
+      "app": "Martin",
+      "tags": [
+        "maps",
+        "gis",
+        "tiles"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/maplibre/martin",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/martin-install.sh",
+      "group": "other",
+      "category": "ot-maps"
+    },
+    {
+      "file": "mastodon.sh",
+      "app": "Mastodon",
+      "tags": [
+        "social",
+        "fediverse",
+        "activitypub"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/mastodon/mastodon",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/mastodon-install.sh",
+      "group": "network",
+      "category": "messaging",
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/mastodon-logo.png"
+    },
+    {
+      "file": "mathesar.sh",
+      "app": "Mathesar",
+      "tags": [
+        "database",
+        "postgresql",
+        "spreadsheet"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/mathesar-foundation/mathesar",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/mathesar-install.sh",
+      "group": "tools",
+      "category": "databases"
+    },
+    {
       "file": "matomo.sh",
       "app": "Matomo",
       "tags": [
@@ -5978,6 +7676,27 @@
       "group": "other",
       "category": "ot-analytics",
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/matomo.png"
+    },
+    {
+      "file": "matter-hub.sh",
+      "app": "Matter-Hub",
+      "tags": [
+        "smarthome",
+        "matter"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/RiDDiX/home-assistant-matter-hub",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/matter-hub-install.sh",
+      "group": "home-automation",
+      "category": "ha-hubs"
     },
     {
       "file": "matter-server.sh",
@@ -6065,7 +7784,8 @@
       "install_script": "install/mattermost-install.sh",
       "group": "productivity",
       "category": "communication",
-      "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/mattermost.png"
+      "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/mattermost.png",
+      "external_installer": "https://deb.packages.mattermost.com/repo-setup.sh"
     },
     {
       "file": "mealie.sh",
@@ -6106,7 +7826,16 @@
       "install_script": "install/mediamanager-install.sh",
       "group": "media-video",
       "category": "mv-pvr",
-      "icon": "https://raw.githubusercontent.com/maxdorninger/MediaManager/refs/heads/master/Writerside/images/logo.svg"
+      "icon": "https://raw.githubusercontent.com/maxdorninger/MediaManager/refs/heads/master/Writerside/images/logo.svg",
+      "questions": [
+        {
+          "key": "ADMIN_EMAIL",
+          "label": "Admin email",
+          "kind": "email",
+          "required": true,
+          "secret": false
+        }
+      ]
     },
     {
       "file": "mediamtx.sh",
@@ -6317,25 +8046,6 @@
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/miniflux.png"
     },
     {
-      "file": "minio.sh",
-      "app": "MinIO",
-      "tags": [],
-      "cpu": 1,
-      "ram": 512,
-      "disk": 2,
-      "os": "debian",
-      "version": "12",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": null,
-      "author": null,
-      "has_update_script": false,
-      "install_script": null,
-      "group": "cloud",
-      "category": "cl-object-storage",
-      "icon": "https://raw.githubusercontent.com/imagegenius/templates/main/unraid/img/minio.png"
-    },
-    {
       "file": "minthcm.sh",
       "app": "MintHCM",
       "tags": [
@@ -6439,25 +8149,49 @@
       "icon": "https://i.imgur.com/Cc9Jkcr.png"
     },
     {
-      "file": "musicseerr.sh",
-      "app": "MusicSeerr",
+      "file": "mumble.sh",
+      "app": "Mumble",
       "tags": [
-        "arr",
+        "voice",
+        "chat",
+        "gaming"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.mumble.info/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/mumble-install.sh",
+      "group": "network",
+      "category": "messaging",
+      "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/mumble.png"
+    },
+    {
+      "file": "musicgrabber.sh",
+      "app": "MusicGrabber",
+      "tags": [
+        "music",
+        "downloader",
         "media"
       ],
       "cpu": 2,
-      "ram": 4096,
+      "ram": 2048,
       "disk": 8,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://musicseerr.com/",
-      "author": "michelroegl-brunner",
+      "source_url": "https://gitlab.com/g33kphr33k/musicgrabber",
+      "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": "install/musicseerr-install.sh",
+      "install_script": "install/musicgrabber-install.sh",
       "group": "media",
-      "category": "arr-tools"
+      "category": "music"
     },
     {
       "file": "myip.sh",
@@ -6466,7 +8200,7 @@
         "network"
       ],
       "cpu": 2,
-      "ram": 1024,
+      "ram": 2048,
       "disk": 4,
       "os": "debian",
       "version": "13",
@@ -6595,7 +8329,7 @@
         "crm"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 3072,
       "disk": 8,
       "os": "debian",
       "version": "13",
@@ -6641,7 +8375,7 @@
       "ram": 4096,
       "disk": 12,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": true,
       "source_url": "https://neko.m1k1o.net/",
@@ -6671,6 +8405,28 @@
       "group": "tools",
       "category": "databases",
       "icon": "https://raw.githubusercontent.com/Data-Monkey/docker-templates/master/Data-Monkey/img/neo4j.png"
+    },
+    {
+      "file": "netalertx.sh",
+      "app": "NetAlertX",
+      "tags": [
+        "network",
+        "monitoring"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/netalertx/NetAlertX",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/netalertx-install.sh",
+      "group": "network",
+      "category": "management",
+      "icon": "https://raw.githubusercontent.com/jokob-sk/NetAlertX/main/front/img/NetAlertX_logo_notification.png"
     },
     {
       "file": "netbird.sh",
@@ -6738,6 +8494,96 @@
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/netbox.png"
     },
     {
+      "file": "netronome.sh",
+      "app": "Netronome",
+      "tags": [
+        "network",
+        "monitoring",
+        "speedtest"
+      ],
+      "cpu": 2,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/autobrr/netronome",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/netronome-install.sh",
+      "group": "network",
+      "category": "web-servers",
+      "icon": "https://raw.githubusercontent.com/Soitora/Unraid-Templates/refs/heads/main/netronome/logo.png"
+    },
+    {
+      "file": "networkoptimizer.sh",
+      "app": "NetworkOptimizer",
+      "tags": [
+        "network",
+        "monitoring",
+        "unifi"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Ozark-Connect/NetworkOptimizer",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/networkoptimizer-install.sh",
+      "group": "network",
+      "category": "management",
+      "icon": "https://raw.githubusercontent.com/Ozark-Connect/NetworkOptimizer/refs/heads/main/src/OpenSpeedTest/assets/images/icons/android-chrome-192x192.png"
+    },
+    {
+      "file": "new-api.sh",
+      "app": "New-API",
+      "tags": [
+        "ai",
+        "llm",
+        "gateway"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/QuantumNous/new-api",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/new-api-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
+    },
+    {
+      "file": "newt.sh",
+      "app": "Newt",
+      "tags": [
+        "network",
+        "tunnel"
+      ],
+      "cpu": 1,
+      "ram": 256,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/fosrl/newt",
+      "author": "Arubinu",
+      "has_update_script": true,
+      "install_script": "install/newt-install.sh",
+      "group": "network",
+      "category": "vpn-privacy",
+      "icon": "https://raw.githubusercontent.com/fosrl/pangolin/refs/heads/main/public/logo/pangolin_orange_512x512.png"
+    },
+    {
       "file": "nextcloudpi.sh",
       "app": "NextCloudPi",
       "tags": [
@@ -6747,7 +8593,7 @@
       "ram": 2048,
       "disk": 8,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://nextcloudpi.com/",
@@ -6756,7 +8602,30 @@
       "install_script": "install/nextcloudpi-install.sh",
       "group": "cloud",
       "category": "cl-file-sync",
-      "icon": "https://github.com/Dimtar/unraidtemplates/raw/master/nextcloudpi/logo.jpg"
+      "icon": "https://github.com/Dimtar/unraidtemplates/raw/master/nextcloudpi/logo.jpg",
+      "external_installer": "https://raw.githubusercontent.com/nextcloud/nextcloudpi/master/install.sh"
+    },
+    {
+      "file": "nextdns.sh",
+      "app": "NextDNS",
+      "tags": [
+        "dns",
+        "adblock",
+        "network"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://nextdns.io",
+      "author": "Nick Berardi (nberardi)",
+      "has_update_script": true,
+      "install_script": "install/nextdns-install.sh",
+      "group": "network",
+      "category": "dns"
     },
     {
       "file": "nexterm.sh",
@@ -6822,6 +8691,28 @@
       "category": "mv-pvr"
     },
     {
+      "file": "nezha.sh",
+      "app": "Nezha",
+      "tags": [
+        "monitoring",
+        "infrastructure",
+        "analytics"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/nezhahq/nezha",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/nezha-install.sh",
+      "group": "tools",
+      "category": "status-uptime"
+    },
+    {
       "file": "nginx-ui.sh",
       "app": "Nginx-UI",
       "tags": [
@@ -6865,6 +8756,27 @@
       "icon": "https://raw.githubusercontent.com/jlesage/docker-templates/master/jlesage/images/nginx-proxy-manager-icon.png"
     },
     {
+      "file": "nightingale.sh",
+      "app": "Nightingale",
+      "tags": [
+        "monitoring",
+        "alerting"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/ccfos/nightingale",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/nightingale-install.sh",
+      "group": "tools",
+      "category": "status-uptime"
+    },
+    {
       "file": "nightscout.sh",
       "app": "Nightscout",
       "tags": [
@@ -6884,26 +8796,6 @@
       "group": "other",
       "category": "ot-health",
       "icon": "https://avatars2.githubusercontent.com/u/7661012?s=200&amp;v=4"
-    },
-    {
-      "file": "nocodb.sh",
-      "app": "NocoDB",
-      "tags": [
-        "noCode"
-      ],
-      "cpu": 1,
-      "ram": 1024,
-      "disk": 4,
-      "os": "debian",
-      "version": "13",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://www.nocodb.com/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/nocodb-install.sh",
-      "group": "tools",
-      "category": "databases"
     },
     {
       "file": "node-red.sh",
@@ -6968,6 +8860,50 @@
       "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/nodecast-tv-icon.png"
     },
     {
+      "file": "nogon.sh",
+      "app": "Nogon",
+      "tags": [
+        "search",
+        "browser-history",
+        "personal"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/asciimoo/nogon",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/nogon-install.sh",
+      "group": "tools",
+      "category": "search"
+    },
+    {
+      "file": "norish.sh",
+      "app": "Norish",
+      "tags": [
+        "recipes",
+        "meal-planning"
+      ],
+      "cpu": 2,
+      "ram": 6144,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/norish-recipes/norish",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/norish-install.sh",
+      "group": "other",
+      "category": "ot-recipes",
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/norish-icon.png"
+    },
+    {
       "file": "notediscovery.sh",
       "app": "NoteDiscovery",
       "tags": [
@@ -6988,6 +8924,28 @@
       "install_script": "install/notediscovery-install.sh",
       "group": "productivity",
       "category": "notes-wikis"
+    },
+    {
+      "file": "notemark.sh",
+      "app": "Note Mark",
+      "tags": [
+        "notes",
+        "markdown"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/enchant97/note-mark",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/notemark-install.sh",
+      "group": "productivity",
+      "category": "notes-wikis",
+      "icon": "https://raw.githubusercontent.com/cmoro-deusto/unraid-templates/refs/heads/main/icons/note-mark.png"
     },
     {
       "file": "notifiarr.sh",
@@ -7054,6 +9012,27 @@
       "icon": "https://raw.githubusercontent.com/binwiederhier/ntfy/main/docs/static/img/ntfy.png"
     },
     {
+      "file": "ntopng.sh",
+      "app": "ntopng",
+      "tags": [
+        "network",
+        "monitoring"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.ntop.org/products/traffic-analysis/ntop/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/ntopng-install.sh",
+      "group": "network",
+      "category": "network-other"
+    },
+    {
       "file": "nxwitness.sh",
       "app": "NxWitness",
       "tags": [
@@ -7117,6 +9096,28 @@
       "icon": "https://github.com/oauth2-proxy/oauth2-proxy/raw/master/docs/static/img/logos/OAuth2_Proxy_icon.png"
     },
     {
+      "file": "obsidian-livesync.sh",
+      "app": "Obsidian-LiveSync",
+      "tags": [
+        "documents",
+        "notes"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/vrtmrz/obsidian-livesync",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/obsidian-livesync-install.sh",
+      "group": "productivity",
+      "category": "notes-wikis",
+      "icon": "https://raw.githubusercontent.com/gotanaccount/unraid-templates/refs/heads/master/obsidian-livesync/favicon-96x96.png"
+    },
+    {
       "file": "octoprint.sh",
       "app": "OctoPrint",
       "tags": [
@@ -7146,7 +9147,7 @@
       "ram": 2048,
       "disk": 6,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://github.com/odoo/odoo",
@@ -7188,7 +9189,7 @@
       "ram": 3072,
       "disk": 8,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://www.tp-link.com/us/support/download/omada-software-controller/",
@@ -7218,6 +9219,28 @@
       "group": "media-video",
       "category": "mv-requests",
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/ombi-logo.png"
+    },
+    {
+      "file": "omniroute.sh",
+      "app": "OmniRoute",
+      "tags": [
+        "ai",
+        "gateway",
+        "llm"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/diegosouzapw/OmniRoute",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/omniroute-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "omnitools.sh",
@@ -7284,6 +9307,29 @@
       "icon": "https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/images/onedev-logo.png"
     },
     {
+      "file": "onetimesecret.sh",
+      "app": "OneTimeSecret",
+      "tags": [
+        "security",
+        "privacy",
+        "secrets"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://onetimesecret.com/",
+      "author": "Hai Tran (epiHATR)",
+      "has_update_script": true,
+      "install_script": "install/onetimesecret-install.sh",
+      "group": "productivity",
+      "category": "email",
+      "icon": "https://raw.githubusercontent.com/CorneliousJD/Docker-Templates/master/icons/onetimesecret.png"
+    },
+    {
       "file": "onlyoffice.sh",
       "app": "ONLYOFFICE",
       "tags": [
@@ -7328,6 +9374,27 @@
       "icon": "https://raw.githubusercontent.com/LogicLabs-OU/OpenArchiver/refs/heads/main/packages/frontend/static/favicon.png"
     },
     {
+      "file": "openbao.sh",
+      "app": "OpenBao",
+      "tags": [
+        "security",
+        "secrets"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://openbao.org/",
+      "author": "Marc Went (Dunky13)",
+      "has_update_script": true,
+      "install_script": "install/openbao-install.sh",
+      "group": "security",
+      "category": "sec-passwords"
+    },
+    {
       "file": "opencloud.sh",
       "app": "OpenCloud",
       "tags": [
@@ -7347,7 +9414,53 @@
       "install_script": "install/opencloud-install.sh",
       "group": "cloud",
       "category": "cl-file-sync",
-      "icon": "https://avatars.githubusercontent.com/u/188916550?s=200&amp;v=4"
+      "icon": "https://avatars.githubusercontent.com/u/188916550?s=200&amp;v=4",
+      "questions": [
+        {
+          "key": "OPENCLOUD_DOMAIN",
+          "label": "OpenCloud domain",
+          "kind": "domain",
+          "help": "A domain name, not an address, e.g. cloud.example.com",
+          "required": true,
+          "secret": false
+        },
+        {
+          "key": "COLLABORA_DOMAIN",
+          "label": "Collabora domain",
+          "kind": "domain",
+          "help": "A domain name, not an address, e.g. collabora.example.com",
+          "required": true,
+          "secret": false
+        },
+        {
+          "key": "WOPI_DOMAIN",
+          "label": "WOPI server domain",
+          "kind": "domain",
+          "help": "A domain name, not an address, e.g. wopi.example.com",
+          "required": true,
+          "secret": false
+        }
+      ]
+    },
+    {
+      "file": "openeuler.sh",
+      "app": "openEuler",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "openeuler",
+      "version": "25.03",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.openeuler.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/openeuler-install.sh",
+      "group": "tools",
+      "category": "system-admin"
     },
     {
       "file": "opengist.sh",
@@ -7371,6 +9484,27 @@
       "icon": "https://github.com/imTHAI/unraid-templates/raw/main/opengist.png"
     },
     {
+      "file": "opengym.sh",
+      "app": "openGym",
+      "tags": [
+        "health",
+        "fitness"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/DuarteSantos8/openGym",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/opengym-install.sh",
+      "group": "other",
+      "category": "ot-health"
+    },
+    {
       "file": "openhab.sh",
       "app": "openHAB",
       "tags": [
@@ -7390,6 +9524,28 @@
       "group": "home-automation",
       "category": "ha-hubs",
       "icon": "https://raw.githubusercontent.com/tinglis1/docker-containers/master/openhab/openhab-logo-square.png"
+    },
+    {
+      "file": "openlist.sh",
+      "app": "OpenList",
+      "tags": [
+        "files",
+        "storage"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/OpenListTeam/OpenList/",
+      "author": "uchouT (uchouT)",
+      "has_update_script": true,
+      "install_script": "install/openlist-install.sh",
+      "group": "network",
+      "category": "web-servers",
+      "icon": "https://raw.githubusercontent.com/DearTanker/Unraid-OpenList-Docker-Template/refs/heads/main/OpenList-logo.png"
     },
     {
       "file": "openobserve.sh",
@@ -7435,6 +9591,26 @@
       "icon": "https://raw.githubusercontent.com/ImSkully/unraid-templates/master/OpenProject/OpenProject.png"
     },
     {
+      "file": "opensuse.sh",
+      "app": "openSUSE",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "opensuse",
+      "version": "16.0",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.opensuse.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/opensuse-install.sh",
+      "group": "tools",
+      "category": "system-admin"
+    },
+    {
       "file": "openthread-br.sh",
       "app": "OpenThread-BR",
       "tags": [
@@ -7456,6 +9632,28 @@
       "install_script": "install/openthread-br-install.sh",
       "group": "home-automation",
       "category": "ha-sensors"
+    },
+    {
+      "file": "openviking.sh",
+      "app": "OpenViking",
+      "tags": [
+        "ai",
+        "memory",
+        "rag"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/volcengine/OpenViking",
+      "author": "Marcos Felipe (mfelipe)",
+      "has_update_script": true,
+      "install_script": "install/openviking-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "openwebui.sh",
@@ -7522,6 +9720,47 @@
       "category": "network-other"
     },
     {
+      "file": "oraclelinux.sh",
+      "app": "Oracle Linux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "oracle",
+      "version": "9",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://www.oracle.com/linux/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/oraclelinux-install.sh",
+      "group": "tools",
+      "category": "system-admin"
+    },
+    {
+      "file": "orb.sh",
+      "app": "Orb",
+      "tags": [
+        "network",
+        "monitoring"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://orb.net/",
+      "author": "angusmaul",
+      "has_update_script": true,
+      "install_script": "install/orb-install.sh",
+      "group": "network",
+      "category": "network-other"
+    },
+    {
       "file": "ots.sh",
       "app": "OTS",
       "tags": [
@@ -7561,26 +9800,6 @@
       "group": "productivity",
       "category": "notes-wikis",
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/outline.png"
-    },
-    {
-      "file": "overseerr.sh",
-      "app": "Overseerr",
-      "tags": [
-        "media"
-      ],
-      "cpu": 2,
-      "ram": 4096,
-      "disk": 8,
-      "os": "debian",
-      "version": "13",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://overseerr.dev/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": null,
-      "group": "media",
-      "category": "media-other"
     },
     {
       "file": "owncast.sh",
@@ -7625,14 +9844,36 @@
       "icon": "https://raw.githubusercontent.com/type0dev/Unraid-Template/main/ownfoil/icon.png"
     },
     {
+      "file": "owntracks-recorder.sh",
+      "app": "OwnTracks-Recorder",
+      "tags": [
+        "smarthome",
+        "tracking"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/owntracks/recorder",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/owntracks-recorder-install.sh",
+      "group": "home-automation",
+      "category": "ha-mqtt",
+      "icon": "https://www.gravatar.com/avatar/fdcb529b23a27fd47fa84144675fe253?s=120&amp;r=g&amp;d=404"
+    },
+    {
       "file": "oxicloud.sh",
       "app": "OxiCloud",
       "tags": [
         "files",
         "documents"
       ],
-      "cpu": 4,
-      "ram": 6144,
+      "cpu": 2,
+      "ram": 2048,
       "disk": 20,
       "os": "debian",
       "version": "13",
@@ -7685,7 +9926,24 @@
       "install_script": "install/pangolin-install.sh",
       "group": "network",
       "category": "management",
-      "icon": "https://raw.githubusercontent.com/fosrl/pangolin/refs/heads/main/public/logo/pangolin_orange_512x512.png"
+      "icon": "https://raw.githubusercontent.com/fosrl/pangolin/refs/heads/main/public/logo/pangolin_orange_512x512.png",
+      "questions": [
+        {
+          "key": "PANGOLIN_URL",
+          "label": "Pangolin address",
+          "kind": "url",
+          "help": "The web address of your Pangolin dashboard, e.g. https://pangolin.example.com",
+          "required": true,
+          "secret": false
+        },
+        {
+          "key": "PANGOLIN_EMAIL",
+          "label": "Admin email",
+          "kind": "email",
+          "required": true,
+          "secret": false
+        }
+      ]
     },
     {
       "file": "paperclip.sh",
@@ -7696,7 +9954,7 @@
         "dev-tools"
       ],
       "cpu": 4,
-      "ram": 8192,
+      "ram": 10240,
       "disk": 20,
       "os": "debian",
       "version": "13",
@@ -7838,6 +10096,29 @@
       "category": "sec-passwords"
     },
     {
+      "file": "passwordpusher.sh",
+      "app": "PasswordPusher",
+      "tags": [
+        "security",
+        "sharing",
+        "password"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/pglombardo/PasswordPusher",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/passwordpusher-install.sh",
+      "group": "tools",
+      "category": "databases",
+      "icon": "https://raw.githubusercontent.com/CorneliousJD/Docker-Templates/master/icons/passwordpusher.png"
+    },
+    {
       "file": "patchmon.sh",
       "app": "PatchMon",
       "tags": [
@@ -7845,7 +10126,7 @@
       ],
       "cpu": 2,
       "ram": 2048,
-      "disk": 4,
+      "disk": 8,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
@@ -7900,6 +10181,50 @@
       "group": "tools",
       "category": "status-uptime",
       "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/peanut-icon.png"
+    },
+    {
+      "file": "peertube.sh",
+      "app": "PeerTube",
+      "tags": [
+        "media",
+        "video",
+        "fediverse"
+      ],
+      "cpu": 4,
+      "ram": 4096,
+      "disk": 40,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/Chocobozzz/PeerTube",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/peertube-install.sh",
+      "group": "media-video",
+      "category": "mv-streaming",
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/peertube-icon.png"
+    },
+    {
+      "file": "pegaprox.sh",
+      "app": "PegaProx",
+      "tags": [
+        "proxmox",
+        "management"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/PegaProx/project-pegaprox",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/pegaprox-install.sh",
+      "group": "network",
+      "category": "management"
     },
     {
       "file": "pelican-panel.sh",
@@ -8002,7 +10327,8 @@
       "has_update_script": true,
       "install_script": "install/pihole-install.sh",
       "group": "security",
-      "category": "sec-ad-block"
+      "category": "sec-ad-block",
+      "external_installer": "https://install.pi-hole.net"
     },
     {
       "file": "pinchflat.sh",
@@ -8019,13 +10345,34 @@
       "version": "13",
       "unprivileged": true,
       "gpu": true,
-      "source_url": "https://github.com/kieraneglin/pinchflat",
+      "source_url": "https://github.com/TheBadFella/Pinchflat-NGX",
       "author": "nnsense",
       "has_update_script": true,
       "install_script": "install/pinchflat-install.sh",
       "group": "downloaders",
       "category": "dl-managers",
       "icon": "https://raw.githubusercontent.com/kieraneglin/unraid_ca/master/images/pinchflat_icon.png"
+    },
+    {
+      "file": "pixelfed.sh",
+      "app": "Pixelfed",
+      "tags": [
+        "fediverse",
+        "social"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://pixelfed.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/pixelfed-install.sh",
+      "group": "productivity",
+      "category": "communication"
     },
     {
       "file": "plane.sh",
@@ -8152,7 +10499,17 @@
       "install_script": "install/pocketid-install.sh",
       "group": "network",
       "category": "vpn-privacy",
-      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/pocket-id-icon.png"
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/pocket-id-icon.png",
+      "questions": [
+        {
+          "key": "POCKETID_URL",
+          "label": "Public address",
+          "kind": "domain",
+          "help": "The name people will reach Pocket ID at, without https://, e.g. id.example.com",
+          "required": true,
+          "secret": false
+        }
+      ]
     },
     {
       "file": "podman-homeassistant.sh",
@@ -8197,6 +10554,27 @@
       "category": "system-admin"
     },
     {
+      "file": "portabase.sh",
+      "app": "Portabase",
+      "tags": [
+        "database",
+        "backup"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 15,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://portabase.io",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/portabase-install.sh",
+      "group": "tools",
+      "category": "databases"
+    },
+    {
       "file": "postgresql.sh",
       "app": "PostgreSQL",
       "tags": [
@@ -8215,7 +10593,35 @@
       "install_script": "install/postgresql-install.sh",
       "group": "network",
       "category": "management",
-      "icon": "https://www.iconattitude.com/icons/open_icon_library/apps/png/256/postgresql.png"
+      "icon": "https://www.iconattitude.com/icons/open_icon_library/apps/png/256/postgresql.png",
+      "questions": [
+        {
+          "key": "PG_VERSION",
+          "label": "PostgreSQL version",
+          "kind": "choice",
+          "required": false,
+          "secret": false,
+          "options": [
+            {
+              "value": "18",
+              "label": "18"
+            },
+            {
+              "value": "17",
+              "label": "17"
+            },
+            {
+              "value": "16",
+              "label": "16"
+            },
+            {
+              "value": "15",
+              "label": "15"
+            }
+          ],
+          "default": "18"
+        }
+      ]
     },
     {
       "file": "postiz.sh",
@@ -8259,6 +10665,49 @@
       "install_script": "install/powerdns-install.sh",
       "group": "network",
       "category": "dns"
+    },
+    {
+      "file": "poznote.sh",
+      "app": "Poznote",
+      "tags": [
+        "notes",
+        "documentation",
+        "php"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/timothepoznanski/poznote",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/poznote-install.sh",
+      "group": "productivity",
+      "category": "notes-wikis"
+    },
+    {
+      "file": "pricebuddy.sh",
+      "app": "PriceBuddy",
+      "tags": [
+        "shopping",
+        "price-tracker"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/jez500/pricebuddy",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/pricebuddy-install.sh",
+      "group": "other",
+      "category": "ot-misc"
     },
     {
       "file": "privatebin.sh",
@@ -8452,6 +10901,27 @@
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/prowlarr-logo.png"
     },
     {
+      "file": "proxcenter.sh",
+      "app": "ProxCenter",
+      "tags": [
+        "proxmox",
+        "management"
+      ],
+      "cpu": 2,
+      "ram": 6144,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/adminsyspro/proxcenter-ui",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/proxcenter-install.sh",
+      "group": "network",
+      "category": "management"
+    },
+    {
       "file": "proxmox-backup-server.sh",
       "app": "Proxmox-Backup-Server",
       "tags": [
@@ -8521,7 +10991,7 @@
         "automation"
       ],
       "cpu": 1,
-      "ram": 512,
+      "ram": 2048,
       "disk": 3,
       "os": "debian",
       "version": "13",
@@ -8554,7 +11024,32 @@
       "install_script": "install/pterodactyl-panel-install.sh",
       "group": "network",
       "category": "management",
-      "icon": "https://raw.githubusercontent.com/ibracorp/unraid-templates/master/pterodactyl-panel/pterodactyl-panel.png"
+      "icon": "https://raw.githubusercontent.com/ibracorp/unraid-templates/master/pterodactyl-panel/pterodactyl-panel.png",
+      "questions": [
+        {
+          "key": "ADMIN_EMAIL",
+          "label": "Admin email",
+          "kind": "email",
+          "required": true,
+          "secret": false
+        },
+        {
+          "key": "ADMIN_FIRST_NAME",
+          "label": "Admin first name",
+          "kind": "name",
+          "default": "Admin",
+          "required": false,
+          "secret": false
+        },
+        {
+          "key": "ADMIN_LAST_NAME",
+          "label": "Admin last name",
+          "kind": "name",
+          "default": "User",
+          "required": false,
+          "secret": false
+        }
+      ]
     },
     {
       "file": "pterodactyl-wings.sh",
@@ -8617,6 +11112,71 @@
       "install_script": "install/pve-scripts-local-install.sh",
       "group": "other",
       "category": "ot-misc"
+    },
+    {
+      "file": "pve-ups.sh",
+      "app": "PVE-UPS",
+      "tags": [
+        "proxmox",
+        "ups",
+        "monitoring",
+        "network"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/ffind-dev/pve-ups",
+      "author": "CrazyWolf13",
+      "has_update_script": true,
+      "install_script": "install/pve-ups-install.sh",
+      "group": "home-automation",
+      "category": "ha-energy"
+    },
+    {
+      "file": "pyload.sh",
+      "app": "pyLoad",
+      "tags": [
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/pyload/pyload",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/pyload-install.sh",
+      "group": "downloaders",
+      "category": "dl-other"
+    },
+    {
+      "file": "qbit-manage.sh",
+      "app": "qBit-Manage",
+      "tags": [
+        "arr",
+        "torrent"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/StuffAnThings/qbit_manage",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/qbit-manage-install.sh",
+      "group": "downloaders",
+      "category": "dl-torrent",
+      "icon": "https://github.com/StuffAnThings/qbit_manage/blob/master/icons/qbm_logo.png?raw=true"
     },
     {
       "file": "qbittorrent.sh",
@@ -8766,6 +11326,50 @@
       "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/radicale-icon.png"
     },
     {
+      "file": "rauthy.sh",
+      "app": "Rauthy",
+      "tags": [
+        "auth",
+        "sso",
+        "oidc"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/sebadob/rauthy",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/rauthy-install.sh",
+      "group": "network",
+      "category": "management",
+      "icon": "https://sebadob.github.io/rauthy/rauthy_grey_small.png"
+    },
+    {
+      "file": "razzia.sh",
+      "app": "Razzia",
+      "tags": [
+        "quiz",
+        "games"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Ralex91/Razzia",
+      "author": "Owen Voke (owenvoke)",
+      "has_update_script": true,
+      "install_script": "install/razzia-install.sh",
+      "group": "other",
+      "category": "ot-misc"
+    },
+    {
       "file": "rclone.sh",
       "app": "Rclone",
       "tags": [
@@ -8820,35 +11424,13 @@
       "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://rxresume.org",
+      "source_url": "https://rxresu.me/",
       "author": "vhsdream | MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/reactive-resume-install.sh",
       "group": "productivity",
       "category": "office-docs",
       "icon": "https://raw.githubusercontent.com/Eurotimmy/unraid-templates/main/RxV4/RxV4.png"
-    },
-    {
-      "file": "readarr.sh",
-      "app": "Readarr",
-      "tags": [
-        "media",
-        "comic",
-        "eBook"
-      ],
-      "cpu": 2,
-      "ram": 1024,
-      "disk": 4,
-      "os": "debian",
-      "version": "13",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://readarr.com/",
-      "author": "tteck (tteckster)",
-      "has_update_script": true,
-      "install_script": "install/readarr-install.sh",
-      "group": "media-video",
-      "category": "mv-pvr"
     },
     {
       "file": "readeck.sh",
@@ -8870,6 +11452,50 @@
       "group": "productivity",
       "category": "bookmarks",
       "icon": "https://codeberg.org/repo-avatars/05b1262f738e1417e82c889d8dcb6ba7167a2d266b28d620590f521e58e34a07"
+    },
+    {
+      "file": "readmeabook.sh",
+      "app": "ReadMeABook",
+      "tags": [
+        "arr",
+        "audiobook"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/kikootwo/ReadMeABook",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/readmeabook-install.sh",
+      "group": "media",
+      "category": "podcasts-audiobooks",
+      "icon": "https://raw.githubusercontent.com/kikootwo/ReadMeABook/main/public/RMAB_1024x1024_APPICON.png"
+    },
+    {
+      "file": "reconya.sh",
+      "app": "Reconya",
+      "tags": [
+        "network",
+        "discovery",
+        "security"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Dyneteq/reconya",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/reconya-install.sh",
+      "group": "network",
+      "category": "network-other"
     },
     {
       "file": "recyclarr.sh",
@@ -8906,7 +11532,7 @@
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://redis.io/",
-      "author": "tteck (tteckster)",
+      "author": "tteck (tteckster) | MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/redis-install.sh",
       "group": "tools",
@@ -8976,6 +11602,26 @@
       "category": "office-docs"
     },
     {
+      "file": "rockylinux.sh",
+      "app": "Rocky Linux",
+      "tags": [
+        "os"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "rockylinux",
+      "version": "10",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://rockylinux.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/rockylinux-install.sh",
+      "group": "tools",
+      "category": "system-admin"
+    },
+    {
       "file": "romm.sh",
       "app": "RomM",
       "tags": [
@@ -8997,6 +11643,29 @@
       "icon": "https://raw.githubusercontent.com/rommapp/romm/master/.github/resources/isotipo.png"
     },
     {
+      "file": "rss-bridge.sh",
+      "app": "RSS-Bridge",
+      "tags": [
+        "rss",
+        "feed",
+        "bridge"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://rss-bridge.org/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/rss-bridge-install.sh",
+      "group": "productivity",
+      "category": "bookmarks",
+      "icon": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/rssbridge.png"
+    },
+    {
       "file": "runtipi.sh",
       "app": "Runtipi",
       "tags": [
@@ -9012,9 +11681,10 @@
       "source_url": "https://runtipi.io/",
       "author": "tteck (tteckster) | Migration: MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": null,
+      "install_script": "install/runtipi-install.sh",
       "group": "other",
-      "category": "ot-misc"
+      "category": "ot-misc",
+      "external_installer": "https://runtipi.io/"
     },
     {
       "file": "rustdeskserver.sh",
@@ -9035,6 +11705,27 @@
       "install_script": "install/rustdeskserver-install.sh",
       "group": "tools",
       "category": "virtual-desktops"
+    },
+    {
+      "file": "rustfs.sh",
+      "app": "RustFS",
+      "tags": [
+        "storage",
+        "s3"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/rustfs/rustfs",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/rustfs-install.sh",
+      "group": "cloud",
+      "category": "cl-object-storage"
     },
     {
       "file": "rustypaste.sh",
@@ -9058,27 +11749,6 @@
       "category": "cl-file-sync"
     },
     {
-      "file": "rwmarkable.sh",
-      "app": "rwMarkable",
-      "tags": [
-        "tasks",
-        "notes"
-      ],
-      "cpu": 2,
-      "ram": 3072,
-      "disk": 6,
-      "os": "debian",
-      "version": "13",
-      "unprivileged": true,
-      "gpu": false,
-      "source_url": "https://github.com/fccview/rwMarkable",
-      "author": "vhsdream",
-      "has_update_script": true,
-      "install_script": null,
-      "group": "productivity",
-      "category": "task-management"
-    },
-    {
       "file": "sabnzbd.sh",
       "app": "SABnzbd",
       "tags": [
@@ -9098,6 +11768,27 @@
       "group": "downloaders",
       "category": "dl-usenet",
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/sabnzbd-banner.png"
+    },
+    {
+      "file": "safebucket.sh",
+      "app": "Safebucket",
+      "tags": [
+        "files",
+        "sharing"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/safebucket/safebucket",
+      "author": "renizmy",
+      "has_update_script": true,
+      "install_script": "install/safebucket-install.sh",
+      "group": "tools",
+      "category": "file-managers"
     },
     {
       "file": "salt.sh",
@@ -9184,6 +11875,51 @@
       "icon": "https://raw.githubusercontent.com/jordan-dalby/unraidtemplates/refs/heads/main/images/scraparr.png"
     },
     {
+      "file": "scrutiny.sh",
+      "app": "Scrutiny",
+      "tags": [
+        "monitoring",
+        "smart",
+        "disk"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/AnalogJ/scrutiny",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/scrutiny-install.sh",
+      "group": "tools",
+      "category": "status-uptime",
+      "icon": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/scrutiny.png"
+    },
+    {
+      "file": "seanime.sh",
+      "app": "Seanime",
+      "tags": [
+        "media",
+        "anime",
+        "manga"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://seanime.app/",
+      "author": "hasan-ismail",
+      "has_update_script": true,
+      "install_script": "install/seanime-install.sh",
+      "group": "media",
+      "category": "media-other"
+    },
+    {
       "file": "searxng.sh",
       "app": "SearXNG",
       "tags": [
@@ -9225,6 +11961,27 @@
       "install_script": "install/seaweedfs-install.sh",
       "group": "cloud",
       "category": "cl-object-storage"
+    },
+    {
+      "file": "securo.sh",
+      "app": "Securo",
+      "tags": [
+        "finance",
+        "self-hosted"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/securo-finance/securo",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/securo-install.sh",
+      "group": "productivity",
+      "category": "finance"
     },
     {
       "file": "seelf.sh",
@@ -9354,6 +12111,29 @@
       "icon": "https://raw.githubusercontent.com/ivaxor/unraid-ca-docker-templates/main/shinobi.png"
     },
     {
+      "file": "shiori.sh",
+      "app": "Shiori",
+      "tags": [
+        "bookmarks",
+        "read-it-later",
+        "notes"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/go-shiori/shiori",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/shiori-install.sh",
+      "group": "network",
+      "category": "web-servers",
+      "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/shiori.png"
+    },
+    {
       "file": "shlink.sh",
       "app": "Shlink",
       "tags": [
@@ -9377,6 +12157,28 @@
       "icon": "https://raw.githubusercontent.com/A75G/docker-templates/master/templates/icons/shlink.png"
     },
     {
+      "file": "shoko.sh",
+      "app": "Shoko",
+      "tags": [
+        "media",
+        "anime"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/ShokoAnime/ShokoServer",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/shoko-install.sh",
+      "group": "other",
+      "category": "ot-inventory",
+      "icon": "https://docs.shokoanime.com/images/logo.svg"
+    },
+    {
       "file": "signoz.sh",
       "app": "SigNoz",
       "tags": [
@@ -9395,6 +12197,27 @@
       "install_script": "install/signoz-install.sh",
       "group": "other",
       "category": "ot-misc"
+    },
+    {
+      "file": "silo.sh",
+      "app": "Silo",
+      "tags": [
+        "storage",
+        "s3"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/pgsty/silo",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/silo-install.sh",
+      "group": "cloud",
+      "category": "cl-other"
     },
     {
       "file": "silverbullet.sh",
@@ -9416,6 +12239,28 @@
       "group": "productivity",
       "category": "notes-wikis",
       "icon": "https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/images/silverbullet-logo.png"
+    },
+    {
+      "file": "simplelogin.sh",
+      "app": "SimpleLogin",
+      "tags": [
+        "email",
+        "privacy",
+        "alias"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/simple-login/app",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/simplelogin-install.sh",
+      "group": "productivity",
+      "category": "email"
     },
     {
       "file": "slskd.sh",
@@ -9523,6 +12368,28 @@
       "category": "cl-transfer"
     },
     {
+      "file": "solidinvoice.sh",
+      "app": "SolidInvoice",
+      "tags": [
+        "invoicing",
+        "finance",
+        "billing"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/solidinvoice/solidinvoice",
+      "author": "Pierre du Plessis",
+      "has_update_script": true,
+      "install_script": "install/solidinvoice-install.sh",
+      "group": "other",
+      "category": "ot-misc"
+    },
+    {
       "file": "solidtime.sh",
       "app": "SolidTime",
       "tags": [
@@ -9609,6 +12476,29 @@
       "icon": "https://raw.githubusercontent.com/Dodelidoo-Labs/sonobarr/refs/heads/main/src/static/favicon-192x192.png"
     },
     {
+      "file": "soulbeet.sh",
+      "app": "Soulbeet",
+      "tags": [
+        "music",
+        "downloader",
+        "soulseek"
+      ],
+      "cpu": 4,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/terry90/soulbeet",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/soulbeet-install.sh",
+      "group": "media",
+      "category": "music",
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/soulbeet-icon.png"
+    },
+    {
       "file": "soulsync.sh",
       "app": "SoulSync",
       "tags": [
@@ -9632,6 +12522,28 @@
       "icon": "https://raw.githubusercontent.com/Nezreka/SoulSync/main/assets/trans.png"
     },
     {
+      "file": "spacebot.sh",
+      "app": "Spacebot",
+      "tags": [
+        "ai",
+        "agent",
+        "chatops"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/spacedriveapp/spacebot",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/spacebot-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
+    },
+    {
       "file": "sparkyfitness.sh",
       "app": "SparkyFitness",
       "tags": [
@@ -9639,7 +12551,7 @@
         "fitness"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 4096,
       "disk": 7,
       "os": "debian",
       "version": "13",
@@ -9734,7 +12646,17 @@
       "has_update_script": true,
       "install_script": "install/splunk-enterprise-install.sh",
       "group": "tools",
-      "category": "status-uptime"
+      "category": "status-uptime",
+      "questions": [
+        {
+          "key": "SPLUNK_TERMS",
+          "label": "I accept the Splunk General Terms",
+          "kind": "consent",
+          "link": "https://www.splunk.com/en_us/legal/splunk-general-terms.html",
+          "required": true,
+          "secret": false
+        }
+      ]
     },
     {
       "file": "spoolman.sh",
@@ -9841,6 +12763,51 @@
       "category": "web-servers"
     },
     {
+      "file": "stalwart.sh",
+      "app": "Stalwart",
+      "tags": [
+        "mail",
+        "smtp",
+        "imap"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/stalwartlabs/stalwart",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/stalwart-install.sh",
+      "group": "network",
+      "category": "network-other",
+      "icon": "https://raw.githubusercontent.com/tajniak81/unraid-docker-templates/refs/heads/main/stalwart/icon/stalwart.png"
+    },
+    {
+      "file": "stash.sh",
+      "app": "Stash",
+      "tags": [
+        "media",
+        "organizer"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/stashapp/stash",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/stash-install.sh",
+      "group": "media-video",
+      "category": "mv-streaming",
+      "icon": "https://hotio.dev/webhook-avatars/stash.png"
+    },
+    {
       "file": "step-ca.sh",
       "app": "step-ca",
       "tags": [
@@ -9903,7 +12870,39 @@
       "has_update_script": true,
       "install_script": "install/storybook-install.sh",
       "group": "tools",
-      "category": "dev-tools"
+      "category": "dev-tools",
+      "questions": [
+        {
+          "key": "STORYBOOK_TYPE",
+          "label": "Framework",
+          "kind": "choice",
+          "default": "react-vite-ts",
+          "options": [
+            {
+              "value": "react-vite-ts",
+              "label": "React + Vite (TypeScript)"
+            },
+            {
+              "value": "nextjs-ts",
+              "label": "Next.js (TypeScript)"
+            },
+            {
+              "value": "vue-vite-ts",
+              "label": "Vue 3 + Vite (TypeScript)"
+            },
+            {
+              "value": "angular-cli",
+              "label": "Angular (TypeScript)"
+            },
+            {
+              "value": "lit-vite-ts",
+              "label": "Lit + Vite (TypeScript)"
+            }
+          ],
+          "required": false,
+          "secret": false
+        }
+      ]
     },
     {
       "file": "storyteller.sh",
@@ -9970,6 +12969,49 @@
       "category": "dl-managers"
     },
     {
+      "file": "streamystats.sh",
+      "app": "Streamystats",
+      "tags": [
+        "analytics",
+        "jellyfin"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/fredrikburmester/streamystats",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/streamystats-install.sh",
+      "group": "media",
+      "category": "companions"
+    },
+    {
+      "file": "stump.sh",
+      "app": "Stump",
+      "tags": [
+        "comics",
+        "manga",
+        "ebook"
+      ],
+      "cpu": 2,
+      "ram": 1024,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/stumpapp/stump",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/stump-install.sh",
+      "group": "media",
+      "category": "comics-manga"
+    },
+    {
       "file": "stylus.sh",
       "app": "Stylus",
       "tags": [
@@ -9988,6 +13030,72 @@
       "install_script": "install/stylus-install.sh",
       "group": "network",
       "category": "network-other"
+    },
+    {
+      "file": "subwave.sh",
+      "app": "Subwave",
+      "tags": [
+        "radio",
+        "music",
+        "ai"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/perminder-klair/subwave",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/subwave-install.sh",
+      "group": "media",
+      "category": "music"
+    },
+    {
+      "file": "suggestarr.sh",
+      "app": "SuggestArr",
+      "tags": [
+        "arr",
+        "media"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/giuseppe99barchetta/SuggestArr",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/suggestarr-install.sh",
+      "group": "media-video",
+      "category": "mv-requests",
+      "icon": "https://raw.githubusercontent.com/JamsRepos/Unraid-Templates/master/logos/suggestarr.png"
+    },
+    {
+      "file": "super-productivity.sh",
+      "app": "Super-Productivity",
+      "tags": [
+        "productivity",
+        "todo"
+      ],
+      "cpu": 4,
+      "ram": 6144,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://super-productivity.com/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/super-productivity-install.sh",
+      "group": "productivity",
+      "category": "task-management",
+      "icon": "https://i.imgur.com/hjKGyip.png"
     },
     {
       "file": "sure.sh",
@@ -10010,24 +13118,26 @@
       "category": "finance"
     },
     {
-      "file": "swizzin.sh",
-      "app": "Swizzin",
+      "file": "surfsense.sh",
+      "app": "SurfSense",
       "tags": [
-        "seedbox"
+        "ai",
+        "documents",
+        "rag"
       ],
-      "cpu": 2,
+      "cpu": 4,
       "ram": 4096,
-      "disk": 20,
+      "disk": 16,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
-      "source_url": "https://swizzin.ltd/",
-      "author": "EEJoshua",
+      "source_url": "https://github.com/MODSetter/SurfSense",
+      "author": "MickLesk (CanbiZ)",
       "has_update_script": true,
-      "install_script": "install/swizzin-install.sh",
-      "group": "downloaders",
-      "category": "dl-torrent"
+      "install_script": "install/surfsense-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "sync-in.sh",
@@ -10074,6 +13184,27 @@
       "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/syncthing-logo.png"
     },
     {
+      "file": "t3code.sh",
+      "app": "T3Code",
+      "tags": [
+        "ai",
+        "dev-tools"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/pingdotgg/t3code",
+      "author": "lukdz",
+      "has_update_script": true,
+      "install_script": "install/t3code-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
+    },
+    {
       "file": "tandoor.sh",
       "app": "Tandoor",
       "tags": [
@@ -10092,6 +13223,28 @@
       "install_script": "install/tandoor-install.sh",
       "group": "other",
       "category": "ot-recipes"
+    },
+    {
+      "file": "taskview.sh",
+      "app": "TaskView",
+      "tags": [
+        "project-management",
+        "tasks",
+        "kanban"
+      ],
+      "cpu": 2,
+      "ram": 6144,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Gimanh/taskview-community",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/taskview-install.sh",
+      "group": "productivity",
+      "category": "task-management"
     },
     {
       "file": "tasmoadmin.sh",
@@ -10165,7 +13318,7 @@
       ],
       "cpu": 2,
       "ram": 2048,
-      "disk": 4,
+      "disk": 15,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
@@ -10305,6 +13458,27 @@
       "category": "sec-auth"
     },
     {
+      "file": "temporal.sh",
+      "app": "Temporal",
+      "tags": [
+        "workflow",
+        "automation"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/temporalio/temporal",
+      "author": "Renan Bastos (renanbastos93)",
+      "has_update_script": true,
+      "install_script": "install/temporal-install.sh",
+      "group": "productivity",
+      "category": "automation"
+    },
+    {
       "file": "termix.sh",
       "app": "Termix",
       "tags": [
@@ -10326,6 +13500,28 @@
       "group": "network",
       "category": "web-servers",
       "icon": "https://raw.githubusercontent.com/devzwf/unraid-docker-templates/main/images/termix_logo.png"
+    },
+    {
+      "file": "teslamate.sh",
+      "app": "TeslaMate",
+      "tags": [
+        "car",
+        "monitoring"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 16,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/teslamate-org/teslamate",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/teslamate-install.sh",
+      "group": "tools",
+      "category": "databases",
+      "icon": "https://raw.githubusercontent.com/simonsickle/unraid-templates/main/teslamate/logo.png"
     },
     {
       "file": "the-lounge.sh",
@@ -10429,7 +13625,17 @@
       "install_script": "install/tinyauth-install.sh",
       "group": "network",
       "category": "web-servers",
-      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/tinyauth-icon.png"
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/tinyauth-icon.png",
+      "questions": [
+        {
+          "key": "TINYAUTH_URL",
+          "label": "Tinyauth address",
+          "kind": "url",
+          "help": "The web address people will reach Tinyauth at, e.g. https://auth.example.com",
+          "required": true,
+          "secret": false
+        }
+      ]
     },
     {
       "file": "tolgee.sh",
@@ -10452,6 +13658,28 @@
       "install_script": "install/tolgee-install.sh",
       "group": "productivity",
       "category": "productivity-other"
+    },
+    {
+      "file": "tor-snowflake.sh",
+      "app": "tor-snowflake",
+      "tags": [
+        "privacy",
+        "proxy",
+        "tor"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://snowflake.torproject.org/",
+      "author": "KernelSailor",
+      "has_update_script": true,
+      "install_script": "install/tor-snowflake-install.sh",
+      "group": "network",
+      "category": "vpn-privacy"
     },
     {
       "file": "traccar.sh",
@@ -10539,6 +13767,28 @@
       "icon": "https://raw.githubusercontent.com/ibracorp/unraid-templates/master/traefik/traefik.png"
     },
     {
+      "file": "trailbase.sh",
+      "app": "TrailBase",
+      "tags": [
+        "backend",
+        "database",
+        "api"
+      ],
+      "cpu": 1,
+      "ram": 1024,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/trailbaseio/trailbase",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/trailbase-install.sh",
+      "group": "tools",
+      "category": "databases"
+    },
+    {
       "file": "transmission.sh",
       "app": "Transmission",
       "tags": [
@@ -10589,7 +13839,7 @@
         "collaboration"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 6144,
       "disk": 8,
       "os": "debian",
       "version": "13",
@@ -10709,6 +13959,30 @@
       "icon": "https://tunarr.com/assets/tunarr.png"
     },
     {
+      "file": "tvheadend.sh",
+      "app": "Tvheadend",
+      "tags": [
+        "media",
+        "pvr",
+        "tv",
+        "dvr"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://tvheadend.org/",
+      "author": "Nicolas Pastorello (opastorello)",
+      "has_update_script": true,
+      "install_script": "install/tvheadend-install.sh",
+      "group": "media-video",
+      "category": "mv-streaming",
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/tvheadend-logo.png"
+    },
+    {
       "file": "twenty.sh",
       "app": "Twenty",
       "tags": [
@@ -10751,7 +14025,53 @@
       "install_script": "install/twingate-connector-install.sh",
       "group": "network",
       "category": "vpn-privacy",
-      "icon": "https://github.com/Joey291/unraid-templates/raw/main/templates/twingate-logo.png"
+      "icon": "https://github.com/Joey291/unraid-templates/raw/main/templates/twingate-logo.png",
+      "questions": [
+        {
+          "key": "TWINGATE_ACCESS_TOKEN",
+          "label": "Connector access token",
+          "kind": "token",
+          "help": "From the connector you added in the Twingate admin console",
+          "secret": true,
+          "required": true
+        },
+        {
+          "key": "TWINGATE_REFRESH_TOKEN",
+          "label": "Connector refresh token",
+          "kind": "token",
+          "secret": true,
+          "required": true
+        },
+        {
+          "key": "TWINGATE_NETWORK",
+          "label": "Twingate network name",
+          "kind": "slug",
+          "help": "The name before .twingate.com",
+          "required": true,
+          "secret": false
+        }
+      ]
+    },
+    {
+      "file": "typecho.sh",
+      "app": "Typecho",
+      "tags": [
+        "blog",
+        "cms"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 4,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/typecho/typecho",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/typecho-install.sh",
+      "group": "tools",
+      "category": "dev-tools"
     },
     {
       "file": "ubuntu.sh",
@@ -10800,7 +14120,7 @@
         "analytics"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 4096,
       "disk": 12,
       "os": "debian",
       "version": "13",
@@ -10813,6 +14133,26 @@
       "group": "other",
       "category": "ot-analytics",
       "icon": "https://github.com/JPDVM2014/umami/blob/main/umami_icon.png?raw=true"
+    },
+    {
+      "file": "umbraco.sh",
+      "app": "Umbraco",
+      "tags": [
+        "website"
+      ],
+      "cpu": 2,
+      "ram": 512,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/umbraco/Umbraco-CMS",
+      "author": "Joost van den Berg (montagneId)",
+      "has_update_script": true,
+      "install_script": "install/umbraco-install.sh",
+      "group": "other",
+      "category": "ot-misc"
     },
     {
       "file": "umlautadaptarr.sh",
@@ -10900,6 +14240,51 @@
       "icon": "https://raw.githubusercontent.com/Unmanic/unmanic/master/icon.png"
     },
     {
+      "file": "unpackerr.sh",
+      "app": "Unpackerr",
+      "tags": [
+        "downloads",
+        "arr",
+        "automation",
+        "extraction"
+      ],
+      "cpu": 1,
+      "ram": 512,
+      "disk": 2,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://unpackerr.zip/",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/unpackerr-install.sh",
+      "group": "downloaders",
+      "category": "dl-torrent",
+      "icon": "https://hotio.dev/webhook-avatars/unpackerr.png"
+    },
+    {
+      "file": "unsloth.sh",
+      "app": "Unsloth",
+      "tags": [
+        "ai",
+        "llm"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 40,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/unslothai/unsloth",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/unsloth-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
+    },
+    {
       "file": "upgopher.sh",
       "app": "Upgopher",
       "tags": [
@@ -10982,6 +14367,50 @@
       "category": "bk-other"
     },
     {
+      "file": "usesend.sh",
+      "app": "useSend",
+      "tags": [
+        "email",
+        "smtp",
+        "newsletter"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/usesend/useSend",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/usesend-install.sh",
+      "group": "network",
+      "category": "messaging"
+    },
+    {
+      "file": "valhalla.sh",
+      "app": "Valhalla",
+      "tags": [
+        "mapping",
+        "routing"
+      ],
+      "cpu": 6,
+      "ram": 6144,
+      "disk": 24,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/valhalla/valhalla",
+      "author": "CrazyWolf13",
+      "has_update_script": true,
+      "install_script": "install/valhalla-install.sh",
+      "group": "other",
+      "category": "ot-maps",
+      "icon": "https://valhalla.github.io/valhalla/images/valhalla.png"
+    },
+    {
       "file": "valkey.sh",
       "app": "Valkey",
       "tags": [
@@ -11001,6 +14430,27 @@
       "group": "tools",
       "category": "databases",
       "icon": "https://raw.githubusercontent.com/SnuK87/unraid-templates/refs/heads/main/icons/valkey-logo.png"
+    },
+    {
+      "file": "vane.sh",
+      "app": "Vane",
+      "tags": [
+        "ai",
+        "search"
+      ],
+      "cpu": 2,
+      "ram": 4096,
+      "disk": 12,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/ItzCrazyKns/Vane",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/vane-install.sh",
+      "group": "ai",
+      "category": "ai-llm"
     },
     {
       "file": "vaultwarden.sh",
@@ -11046,6 +14496,27 @@
       "category": "cl-object-storage"
     },
     {
+      "file": "victorialogs.sh",
+      "app": "VictoriaLogs",
+      "tags": [
+        "logging",
+        "monitoring"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://victoriametrics.com/products/victorialogs/",
+      "author": "Nicolas Pastorello (opastorello)",
+      "has_update_script": true,
+      "install_script": "install/victorialogs-install.sh",
+      "group": "tools",
+      "category": "status-uptime"
+    },
+    {
       "file": "victoriametrics.sh",
       "app": "VictoriaMetrics",
       "tags": [
@@ -11086,6 +14557,29 @@
       "group": "productivity",
       "category": "task-management",
       "icon": "https://raw.githubusercontent.com/ImSkully/unraid-templates/master/Vikunja/Vikunja.png"
+    },
+    {
+      "file": "vllm.sh",
+      "app": "vLLM",
+      "tags": [
+        "ai",
+        "llm",
+        "inference"
+      ],
+      "cpu": 4,
+      "ram": 8192,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/vllm-project/vllm",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/vllm-install.sh",
+      "group": "ai",
+      "category": "ai-llm",
+      "icon": "https://i.imgur.com/oQcntuY.png"
     },
     {
       "file": "wallabag.sh",
@@ -11215,6 +14709,30 @@
       "icon": "https://raw.githubusercontent.com/sbondCo/Watcharr/dev/static/logo-sqre.png"
     },
     {
+      "file": "watchstate.sh",
+      "app": "WatchState",
+      "tags": [
+        "media",
+        "plex",
+        "jellyfin",
+        "emby"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 6,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/arabcoders/watchstate",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/watchstate-install.sh",
+      "group": "media",
+      "category": "tracking-sync",
+      "icon": "https://raw.githubusercontent.com/arabcoders/unraid-templates/master/arabcoders/images/watchstate.png"
+    },
+    {
       "file": "watchyourlan.sh",
       "app": "WatchYourLAN",
       "tags": [
@@ -11264,7 +14782,7 @@
       ],
       "cpu": 4,
       "ram": 4096,
-      "disk": 25,
+      "disk": 35,
       "os": "debian",
       "version": "13",
       "unprivileged": true,
@@ -11274,7 +14792,8 @@
       "has_update_script": true,
       "install_script": "install/wazuh-install.sh",
       "group": "security",
-      "category": "sec-other"
+      "category": "sec-other",
+      "external_installer": "https://packages.wazuh.com/$RELEASE/wazuh-install.sh"
     },
     {
       "file": "wealthfolio.sh",
@@ -11298,6 +14817,28 @@
       "category": "finance"
     },
     {
+      "file": "weaviate.sh",
+      "app": "Weaviate",
+      "tags": [
+        "database",
+        "vector",
+        "ai"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/weaviate/weaviate",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/weaviate-install.sh",
+      "group": "tools",
+      "category": "databases"
+    },
+    {
       "file": "web-check.sh",
       "app": "web-check",
       "tags": [
@@ -11317,6 +14858,27 @@
       "install_script": "install/web-check-install.sh",
       "group": "security",
       "category": "sec-other"
+    },
+    {
+      "file": "weblate.sh",
+      "app": "Weblate",
+      "tags": [
+        "translation",
+        "localization"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/WeblateOrg/weblate",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/weblate-install.sh",
+      "group": "other",
+      "category": "ot-misc"
     },
     {
       "file": "webtrees.sh",
@@ -11339,6 +14901,26 @@
       "group": "other",
       "category": "ot-genealogy",
       "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/webtrees-icon.png"
+    },
+    {
+      "file": "whisparr-eros.sh",
+      "app": "Whisparr-Eros",
+      "tags": [
+        "arr"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Whisparr/Whisparr-Eros",
+      "author": "angusmaul",
+      "has_update_script": true,
+      "install_script": "install/whisparr-eros-install.sh",
+      "group": "media",
+      "category": "arr-tools"
     },
     {
       "file": "whisparr.sh",
@@ -11406,6 +14988,29 @@
       "icon": "https://raw.githubusercontent.com/selfhosters/unRAID-CA-templates/master/templates/img/wikijs.png"
     },
     {
+      "file": "windmill.sh",
+      "app": "Windmill",
+      "tags": [
+        "automation",
+        "workflow",
+        "scripts"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/windmill-labs/windmill",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/windmill-install.sh",
+      "group": "productivity",
+      "category": "automation",
+      "icon": "https://raw.githubusercontent.com/sgraaf/Unraid-Docker-Templates/main/windmill/icon.png"
+    },
+    {
       "file": "wireguard.sh",
       "app": "Wireguard",
       "tags": [
@@ -11413,7 +15018,7 @@
         "vpn"
       ],
       "cpu": 1,
-      "ram": 512,
+      "ram": 1024,
       "disk": 4,
       "os": "debian",
       "version": "13",
@@ -11468,6 +15073,28 @@
       "group": "media",
       "category": "companions",
       "icon": "https://github.com/wizarrrr/wizarr/raw/main/app/static/wizarr-logo.png"
+    },
+    {
+      "file": "woodpecker-ci.sh",
+      "app": "Woodpecker-CI",
+      "tags": [
+        "ci",
+        "devops",
+        "git"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/woodpecker-ci/woodpecker",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/woodpecker-ci-install.sh",
+      "group": "other",
+      "category": "ot-misc"
     },
     {
       "file": "wordpress.sh",
@@ -11558,6 +15185,49 @@
       "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/yamtrack-icon.png"
     },
     {
+      "file": "yopass.sh",
+      "app": "Yopass",
+      "tags": [
+        "security",
+        "secrets"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 8,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/jhaals/yopass",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/yopass-install.sh",
+      "group": "security",
+      "category": "sec-other"
+    },
+    {
+      "file": "your-spotify.sh",
+      "app": "Your-Spotify",
+      "tags": [
+        "music",
+        "analytics"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 10,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/Yooooomi/your_spotify",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/your-spotify-install.sh",
+      "group": "media",
+      "category": "music",
+      "icon": "https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/your_spotify-logo.png"
+    },
+    {
       "file": "yourls.sh",
       "app": "YOURLS",
       "tags": [
@@ -11580,6 +15250,29 @@
       "icon": "https://github.com/YOURLS/YOURLS/raw/master/images/yourls-logo.png"
     },
     {
+      "file": "youtarr.sh",
+      "app": "Youtarr",
+      "tags": [
+        "media",
+        "youtube",
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 2048,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": false,
+      "source_url": "https://github.com/DialmasterOrg/Youtarr",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/youtarr-install.sh",
+      "group": "media-video",
+      "category": "mv-streaming",
+      "icon": "https://raw.githubusercontent.com/nwithan8/unraid_templates/master/images/youtarr-icon.png"
+    },
+    {
       "file": "yt-dlp-webui.sh",
       "app": "yt-dlp-webui",
       "tags": [
@@ -11599,6 +15292,29 @@
       "install_script": "install/yt-dlp-webui-install.sh",
       "group": "downloaders",
       "category": "dl-other"
+    },
+    {
+      "file": "ytptube.sh",
+      "app": "YTPTube",
+      "tags": [
+        "media",
+        "youtube",
+        "downloader"
+      ],
+      "cpu": 2,
+      "ram": 3072,
+      "disk": 20,
+      "os": "debian",
+      "version": "13",
+      "unprivileged": true,
+      "gpu": true,
+      "source_url": "https://github.com/arabcoders/ytptube",
+      "author": "MickLesk (CanbiZ)",
+      "has_update_script": true,
+      "install_script": "install/ytptube-install.sh",
+      "group": "downloaders",
+      "category": "dl-managers",
+      "icon": "https://raw.githubusercontent.com/arabcoders/unraid-templates/master/arabcoders/images/ytptube.png"
     },
     {
       "file": "yubal.sh",
@@ -11639,7 +15355,8 @@
       "has_update_script": true,
       "install_script": "install/yunohost-install.sh",
       "group": "tools",
-      "category": "system-admin"
+      "category": "system-admin",
+      "external_installer": "https://install.yunohost.org"
     },
     {
       "file": "yuvomi.sh",
@@ -11694,7 +15411,7 @@
       "ram": 4096,
       "disk": 8,
       "os": "debian",
-      "version": "12",
+      "version": "13",
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://zammad.com",
@@ -11745,7 +15462,8 @@
       "has_update_script": true,
       "install_script": "install/zerotier-one-install.sh",
       "group": "network",
-      "category": "network-other"
+      "category": "network-other",
+      "external_installer": "https://install.zerotier.com"
     },
     {
       "file": "zigbee2mqtt.sh",
@@ -11778,7 +15496,7 @@
         "sharing"
       ],
       "cpu": 2,
-      "ram": 2048,
+      "ram": 3072,
       "disk": 5,
       "os": "debian",
       "version": "13",
@@ -11806,7 +15524,7 @@
       "unprivileged": true,
       "gpu": false,
       "source_url": "https://zitadel.com/",
-      "author": "dave-yap (dave-yap)",
+      "author": "dave-yap (dave-yap) | Co-Author: remz1337, MickLesk (CanbiZ)",
       "has_update_script": true,
       "install_script": "install/zitadel-install.sh",
       "group": "security",
@@ -11879,5 +15597,6 @@
     }
   ],
   "catalog_format": 2,
-  "taxonomy_source": "eightly-templates"
+  "taxonomy_source": "eightly-templates",
+  "core_commit": "e974fcad871e1ccf4a78ec8c44f32d0c4a409058"
 }

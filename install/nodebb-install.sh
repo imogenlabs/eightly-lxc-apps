@@ -28,11 +28,12 @@ NODE_VERSION="22" setup_nodejs
 
 msg_info "Configuring MongoDB"
 MONGO_ADMIN_USER="admin"
-MONGO_ADMIN_PWD="$(openssl rand -base64 18 | cut -c1-13)"
+MONGO_ADMIN_PWD="$(random_password 13)"
 NODEBB_USER="nodebb"
-NODEBB_PWD="$(openssl rand -base64 18 | cut -c1-13)"
+NODEBB_PWD="$(random_password 13)"
 MONGO_CONNECTION_STRING="mongodb://${NODEBB_USER}:${NODEBB_PWD}@localhost:27017/nodebb"
 NODEBB_SECRET=$(uuidgen)
+NODEBB_ADMIN_PASS="${EOS_ADMIN_PASSWORD}"
 cat <<EOF >~/nodebb.creds
 NodeBB-Credentials
 Mongo Database User: $MONGO_ADMIN_USER
@@ -40,6 +41,8 @@ Mongo Database Password: $MONGO_ADMIN_PWD
 NodeBB User: $NODEBB_USER
 NodeBB Password: $NODEBB_PWD
 NodeBB Secret: $NODEBB_SECRET
+NodeBB Admin User: admin
+NodeBB Admin Password: $NODEBB_ADMIN_PASS
 EOF
 
 $STD mongosh <<EOF
@@ -99,10 +102,10 @@ expect "Administrator email address" {
     send "admin@local.com\r"
 }
 expect "Password" {
-    send "${EOS_ADMIN_PASSWORD}\r"
+    send "$NODEBB_ADMIN_PASS\r"
 }
 expect "Confirm Password" {
-    send "${EOS_ADMIN_PASSWORD}\r"
+    send "$NODEBB_ADMIN_PASS\r"
 }
 expect eof
 EOF
