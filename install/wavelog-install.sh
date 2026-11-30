@@ -43,7 +43,7 @@ cat <<EOF >/etc/apache2/sites-available/wavelog.conf
 EOF
 $STD a2ensite wavelog.conf
 $STD a2dissite 000-default.conf
-$STD systemctl reload apache2
+$STD systemctl restart apache2
 msg_ok "Created Service"
 
 motd_ssh

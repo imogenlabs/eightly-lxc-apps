@@ -35,7 +35,13 @@ $STD yarn config set ignore-engines true
 $STD yarn install
 $STD yarn run production
 $STD php artisan key:generate
-$STD php artisan setup:production --email=admin@local.com --password="${EOS_ADMIN_PASSWORD}" --force
+ADMIN_PASS="${EOS_ADMIN_PASSWORD}"
+$STD php artisan setup:production --email=admin@local.com --password="${ADMIN_PASS}" --force
+{
+  echo "Monica Credentials"
+  echo "Email: admin@local.com"
+  echo "Password: ${ADMIN_PASS}"
+} >~/monica.creds
 chown -R www-data:www-data /opt/monica
 chmod -R 775 /opt/monica/storage
 echo "* * * * * root php /opt/monica/artisan schedule:run >> /dev/null 2>&1" >>/etc/crontab
@@ -59,7 +65,7 @@ EOF
 $STD a2ensite monica
 $STD a2enmod rewrite
 $STD a2dissite 000-default.conf
-$STD systemctl reload apache2
+$STD systemctl restart apache2
 msg_ok "Created Service"
 
 motd_ssh

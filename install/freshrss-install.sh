@@ -14,7 +14,7 @@ setting_up_container
 network_check
 update_os
 
-PHP_VERSION="8.4" PHP_APACHE="YES" setup_php
+PHP_VERSION="8.4" PHP_APACHE="YES" PHP_MODULE="xml,intl" setup_php
 PG_VERSION="16" setup_postgresql
 PG_DB_NAME="freshrss" PG_DB_USER="freshrss_usr" setup_postgresql_db
 
@@ -55,7 +55,7 @@ EOF
 $STD a2ensite freshrss
 $STD a2enmod rewrite deflate expires headers mime setenvif
 $STD a2dissite 000-default.conf
-$STD systemctl reload apache2
+$STD systemctl restart apache2
 msg_ok "Created Service"
 
 motd_ssh

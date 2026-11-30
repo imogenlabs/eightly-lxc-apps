@@ -35,11 +35,10 @@ function update_script() {
 
   msg_warn "⚠️  ${APP} has been migrated to an addon script."
   echo ""
-  msg_info "This is a one-time migration. After this, you can update ${APP} anytime with:"
+  msg_custom "ℹ️" "${YW}" "This is a one-time migration. After this, you can update ${APP} anytime with:"
   echo -e "${TAB}${TAB}${GN}update_komodo${CL}  or  ${GN}bash ${ADDON_SCRIPT}${CL}"
   echo ""
-  read -r -p "${TAB}Migrate update function now? [y/N]: " CONFIRM
-  if [[ ! "${CONFIRM,,}" =~ ^(y|yes)$ ]]; then
+  if ! prompt_confirm "${TAB}Migrate update function now?" "n"; then
     msg_warn "Migration skipped. The old update will continue to work for now."
     msg_warn "⚠️  Komodo v2 uses :2 image tags. The :latest tag is deprecated and will not receive v2 updates."
     msg_warn "Please migrate to the addon script to receive Komodo v2."
@@ -66,7 +65,7 @@ MIGRATION_EOF
   ln -sf /usr/bin/update /usr/bin/update_komodo 2>/dev/null || true
   msg_ok "Migration complete"
 
-  msg_info "Running addon update"
+  echo -e "${INFO}${YW}Running addon update${CL}"
   type=update bash "${ADDON_SCRIPT}"
   exit
 }

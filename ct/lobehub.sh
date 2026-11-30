@@ -32,6 +32,8 @@ function update_script() {
   fi
 
   if check_for_gh_release "lobehub" "lobehub/lobehub"; then
+    NODE_VERSION="24" NODE_MODULE="pnpm" setup_nodejs
+
     msg_info "Stopping Services"
     systemctl stop lobehub
     msg_ok "Stopped Services"
@@ -45,6 +47,9 @@ function update_script() {
     msg_info "Building Application"
     cd /opt/lobehub
     export NODE_OPTIONS="--max-old-space-size=8192"
+    if grep -qE '"@lobehub/ui": "\^5\.4[0-9]\.' package.json; then
+      sed -i "/^overrides:/a\  '@lobehub/ui': ~5.49.1" pnpm-workspace.yaml
+    fi
     $STD pnpm install
     $STD pnpm run build:docker
     unset NODE_OPTIONS

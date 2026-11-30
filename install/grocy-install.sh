@@ -42,7 +42,7 @@ EOF
 $STD a2dissite 000-default.conf
 $STD a2ensite grocy.conf
 $STD a2enmod rewrite
-systemctl reload apache2
+systemctl restart apache2
 msg_ok "Installed grocy"
 
 motd_ssh

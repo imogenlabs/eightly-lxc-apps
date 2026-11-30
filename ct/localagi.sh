@@ -33,12 +33,15 @@ function update_script() {
   fi
 
   if check_for_gh_release "localagi" "mudler/LocalAGI"; then
+    NODE_VERSION="24" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop localagi
     msg_ok "Stopped Service"
 
     create_backup /opt/localagi/.env
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "localagi" "mudler/LocalAGI" "tarball" "latest" "/opt/localagi"
+    GO_VERSION="$(grep -m1 '^go ' /opt/localagi/go.mod | awk '{print $2}')" setup_go
     restore_backup
 
     msg_info "Building LocalAGI"

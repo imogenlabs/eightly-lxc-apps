@@ -36,9 +36,9 @@ function update_script() {
 
     RUST_CRATES="monolith" setup_rust
 
-    create_backup /opt/linkwarden/.env /opt/linkwarden/data
+    create_backup /opt/linkwarden/.env
 
-    CLEAN_INSTALL=1 fetch_and_deploy_gh_release "linkwarden" "linkwarden/linkwarden" "tarball"
+    CLEAN_INSTALL=1 CLEAN_INSTALL_KEEP="data" fetch_and_deploy_gh_release "linkwarden" "linkwarden/linkwarden" "tarball"
 
     restore_backup
 
@@ -64,6 +64,7 @@ function update_script() {
     $STD yarn prisma:deploy
     rm -rf ~/.cargo/registry ~/.cargo/git ~/.cargo/.package-cache
     rm -rf /root/.cache/yarn
+    rm -rf /root/.yarn/berry/cache
     rm -rf /opt/linkwarden/.next/cache
     msg_ok "Updated Linkwarden"
 

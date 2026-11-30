@@ -34,6 +34,8 @@ function update_script() {
   ensure_dependencies ffmpeg
 
   if check_for_gh_release "bambuddy" "maziggy/bambuddy"; then
+    NODE_VERSION="22" setup_nodejs
+
     msg_info "Stopping Service"
     systemctl stop bambuddy
     msg_ok "Stopped Service"
@@ -43,14 +45,16 @@ function update_script() {
       /opt/bambuddy/data \
       /opt/bambuddy/bambuddy.db \
       /opt/bambuddy/bambutrack.db \
-      /opt/bambuddy/archive
+      /opt/bambuddy/archive \
+      /opt/bambuddy/virtual_printer
     msg_ok "Backed up Configuration and Data"
 
     CLEAN_INSTALL=1 fetch_and_deploy_gh_release "bambuddy" "maziggy/bambuddy" "tarball" "latest" "/opt/bambuddy"
 
+    PYTHON_VERSION="3.13" setup_uv
     msg_info "Updating Python Dependencies"
     cd /opt/bambuddy
-    $STD uv venv --clear
+    $STD uv venv --python 3.13 --clear
     $STD uv pip install -r requirements.txt
     msg_ok "Updated Python Dependencies"
 
@@ -61,6 +65,11 @@ function update_script() {
     msg_ok "Rebuilt Frontend"
 
     restore_backup
+
+    if ! grep -q -- '--loop asyncio' /etc/systemd/system/bambuddy.service; then
+      sed -i 's|^ExecStart=.*|ExecStart=/opt/bambuddy/.venv/bin/uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --loop asyncio|' /etc/systemd/system/bambuddy.service
+      systemctl daemon-reload
+    fi
 
     msg_info "Starting Service"
     systemctl start bambuddy

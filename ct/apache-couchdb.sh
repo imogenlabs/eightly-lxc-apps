@@ -30,8 +30,8 @@ function update_script() {
     exit
   fi
   msg_info "Updating Apache CouchDB"
-  $STD apt-get update
-  $STD apt-get install -y --only-upgrade couchdb
+  apt_update_safe
+  $STD apt install -y --only-upgrade couchdb
   msg_ok "Updated Apache CouchDB"
   msg_ok "Updated successfully!"
   exit
