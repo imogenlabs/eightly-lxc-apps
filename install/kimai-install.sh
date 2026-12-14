@@ -99,7 +99,7 @@ chown -R :www-data /opt/*
 chmod -R g+r /opt/*
 chmod -R g+rw /opt/*
 chown -R www-data:www-data /opt/*
-chmod -R 777 /opt/*
+# Eight.ly OS (EOS-2977): no world-writable files; www-data owns them.
 msg_ok "Setup Permissions"
 
 motd_ssh

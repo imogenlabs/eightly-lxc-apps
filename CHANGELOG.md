@@ -4,6 +4,42 @@ Every set of LXC apps that reaches boxes is a release here, named `lxc-YYYY.MM.D
 adds `.2`). The newest release is what updates.eight.ly serves and what the OS image bakes. Each entry lists the
 apps added, fixed, hidden and removed, and the converter commit that built it.
 
+## lxc-2026.12.14
+
+- Set `eos-agent-d3e18302174c-689`, 689 apps, `catalog.json` sha256 `114e61f7e133…`. Every file of the 689 apps and
+  the engine is byte-identical to the set that was tested.
+- Sources:
+  - Converter: `imogenlabs/eightly` branch `fix/EOS-2977-lxc-finish` at `e3ec56fd6` (14 Dec 2026).
+  - Upstream: the `pve-agent-scripts` fork at `ace30b3ca`, current with `community-scripts/ProxmoxVE` on 28 Nov 2026.
+  - Engine: `community-scripts/core` at `e974fcad871e`, carried in `misc/core`.
+- Box test: Eight.ly v3.0.1 on the test VM `eos-store-test-i9`, 13 Dec 05:35 to 14 Dec 14:31 UTC. Every one of the
+  716 apps was installed once through the LXC store screen, on one frozen build (`eos-agent-388971ce8a6b-716`), one
+  app at a time, and removed through the Infrastructure screen afterwards.
+  - Installed and the app's web page answered (613).
+  - Installed and running, but no web page answered for the test to check (76). Many have none: operating systems,
+    databases, agents, tunnels and bridges. almalinux, alpine, alpine-borgbackup-server, amazonlinux, archlinux,
+    asterisk, centos, cleanuparr, cloudflare-ddns, cloudflared, comfyui, configarr, cross-seed, ddclient, debian,
+    devuan, dietpi, docker, ebusd, ersatztv, factorio, fedora, foldingathome, forgejo-runner, gentoo, gitea-runner,
+    github-runner, gluetun, gwn-manager, headscale, hermesagent, homer, honcho, ironclaw, isponsorblocktv, kalilinux,
+    linuxmint, lubelogger, mariadb, matter-hub, medusa, mongodb, mqtt, netbird, newt, oauth2-proxy, openobserve,
+    openproject, opensuse, openziti-controller, openziti-tunnel, oraclelinux, pelican-wings, podman,
+    protonmail-bridge, ps5-mqtt, pterodactyl-wings, pve-ups, rclone, rdtclient, recyclarr, redis, rockylinux, shoko,
+    sqlserver2022, sqlserver2025, telegraf, tor-snowflake, twingate-connector, ubuntu, umlautadaptarr, usesend, vllm,
+    wireguard, woodpecker-ci, zigbee2mqtt.
+  - Did not install (27). These are held out of the store, each with its reason in the converter's
+    `tools/eos-agent/held.json`, and come back one by one once a fix is proven by an install:
+    - Fixed upstream after our 28 Nov copy (16): alpine-komodo, komodo, aurral, bookorbit, bunkerweb, deconz, dreeve,
+      droppedneedle, koillection, musicgrabber, mysql, opencloud, pterodactyl-panel, romm, soulbeet, sure.
+    - Ours to fix in the converter (8): fireshare (fix made, not yet proven), investbrain, openeuler, ownfoil, tianji,
+      nodebb, nxwitness, domain-monitor.
+    - Needs an Eight.ly OS fix (1): kasm, whose own installer turns on swap for the whole box.
+    - To install again on their own (2): apache-guacamole (its build failed while the test box was short of disk) and
+      nextcloudpi (its maker's installer clashes with Debian 13's PHP packages).
+- Fixed: casaos, fumadocs, kimai and unbound install; an app's install screen fills in the values it needs; the store
+  can tell a working build from a stuck one.
+- Hidden (27): the apps above that did not install. Their scripts still ship, so an installed copy keeps updating.
+- Added: none. Removed: none.
+
 ## lxc-2026.11.30 — served to every box since 30 Nov 2026, 18:03 EST
 
 - Set `eos-agent-dd08d468a7c7-716`, 716 apps, `catalog.json` sha256 `37742eba1f34…`. Published to updates.eight.ly exactly

@@ -26,7 +26,7 @@ msg_info "Preparing Fumadocs - "
 mkdir -p /opt/fumadocs
 cd /opt/fumadocs
 msg_ok "Important: Manual configuration is required after this step."
-pnpm create fumadocs-app
+pnpm create fumadocs-app my-app --pm pnpm --install --yes
 PROJECT_NAME=$(find . -maxdepth 1 -type d ! -name '.' ! -name '..' | sed 's|^\./||')
 echo "$PROJECT_NAME" >/opt/fumadocs/.projectname
 

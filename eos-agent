@@ -41,6 +41,9 @@ def load_catalog() -> dict:
 def find_app(catalog, name):
     """Find an app by name (case-insensitive, partial match)."""
     name_lower = name.lower().replace("-", "").replace("_", "").replace(" ", "")
+    if not name_lower:
+        # A blank name is contained in every app's name, so it used to pick the first app.
+        return None
     # Exact match first
     for app in catalog["apps"]:
         app_normalized = app["app"].lower().replace("-", "").replace("_", "").replace(" ", "")
@@ -214,7 +217,9 @@ def cmd_create(args, catalog):
             print(result.stderr, file=sys.stderr)
         sys.exit(1)
 
-    if args.verbose and result.stdout:
+    # With --json the build's result is the output: print it whether or not
+    # the run is verbose (it used to be captured and dropped).
+    if result.stdout and (args.verbose or args.json):
         print(result.stdout)
 
     if args.dry_run:

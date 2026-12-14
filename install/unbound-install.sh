@@ -75,6 +75,7 @@ cat <<EOF >/etc/logrotate.d/unbound
   endscript
 }
 EOF
+command -v logrotate >/dev/null 2>&1 || $STD apt-get install -y logrotate
 systemctl restart logrotate
 msg_ok "Configured Logrotate"
 
