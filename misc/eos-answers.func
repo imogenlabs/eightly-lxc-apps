@@ -36,6 +36,9 @@ eos_answer_for() {
 # app|variable|words of the question|EOS_ANSWER_ key|1 when the answer is secret
 EOS_OWNER_QUESTIONS='
 alpine-postgresql|ver|enter postgresql version|PG_VERSION|0
+apache-tomcat|version|which tomcat version would you like to install|TOMCAT_VERSION|0
+apache-tomcat|jdk_version||TOMCAT_JDK|0
+chirpstack|var_region|gateway region id|CHIRPSTACK_REGION|0
 cloudflare-ddns|var_cf_api_token|enter the cloudflare api token|CF_API_TOKEN|1
 cloudflare-ddns|var_cf_domains|enter the domains separated with a comma|CF_DOMAINS|0
 cloudflare-ddns|answer|proxied? (y/n)|CF_PROXIED|0
@@ -48,6 +51,10 @@ kometa|TMDBKEY|enter your tmdb api key|TMDB_KEY|1
 kometa|PLEXURL|enter your plex url|PLEX_URL|0
 kometa|PLEXTOKEN|enter your plex token|PLEX_TOKEN|1
 mediamanager|admin_email|email address of your first admin user|ADMIN_EMAIL|0
+newt|NEWT_ID|newt id|NEWT_ID|0
+newt|NEWT_SECRET|newt secret|NEWT_SECRET|1
+newt|PANGOLIN_ENDPOINT|pangolin endpoint|NEWT_ENDPOINT|0
+nextdns|var_nextdns_profile|nextdns profile id|NEXTDNS_PROFILE|0
 opencloud|fqdn|fqdn of your opencloud server|OPENCLOUD_DOMAIN|0
 opencloud|fqdn|fqdn of your collabora server|COLLABORA_DOMAIN|0
 opencloud|fqdn|fqdn of your wopi server|WOPI_DOMAIN|0

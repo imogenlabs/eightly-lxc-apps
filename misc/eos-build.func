@@ -717,6 +717,9 @@ for f in /etc/subuid /etc/subgid; do grep -qx "root:%s:%s" "$f" 2>/dev/null || e
       # TUN/TAP for an app that asks for it with var_tun=yes (EOS-2977),
       # in the config before lxc-start, as upstream writes it.
       [[ "${ENABLE_TUN:-no}" == "yes" ]] && eos_attach_tun "$HN"
+      # FUSE for an app that asks for it with var_fuse=yes (EOS-2977), as
+      # Proxmox's fuse=1 feature, in the config before lxc-start.
+      [[ "${ENABLE_FUSE:-no}" == "yes" ]] && eos_apply_container_features "$HN" "fuse=1"
     fi
 
     # Ensure LXC bridge firewall rules exist (idempotent)
@@ -726,11 +729,18 @@ for f in /etc/subuid /etc/subgid; do grep -qx "root:%s:%s" "$f" 2>/dev/null || e
       _br_ip=$(ip -4 addr show "$_lxc_bridge" 2>/dev/null | awk '/inet / {print $2}' | cut -d/ -f1)
       local _br_subnet
       _br_subnet=$(ip -4 addr show "$_lxc_bridge" 2>/dev/null | awk '/inet / {print $2}')
-      if [[ -n "$(ip -4 route show default dev "$_lxc_bridge" 2>/dev/null)" ]]; then
-        # EOS-2977: the LAN bridge (it carries the box's own default route).
-        # The owner's router hands out the address; the box must not NAT or
-        # open its other networks to it. Only switching between the bridge's
-        # own ports is allowed through a FORWARD policy Docker may set to DROP.
+      # EOS-2977: the NAT, forwarding and DHCP rules below belong to one bridge
+      # only, the private one lxc-net manages (LXC_BRIDGE in
+      # /etc/default/lxc-net, lxcbr0 when unset).
+      local _managed_bridge
+      _managed_bridge=$(awk -F= '/^LXC_BRIDGE=/ {gsub(/"/, "", $2); v=$2} END {print v}' "${EOS_LXC_NET_FILE:-/etc/default/lxc-net}" 2>/dev/null)
+      _managed_bridge="${_managed_bridge:-lxcbr0}"
+      if [[ "$_lxc_bridge" != "$_managed_bridge" || -n "$(ip -4 route show default dev "$_lxc_bridge" 2>/dev/null)" ]]; then
+        # Any other bridge: the LAN bridge (it carries the box's own default
+        # route) or a second network the owner picked. Its own router hands out
+        # the address; the box must not NAT it or open its other networks to
+        # it. Only switching between the bridge's own ports is allowed through
+        # a FORWARD policy Docker may set to DROP.
         iptables -C FORWARD -i "$_lxc_bridge" -o "$_lxc_bridge" -j ACCEPT 2>/dev/null || \
           iptables -I FORWARD -i "$_lxc_bridge" -o "$_lxc_bridge" -j ACCEPT 2>/dev/null || true
       else
@@ -761,6 +771,12 @@ for f in /etc/subuid /etc/subgid; do grep -qx "root:%s:%s" "$f" 2>/dev/null || e
         echo "nameserver $_br_ip" > "$_resolv"
       else
         echo "nameserver 1.1.1.1" > "$_resolv"
+      fi
+      # EOS-2977: port 53 free for DNS apps, as in a Proxmox template.
+      local _resolved_dir="${_resolv%/resolv.conf}/systemd/resolved.conf.d"
+      if [[ -d "${_resolv%/resolv.conf}/systemd" ]]; then
+        mkdir -p "$_resolved_dir" && printf '[Resolve]\nDNSStubListener=no\n' > "$_resolved_dir/eos-no-stub.conf"
+        chown -R --reference="${_resolv%/resolv.conf}/systemd" "$_resolved_dir" 2>/dev/null || true
       fi
     fi
 
