@@ -144,6 +144,7 @@ sed -i 's|root /processed/|root /opt/fireshare-processed/|g' /etc/nginx/nginx.co
 sed -i 's|alias /data/|alias /opt/fireshare-data/|g' /etc/nginx/nginx.conf
 sed -i 's/^user[[:space:]]\+[^;]*;/user  root;/' /etc/nginx/nginx.conf
 sed -i 's|root[[:space:]]\+/app/build;|root /opt/fireshare/app/client/build;|' /etc/nginx/nginx.conf
+mkdir -p /var/cache/nginx/auth
 sed -i 's/__FIRESHARE_PORT__/80/g' /etc/nginx/nginx.conf
 sed -i 's/__NGINX_WORKER_PROCESSES__/2/g' /etc/nginx/nginx.conf
 cp /opt/fireshare/app/nginx/error.html /etc/nginx/

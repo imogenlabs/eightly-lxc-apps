@@ -52,6 +52,7 @@ function update_script() {
 
     msg_info "Updating Domain Monitor"
     cd /opt/domain-monitor
+    $STD composer require --no-update phpmailer/phpmailer:^7.4
     $STD composer install
     msg_ok "Updated Domain Monitor"
 

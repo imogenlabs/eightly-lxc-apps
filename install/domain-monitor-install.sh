@@ -36,6 +36,7 @@ fetch_and_deploy_gh_release "domain-monitor" "Hosteroid/domain-monitor" "prebuil
 msg_info "Setting up Domain Monitor"
 ENC_KEY=$(openssl rand -base64 32 | tr -d '\n')
 cd /opt/domain-monitor
+$STD composer require --no-update phpmailer/phpmailer:^7.4
 $STD composer install
 cp env.example.txt .env
 sed -i -e "s|^APP_ENV=.*|APP_ENV=production|" \

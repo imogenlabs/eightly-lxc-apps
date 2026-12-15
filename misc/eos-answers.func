@@ -62,9 +62,9 @@ pangolin|pango_url|enter your pangolin url|PANGOLIN_URL|0
 pangolin|pango_email|enter your email address|PANGOLIN_EMAIL|0
 pocketid|public_url|what public url do you want to use|POCKETID_URL|0
 postgresql|ver|enter postgresql version|PG_VERSION|0
-pterodactyl-panel|ADMIN_EMAIL|email address for admin login|ADMIN_EMAIL|0
-pterodactyl-panel|NAME_FIRST|enter your first name|ADMIN_FIRST_NAME|0
-pterodactyl-panel|NAME_LAST|enter your last name|ADMIN_LAST_NAME|0
+pterodactyl-panel|var_pterodactyl_panel_admin_email|email address for admin login|ADMIN_EMAIL|0
+pterodactyl-panel|var_pterodactyl_panel_first_name|enter your first name|ADMIN_FIRST_NAME|0
+pterodactyl-panel|var_pterodactyl_panel_last_name|enter your last name|ADMIN_LAST_NAME|0
 splunk-enterprise|response||SPLUNK_TERMS|0
 tinyauth|app_url|enter your tinyauth subdomain|TINYAUTH_URL|0
 twingate-connector|access_token|please enter your access token|TWINGATE_ACCESS_TOKEN|1

@@ -77,7 +77,7 @@ function decodeBase64(r) {
 export default { decodeBase64 };
 EOF
 msg_ok "Installed Angie with mod_zip and njs modules"
-NODE_VERSION="24" setup_nodejs
+NODE_VERSION="26" setup_nodejs
 setup_mariadb
 MARIADB_DB_NAME="romm" MARIADB_DB_USER="romm" setup_mariadb_db
 
@@ -382,7 +382,7 @@ Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=multi-user.target mariadb.service redis-server.service
 EOF
 
 cat <<EOF >/etc/systemd/system/romm-worker.service
@@ -401,7 +401,7 @@ Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=multi-user.target mariadb.service redis-server.service
 EOF
 
 cat <<EOF >/etc/systemd/system/romm-scan-worker.service
@@ -420,7 +420,7 @@ Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=multi-user.target mariadb.service redis-server.service
 EOF
 
 cat <<EOF >/etc/systemd/system/romm-scheduler.service
@@ -439,7 +439,7 @@ Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=multi-user.target mariadb.service redis-server.service
 EOF
 
 cat <<EOF >/etc/systemd/system/romm-watcher.service
@@ -458,7 +458,7 @@ Restart=on-failure
 RestartSec=5
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=multi-user.target romm-backend.service
 EOF
 
 systemctl enable -q --now romm-backend romm-worker romm-scan-worker romm-scheduler romm-watcher

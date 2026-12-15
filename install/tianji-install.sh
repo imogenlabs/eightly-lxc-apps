@@ -53,7 +53,7 @@ rm -rf /opt/tianji/reporter
 msg_ok "Setup Tianji"
 
 msg_info "Setting up AppRise"
-$STD uv pip install apprise cryptography --system
+UV_TOOL_BIN_DIR=/usr/local/bin $STD uv tool install apprise --with cryptography
 msg_ok "Setup AppRise"
 
 msg_info "Creating Service"

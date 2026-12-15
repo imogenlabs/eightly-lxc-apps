@@ -4,6 +4,40 @@ Every set of LXC apps that reaches boxes is a release here, named `lxc-YYYY.MM.D
 adds `.2`). The newest release is what updates.eight.ly serves and what the OS image bakes. Each entry lists the
 apps added, fixed, hidden and removed, and the converter commit that built it.
 
+## lxc-2026.12.15
+
+- Set `eos-agent-d196952bc837-703`, 703 apps, `catalog.json` sha256 `6f97d3b561ad…`. Every file is byte-identical to the
+  sets the apps below were tested on; only the app list differs.
+- Sources:
+  - Converter: `imogenlabs/eightly` branch `fix/EOS-2977-held-apps` at `314706a6f` (15 Dec 2026, pull request 2447).
+  - Upstream: the `pve-agent-scripts` fork at `1be77dbea`: `ace30b3ca` plus upstream's own fixes for 16 apps, taken
+    file by file from `community-scripts/ProxmoxVE` `ac19951bfbc0`. Nothing else moved.
+  - Engine: `community-scripts/core` at `e974fcad871e`, carried in `misc/core`.
+- Box test: Eight.ly v3.0.1 on the test VM `eos-store-test-i9`, 15 Dec 04:03 to 06:05 UTC. Each app below was installed
+  through the LXC store screen, one at a time, and removed through the Infrastructure screen afterwards.
+- Shared files: `misc/eos-answers.func` changes only Pterodactyl Panel's three rows of the questions table (the code
+  that reads the table is unchanged, and every other row is byte-identical), and `misc/addon/komodo.sh` is used only by
+  komodo and alpine-komodo, which stay hidden. So the apps that use them were retested, not every app in the set.
+- Back, installed and the app's web page answered (20): apache-guacamole, aurral, bookorbit, bunkerweb, deconz,
+  domain-monitor, dreeve, droppedneedle, fireshare, investbrain, koillection, musicgrabber, mysql, opencloud, ownfoil,
+  pterodactyl-panel, romm, soulbeet, sure, tianji.
+- Back, installed and running, no web page to check (1): openeuler, an operating system.
+- Fixed: Komodo, Bunkerweb and Pterodactyl Panel follow upstream's December scripts. Investbrain gets git, Ownfoil a C
+  compiler, and Tianji installs Apprise as a uv tool. openEuler uses 24.03, the release the image server has. Domain
+  Monitor uses PHPMailer 7.4: every 6.x has known security holes, and the check stays on. Fireshare's web server gets
+  the cache folder its settings name.
+- Newly hidden (7): anytype-server, checkmate, graylog, librechat, nightscout, omada, your-spotify. They install
+  MongoDB 8, which refuses to start on the Linux kernel Eight.ly 3.0.1 ships: MongoDB names 6.19 to 7.0.13 as
+  incompatible, and 3.0.1 runs 7.0.13. Their front pages answered on 14 Dec, but their database never ran. They come
+  back once boxes run the next Eight.ly release, whose kernel is 7.2.15. Their scripts still ship, so an installed
+  copy keeps updating.
+- Still hidden (6):
+  - kasm: its installer turns on swap for the whole box. It comes back once boxes have the OS release that stops that.
+  - nextcloudpi: its maker's installer needs a newer libpcre2 than Debian 13 has. It failed again on 15 Dec.
+  - nxwitness: its package setup fails in a privileged container.
+  - nodebb, komodo, alpine-komodo: they need MongoDB 8, as above.
+- Added: none. Removed: none.
+
 ## lxc-2026.12.14
 
 - Set `eos-agent-d3e18302174c-689`, 689 apps, `catalog.json` sha256 `114e61f7e133…`. Every file of the 689 apps and
