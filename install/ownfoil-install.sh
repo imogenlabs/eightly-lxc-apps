@@ -15,7 +15,7 @@ network_check
 update_os
 
 msg_info "Installing Dependencies"
-$STD apt install -y git
+$STD apt install -y git build-essential
 msg_ok "Installed Dependencies"
 
 setup_uv

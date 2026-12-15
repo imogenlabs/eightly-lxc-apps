@@ -60,7 +60,7 @@ function update_script() {
     msg_ok "Updated Tianji"
 
     msg_info "Updating AppRise"
-    $STD uv pip install apprise cryptography --system
+    UV_TOOL_BIN_DIR=/usr/local/bin $STD uv tool install apprise --with cryptography
     msg_ok "Updated AppRise"
 
     msg_info "Starting Service"

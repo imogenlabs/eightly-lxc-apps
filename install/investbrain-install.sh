@@ -26,6 +26,7 @@ $STD apt install -y \
   zlib1g-dev \
   libzip-dev \
   libicu-dev \
+  git \
   libpq-dev
 msg_ok "Installed Dependencies"
 
