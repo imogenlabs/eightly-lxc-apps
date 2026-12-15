@@ -15,6 +15,9 @@ apps added, fixed, hidden and removed, and the converter commit that built it.
   - Engine: `community-scripts/core` at `e974fcad871e`, carried in `misc/core`.
 - Box test: Eight.ly v3.0.1 on the test VM `eos-store-test-i9`, 15 Dec 04:03 to 06:05 UTC. Each app below was installed
   through the LXC store screen, one at a time, and removed through the Infrastructure screen afterwards.
+- Shared files: `misc/eos-answers.func` changes only Pterodactyl Panel's three rows of the questions table (the code
+  that reads the table is unchanged, and every other row is byte-identical), and `misc/addon/komodo.sh` is used only by
+  komodo and alpine-komodo, which stay hidden. So the apps that use them were retested, not every app in the set.
 - Back, installed and the app's web page answered (20): apache-guacamole, aurral, bookorbit, bunkerweb, deconz,
   domain-monitor, dreeve, droppedneedle, fireshare, investbrain, koillection, musicgrabber, mysql, opencloud, ownfoil,
   pterodactyl-panel, romm, soulbeet, sure, tianji.
